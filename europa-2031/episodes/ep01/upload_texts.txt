@@ -1,0 +1,50 @@
+EUROPA 2031 · EPISODE 1 — UPLOAD TEXTS
+=====================================
+
+YOUTUBE (long video, 16:9)
+--------------------------
+Title options (A/B test all three in YouTube Studio):
+  A) World War III Started in the Black Sea | EUROPA 2031, Episode 1
+  B) I Simulated How WW3 Could Start in 2031 (It's Not Taiwan)
+  C) 9 Days From One Drone to a Nuclear Warning | EUROPA 2031 Ep. 1
+
+Description:
+March 2031. One drone hits a grain ship off Sulina, inside Romanian waters. Nine days later, a nuclear weapon explodes over the Black Sea.
+
+EUROPA 2031 is a fictional simulation series. Chapter 1 uses real events from 2026; everything from 2027 onward is a scenario built from today's trends. It is not a prediction of what will happen, and no real leader is portrayed.
+
+00:00 Cold open: 03:12 a.m.
+00:00 Chapter 1 · The warnings (real events, 2026)
+00:00 Chapter 2 · The quiet years (2027–2030)
+00:00 Chapter 3 · Day 0: the drone
+00:00 Chapter 4 · Day 1: the blockade
+00:00 Chapter 5 · Days 3–4: Moldova
+00:00 Chapter 6 · Day 6: the air base
+00:00 Chapter 7 · Day 7: the Suwałki Gap
+00:00 Chapter 8 · Day 8: the wait
+00:00 Chapter 9 · Day 9: 03:12
+(chapter times are filled in chapters.txt)
+
+What would NATO do? Vote in the comments: 1 nuclear response, 2 conventional strike, 3 ceasefire, 4 wait.
+Next episode: SIX HOURS — NATO's answer, hour by hour.
+
+Real events in chapter 1 (2026): Romanian airspace incidents and drone shoot-downs (Al Jazeera, Stars and Stripes, The War Zone, Euronews), US brigade withdrawal from Romania (NBC News, Oct 2025), Abu Dhabi talks (Jamestown Foundation, Nov 2026).
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, alerts and statements are fictional.
+
+#EUROPA2031 #WW3 #simulation #BlackSea #NATO #Romania #geopolitics
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids.
+Pinned comment: "Day 9, 3:12 a.m. NATO has six hours. 1, 2, 3 or 4? Reply with one number."
+
+TIKTOK / SHORTS (6 parts, 9:16, one per day)
+--------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n}/6 — {hook}. Fictional simulation; Part {n+1} is on my profile. #EUROPA2031 #ww3 #simulation #nato #blacksea
+Part hooks:
+  1 A nuclear weapon just exploded over the Black Sea
+  2 2027: the guns go quiet. Russia rebuilds
+  3 A drone just hit a ship inside NATO waters
+  4 Romanian troops are crossing the Prut
+  5 Russia is closing the Suwałki Gap
+  6 3:12 a.m. A nuclear warhead over NATO ships
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
