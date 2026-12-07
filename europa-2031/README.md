@@ -20,3 +20,10 @@ Widgets in `ep_tail.py`: `notif_stack` (phone alerts), `timeline_bar`, `army_pan
 Rules: real events only up to Nov 2026, with sources in the description; fictional TV channels and alerts, always marked SIMULATION; no real leaders after 2026; A.I. label on every upload.
 
 Speed on 2 CPUs: narrator ~30 s per line; render ~7 frames/s (16:9). Never run the renderer and the narrator at the same time (7 GB RAM).
+
+## Fresh container (each episode runs in a new session)
+`bash engine/setup.sh /home/claude/epNN` downloads Natural Earth, fonts, flags, Kokoro + Piper models, installs packages, builds the Python 3.11 Chatterbox venv in /home/claude/tts2 and the narrator reference. ~5 min. Then copy `engine/*` and the previous episode's `ep_tail.py` into the folder, set the paths in `render_all.sh`.
+Run long steps with the Bash background mode (not `nohup &`): plain background jobs get killed.
+
+## Publishing (TikTok @mapthepower via Metricool)
+Push the six parts to `europa-2031/epNN/` here, then Metricool createScheduledPost, blogId 8189137, provider tiktok, media = raw.githubusercontent.com URL, tiktokData with title, privacyOption PUBLIC_TO_EVERYONE, isAigc true; text ends with "Fictional simulation. More on Instagram: @cuterandreidaniel" + hashtags. One part a day at 19:30 Europe/Bucharest, continuing the numbering (E2 = parts 7–12, E3 = 13–18).
