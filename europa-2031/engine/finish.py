@@ -5,6 +5,13 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 OUTD = 'out'
+EP = 3                      # episode number; TikTok parts continue the series numbering (E1 = 1-6, E2 = 7-12, ...)
+OFS = 6 * (EP - 1)
+COLD = '00:00 Cold open: 13:40, the second sun'
+THUMBS = [('thumb_a.png', '65 KM', 'TO CUT OFF NATO', 'A_65_KM'),
+          ('thumb_b.png', 'NUKE IN SPACE', None, 'B_NUKE_IN_SPACE'),
+          ('thumb_c.png', 'LIGHTS OUT', None, 'C_LIGHTS_OUT')]
+COVER = ('THE GAP', 'RUSSIA CUTS OFF THE BALTICS')
 os.makedirs(OUTD, exist_ok=True)
 TL = json.load(open('timeline.json'))
 LN = {x['id']: x for x in TL['lines']}
@@ -16,7 +23,7 @@ def run(*a):
 
 # long video
 run('ffmpeg', '-y', '-loglevel', 'error', '-i', 'video_h.mp4', '-i', 'audio/mix.wav', '-c:v', 'copy', '-c:a', 'aac',
-    '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', f'{OUTD}/europa2031_ep02_16x9.mp4')
+    '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', f'{OUTD}/europa2031_ep{EP:02d}_16x9.mp4')
 
 # parts: same ranges as the renderer
 import importlib.util, sys
@@ -29,14 +36,14 @@ for n in range(1, 7):
     run('ffmpeg', '-y', '-loglevel', 'error', '-i', v, '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', 'audio/mix_v.wav',
         '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
         '-af', f'loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.15,afade=t=out:st={max(0, t1 - t0 - 0.6):.2f}:d=0.6',
-        '-shortest', f'{OUTD}/europa2031_ep02_part{n + 6:02d}_9x16.mp4')
+        '-shortest', f'{OUTD}/europa2031_ep{EP:02d}_part{n + OFS:02d}_9x16.mp4')
 
 # chapters
 def mmss(t):
     t = int(t); return f'{t // 60:02d}:{t % 60:02d}'
 
 
-ch = ['00:00 Cold open: 03:12, the flash']
+ch = [COLD]
 for x in TL['lines']:
     if x['kind'] == 'chapter':
         m = x['meta']; ch.append(f"{mmss(x['start'])} Chapter {m['num']} · {m['title'].title()} ({m['when'].title().replace('·', '–')})")
@@ -68,26 +75,25 @@ def thumb(base, l1, l2, out, c2=(235, 64, 52)):
     stroke_text(d, (48, 40), l1, 150, (255, 255, 255))
     if l2: stroke_text(d, (48, 200), l2, 110, c2)
     d.rectangle([48, 640, 470, 690], fill=(150, 20, 20))
-    d.text((62, 646), 'EUROPA 2031 · EP. 2', font=font(36), fill=(255, 255, 255))
+    d.text((62, 646), f'EUROPA 2031 · EP. {EP}', font=font(36), fill=(255, 255, 255))
     im.save(f'{OUTD}/{out}', quality=92)
 
 
-thumb('thumb_a.png', '6 HOURS', 'TO ANSWER A NUKE', 'thumbnail_A_6_HOURS_1280x720.jpg')
-thumb('thumb_b.png', 'NO NUKES?', None, 'thumbnail_B_NO_NUKES_1280x720.jpg')
-thumb('thumb_c.png', 'LOCKED IN', None, 'thumbnail_C_LOCKED_IN_1280x720.jpg')
+for base, l1, l2, tag in THUMBS:
+    thumb(base, l1, l2, f'thumbnail_{tag}_1280x720.jpg')
 
 im = Image.open('cover_base.png').convert('RGB')
 d = ImageDraw.Draw(im)
-stroke_text(d, (540, 300), '6 HOURS', 170, (255, 255, 255), 'ma')
-stroke_text(d, (540, 490), 'TO ANSWER A NUKE', 110, (235, 64, 52), 'ma')
-stroke_text(d, (540, 1640), 'PART 7', 110, (255, 255, 255), 'ma')
+stroke_text(d, (540, 300), COVER[0], 170, (255, 255, 255), 'ma')
+stroke_text(d, (540, 490), COVER[1], 84, (235, 64, 52), 'ma')
+stroke_text(d, (540, 1640), f'PART {OFS + 1}', 110, (255, 255, 255), 'ma')
 im.save(f'{OUTD}/cover_tiktok_1080x1920.jpg', quality=92)
 
 # zip
-with zipfile.ZipFile('europa2031_ep02_parti_si_texte.zip', 'w', zipfile.ZIP_STORED) as z:
+with zipfile.ZipFile(f'europa2031_ep{EP:02d}_parti_si_texte.zip', 'w', zipfile.ZIP_STORED) as z:
     for f in sorted(os.listdir(OUTD)):
         if f.endswith('_16x9.mp4'): continue          # the long video is delivered separately
         z.write(os.path.join(OUTD, f), f)
     for f in sorted(os.listdir('engine_src')):
         z.write(os.path.join('engine_src', f), 'engine_src/' + f)
-print('zip', os.path.getsize('europa2031_ep02_parti_si_texte.zip') // 1e6, 'MB')
+print('zip', os.path.getsize(f'europa2031_ep{EP:02d}_parti_si_texte.zip') // 1e6, 'MB')

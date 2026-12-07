@@ -24,6 +24,11 @@ Speed on 2 CPUs: narrator ~30 s per line; render ~7 frames/s (16:9). Never run t
 ## Fresh container (each episode runs in a new session)
 `bash engine/setup.sh /home/claude/epNN` downloads Natural Earth, fonts, flags, Kokoro + Piper models, installs packages, builds the Python 3.11 Chatterbox venv in /home/claude/tts2 and the narrator reference. ~5 min. Then copy `engine/*` and the previous episode's `ep_tail.py` into the folder, set the paths in `render_all.sh`.
 Run long steps with the Bash background mode (not `nohup &`): plain background jobs get killed.
+If the Bash tool in that session has no background mode, start the step fully detached instead: `setsid nohup bash -c '...' >/dev/null 2>&1 < /dev/null & disown` (this survived in the E3 session) and check the log every 8–10 minutes.
+Narrator: use `run_narr.sh`, not `gen_narr.py` directly. Chatterbox grows to ~6 GB after ~25 lines and is OOM-killed; the wrapper restarts it and `gen_narr.py` skips lines already on disk.
+`align.py` maps Whisper's words back onto the script text (names like Rūta or Suwałki, numbers), so the 9:16 word subtitles show the script spelling.
+`finish.py`: set `EP`, `COLD`, `THUMBS` and `COVER` at the top; part numbers follow `6 * (EP - 1)`. Thumbnail bases are frames: `python3 ep_render.py h thumb_a.png --frame T` (and `v cover_base.png --frame T` for the cover).
+Voices in setup: Piper RO, RU, PL, DE, UA, TR, FR, LT (lt_LT-ingute, added for E3).
 
 ## Publishing (TikTok @mapthepower via Metricool)
 Push the six parts to `europa-2031/epNN/` here, then Metricool createScheduledPost, blogId 8189137, provider tiktok, media = raw.githubusercontent.com URL, tiktokData with title, privacyOption PUBLIC_TO_EVERYONE, isAigc true; text ends with "Fictional simulation. More on Instagram: @cuterandreidaniel" + hashtags. One part a day at 19:30 Europe/Bucharest, continuing the numbering (E2 = parts 7–12, E3 = 13–18).

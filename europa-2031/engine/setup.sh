@@ -11,7 +11,7 @@ cd $W/models
 curl -sL -o model.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 curl -sL -o voices.npz https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 HF=https://huggingface.co/rhasspy/piper-voices/resolve/main
-for v in ro/ro_RO/mihai/medium/ro_RO-mihai-medium ru/ru_RU/denis/medium/ru_RU-denis-medium ru/ru_RU/dmitri/medium/ru_RU-dmitri-medium pl/pl_PL/gosia/medium/pl_PL-gosia-medium de/de_DE/thorsten/medium/de_DE-thorsten-medium uk/uk_UA/ukrainian_tts/medium/uk_UA-ukrainian_tts-medium tr/tr_TR/dfki/medium/tr_TR-dfki-medium fr/fr_FR/siwis/medium/fr_FR-siwis-medium; do b=$(basename $v); curl -sL -o piper/$b.onnx $HF/$v.onnx; curl -sL -o piper/$b.onnx.json $HF/$v.onnx.json; done
+for v in ro/ro_RO/mihai/medium/ro_RO-mihai-medium ru/ru_RU/denis/medium/ru_RU-denis-medium ru/ru_RU/dmitri/medium/ru_RU-dmitri-medium pl/pl_PL/gosia/medium/pl_PL-gosia-medium de/de_DE/thorsten/medium/de_DE-thorsten-medium uk/uk_UA/ukrainian_tts/medium/uk_UA-ukrainian_tts-medium lt/lt_LT/ingute/medium/lt_LT-ingute-medium tr/tr_TR/dfki/medium/tr_TR-dfki-medium fr/fr_FR/siwis/medium/fr_FR-siwis-medium; do b=$(basename $v); curl -sL -o piper/$b.onnx $HF/$v.onnx; curl -sL -o piper/$b.onnx.json $HF/$v.onnx.json; done
 pip install --break-system-packages -q kokoro-onnx piper-tts shapely faster-whisper soundfile librosa 2>&1 | tail -3
 cd /home/claude/tts2 && uv venv -p 3.11 venv && VIRTUAL_ENV=/home/claude/tts2/venv uv pip install -q "chatterbox-tts" "setuptools<81" faster-whisper librosa soundfile 2>&1 | tail -3
 ls -la $W/assets $W/assets/flags | head -50; ls -la $W/models $W/models/piper
