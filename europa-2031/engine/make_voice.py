@@ -13,8 +13,39 @@ _piper = {}
 def resample(a, sr):
     if sr == SR:
         return a.astype(np.float32)
-    n = int(len(a) * SR / sr)
-    return np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype(np.float32)
+    import librosa
+    return librosa.resample(a.astype(np.float32), orig_sr=sr, target_sr=SR, res_type='soxr_hq').astype(np.float32)
+
+
+def compress_pauses(a, max_gap=0.25, thr_db=-42, fade=0.012):
+    """Shorten every silence longer than max_gap to max_gap, with short crossfades (no resampling, no artifacts)."""
+    hop = int(0.01 * SR)
+    n = len(a) // hop
+    if n < 3: return a
+    rms = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, 1) + 1e-12)
+    silent = 20 * np.log10(rms / (np.max(rms) + 1e-9)) < thr_db
+    out, i, last = [], 0, 0
+    keep = int(max_gap * SR); fd = int(fade * SR)
+    while i < n:
+        if silent[i]:
+            j = i
+            while j < n and silent[j]: j += 1
+            s0, s1 = i * hop, j * hop
+            if s1 - s0 > keep and i > 0 and j < n:
+                out.append(a[last:s0 + keep // 2])
+                last = s1 - keep // 2
+            i = j
+        else:
+            i += 1
+    out.append(a[last:])
+    res = out[0]
+    for seg in out[1:]:
+        if len(res) > fd and len(seg) > fd:
+            r = np.linspace(1, 0, fd)
+            res = np.concatenate([res[:-fd], res[-fd:] * r + seg[:fd] * (1 - r), seg[fd:]])
+        else:
+            res = np.concatenate([res, seg])
+    return res.astype(np.float32)
 
 
 def synth(role, text, lid=None):
@@ -66,7 +97,7 @@ def main():
             timeline.append(dict(id=lid, role=None, kind=kind, text=sub, start=round(t, 3), dur=gap, meta=meta))
             track.append(np.zeros(int(gap * SR))); t += gap
             continue
-        a = trim(synth(role, spoken, lid))
+        a = compress_pauses(trim(synth(role, spoken, lid)))
         if kind == 'radio':
             a = radio(a)
         elif kind in ('tv', 'statement'):
@@ -82,6 +113,11 @@ def main():
     sf.write('audio/voice.wav', voice, SR)
     json.dump(dict(total=round(len(voice) / SR, 3), lines=timeline), open('timeline.json', 'w'), indent=1,
               ensure_ascii=False)
+    with open('phrases.csv', 'w') as f:   # start/end of every phrase: scenes and subtitles sync to this
+        f.write('id,kind,start,end,text\n')
+        for x in timeline:
+            if x['kind'] in ('card', 'chapter'): continue
+            f.write(f"{x['id']},{x['kind']},{x['start']:.3f},{x['start'] + x['dur']:.3f},\"{x['text']}\"\n")
     for x in timeline:
         print(f"{x['start']:6.2f} {x['dur']:5.2f} {x['kind']:9} {x['text'][:60]}")
     print('TOTAL', round(len(voice) / SR, 2))

@@ -1,0 +1,61 @@
+EUROPA 2031 · EPISODE 2 · SIX HOURS — UPLOAD TEXTS
+==================================================
+
+YOUTUBE (long video, 16:9) · Sunday 13 Dec
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) NATO Has 6 Hours to Answer a Nuclear Strike
+  B) The US Said No to a Nuclear Response | EUROPA 2031 Ep. 2
+  C) What If Russia Nuked the Black Sea? NATO's 6 Hours
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: Constanța dark, the white flash offshore. Words: 6 HOURS / TO ANSWER A NUKE. Colours: black, white, alarm red. Emotion: urgency.
+  B) Image: the Situation Room board, option 1 "nuclear" struck through in red. Words: NO NUKES? Colours: grey, red. Emotion: dilemma.
+  C) Image: the Bosphorus and Dardanelles with red bars across both straits. Words: LOCKED IN. Colours: dark blue, red. Emotion: trap.
+
+Description:
+A nuclear weapon explodes over the Black Sea and NATO has six hours to answer. Nuclear response, Article 5, the Black Sea Fleet and the Bosphorus: hour by hour in Washington, Brussels, Paris, London, Ankara and Bucharest.
+
+EUROPA 2031 is a fictional simulation series of a Russia–NATO war that starts in the Black Sea. It is not a prediction, and no real leader is portrayed.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+Was America right? Comment one number: 1 yes, conventional was enough · 2 no, it needed a nuclear answer · 3 Europe has to answer for itself.
+Next episode: THE SUWAŁKI GAP — Russia turns north.
+
+Real facts used (everything else is simulation):
+- Montreux Convention (1936): in wartime, Turkey can bar warships of the countries at war (Art. 19–21). Sources: Lieber Institute West Point; Just Security; Lawfare.
+- 28 Feb 2022: Turkey closes the Bosphorus and Dardanelles to warships after Russia's invasion of Ukraine. Sources: USNI News; Naval News; Janes.
+- UK ~225 and France ~290 nuclear warheads (SIPRI Yearbook 2025/2026).
+- July 2025: UK and France sign the Northwood Declaration on coordinating their nuclear forces (SIPRI 2026 coverage).
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, alerts, statements and the memo are fictional.
+
+#EUROPA2031 #WW3 #NATO
+
+Tags (15): EUROPA 2031, WW3 simulation, NATO nuclear response, Article 5, Black Sea Fleet, Bosphorus closed, Montreux Convention, Romania NATO, Constanta, nuclear war simulation, Russia NATO war, what if WW3, Turkey straits, US nuclear policy, geopolitics simulation
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 1.
+Pinned comment: "6 hours. The US said no to a nuclear answer. Was America right? 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 7–12, 9:16, one a day at 19:30, Mon 14 – Sat 19 Dec)
+---------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Fictional simulation; Part {n+1} is on my profile. #EUROPA2031 #ww3 #nato
+Part hooks:
+  7  A nuclear bomb just went off over the Black Sea
+  8  The US had 4 options. One was nuclear (Washington + Brussels)
+  9  Europe has 500 nuclear warheads of its own (London, Paris, Ankara)
+  10 Turkey just locked Russia's fleet inside the Black Sea (+ the US decision)
+  11 The US just hit Russia's Black Sea Fleet
+  12 This sentence split the West (ends on the 1/2/3 poll)
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"Can Turkey really close the Bosphorus?"
+1. Hook: "One country controls the only way in and out of the Black Sea."
+2. Map: Bosphorus, Sea of Marmara, Dardanelles.
+3. The 1936 Montreux Convention: in wartime, if Turkey is not at war, warships of the countries at war may not pass, except to return to their home base (Art. 19). If Turkey is at war, or feels threatened, it decides alone (Art. 20–21).
+4. 28 February 2022: four days after Russia invaded Ukraine, Ankara closed the straits to warships of all countries.
+5. End: "In EUROPA 2031, this rule decides a nuclear crisis. Episode 2 is on my channel."

@@ -16,7 +16,7 @@ def run(*a):
 
 # long video
 run('ffmpeg', '-y', '-loglevel', 'error', '-i', 'video_h.mp4', '-i', 'audio/mix.wav', '-c:v', 'copy', '-c:a', 'aac',
-    '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', f'{OUTD}/europa2031_ep01_16x9.mp4')
+    '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', f'{OUTD}/europa2031_ep02_16x9.mp4')
 
 # parts: same ranges as the renderer
 import importlib.util, sys
@@ -26,20 +26,20 @@ for n in range(1, 7):
     if not os.path.exists(v): continue
     rng = json.load(open(f'part{n}.json'))
     t0, t1 = rng['t0'], rng['t1']
-    run('ffmpeg', '-y', '-loglevel', 'error', '-i', v, '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', 'audio/mix.wav',
+    run('ffmpeg', '-y', '-loglevel', 'error', '-i', v, '-ss', f'{t0:.3f}', '-to', f'{t1:.3f}', '-i', 'audio/mix_v.wav',
         '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
         '-af', f'loudnorm=I=-14:TP=-1.5,afade=t=in:d=0.15,afade=t=out:st={max(0, t1 - t0 - 0.6):.2f}:d=0.6',
-        '-shortest', f'{OUTD}/europa2031_ep01_part{n}_9x16.mp4')
+        '-shortest', f'{OUTD}/europa2031_ep02_part{n + 6:02d}_9x16.mp4')
 
 # chapters
 def mmss(t):
     t = int(t); return f'{t // 60:02d}:{t % 60:02d}'
 
 
-ch = ['00:00 Cold open: 03:12 a.m.']
+ch = ['00:00 Cold open: 03:12, the flash']
 for x in TL['lines']:
     if x['kind'] == 'chapter':
-        m = x['meta']; ch.append(f"{mmss(x['start'])} Chapter {m['num']} · {m['title'].title()} ({m['when']})")
+        m = x['meta']; ch.append(f"{mmss(x['start'])} Chapter {m['num']} · {m['title'].title()} ({m['when'].title().replace('·', '–')})")
 open(f'{OUTD}/chapters.txt', 'w').write('\n'.join(ch) + '\n')
 txt = open('upload_texts.txt').read()
 a = txt.index('00:00 Cold open'); b = txt.index('(chapter times are filled in chapters.txt)')
@@ -61,24 +61,33 @@ def stroke_text(d, xy, s, sz, fill, anchor='la'):
     d.text(xy, s, font=font(sz), fill=fill, stroke_width=max(3, sz // 18), stroke_fill=(0, 0, 0), anchor=anchor)
 
 
-im = Image.open('thumb_base.png').convert('RGB').resize((1280, 720), Image.LANCZOS)
-im = Image.fromarray((np.asarray(im).astype(np.float32) * 1.08).clip(0, 255).astype(np.uint8))
-d = ImageDraw.Draw(im)
-stroke_text(d, (48, 40), 'WW3 STARTED', 120, (255, 255, 255))
-stroke_text(d, (48, 168), 'HERE', 150, (235, 64, 52))
-d.rectangle([48, 640, 470, 690], fill=(150, 20, 20))
-d.text((62, 646), 'EUROPA 2031 · EP. 1', font=font(36), fill=(255, 255, 255))
-im.save(f'{OUTD}/thumbnail_youtube_1280x720.jpg', quality=92)
+def thumb(base, l1, l2, out, c2=(235, 64, 52)):
+    im = Image.open(base).convert('RGB').resize((1280, 720), Image.LANCZOS)
+    im = Image.fromarray((np.asarray(im).astype(np.float32) * 1.08).clip(0, 255).astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    stroke_text(d, (48, 40), l1, 150, (255, 255, 255))
+    if l2: stroke_text(d, (48, 200), l2, 110, c2)
+    d.rectangle([48, 640, 470, 690], fill=(150, 20, 20))
+    d.text((62, 646), 'EUROPA 2031 · EP. 2', font=font(36), fill=(255, 255, 255))
+    im.save(f'{OUTD}/{out}', quality=92)
+
+
+thumb('thumb_a.png', '6 HOURS', 'TO ANSWER A NUKE', 'thumbnail_A_6_HOURS_1280x720.jpg')
+thumb('thumb_b.png', 'NO NUKES?', None, 'thumbnail_B_NO_NUKES_1280x720.jpg')
+thumb('thumb_c.png', 'LOCKED IN', None, 'thumbnail_C_LOCKED_IN_1280x720.jpg')
 
 im = Image.open('cover_base.png').convert('RGB')
 d = ImageDraw.Draw(im)
-stroke_text(d, (540, 300), 'WORLD WAR III', 130, (255, 255, 255), 'ma')
-stroke_text(d, (540, 450), 'STARTED HERE', 130, (235, 64, 52), 'ma')
-stroke_text(d, (540, 1640), 'PART 1', 110, (255, 255, 255), 'ma')
+stroke_text(d, (540, 300), '6 HOURS', 170, (255, 255, 255), 'ma')
+stroke_text(d, (540, 490), 'TO ANSWER A NUKE', 110, (235, 64, 52), 'ma')
+stroke_text(d, (540, 1640), 'PART 7', 110, (255, 255, 255), 'ma')
 im.save(f'{OUTD}/cover_tiktok_1080x1920.jpg', quality=92)
 
 # zip
-with zipfile.ZipFile('europa2031_ep01.zip', 'w', zipfile.ZIP_STORED) as z:
+with zipfile.ZipFile('europa2031_ep02_parti_si_texte.zip', 'w', zipfile.ZIP_STORED) as z:
     for f in sorted(os.listdir(OUTD)):
+        if f.endswith('_16x9.mp4'): continue          # the long video is delivered separately
         z.write(os.path.join(OUTD, f), f)
-print('zip', os.path.getsize('europa2031_ep01.zip') // 1e6, 'MB')
+    for f in sorted(os.listdir('engine_src')):
+        z.write(os.path.join('engine_src', f), 'engine_src/' + f)
+print('zip', os.path.getsize('europa2031_ep02_parti_si_texte.zip') // 1e6, 'MB')

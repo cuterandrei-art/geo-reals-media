@@ -23,13 +23,15 @@ def word_at(line, key, frac=0.5):
     return S(line) + frac * LN[line]['dur']
 
 
-T_SUL = word_at('n15', 'hits', 0.45)
-T_ZONE = word_at('n17', 'closes', 0.5)
-T_MK = word_at('n25', 'hit', 0.2)
-T_NUKE = word_at('n36', 'explodes', 0.62)
-T_DARK = word_at('n37', 'go', 0.6)
-T_CRIMEA = word_at('n30', 'Crimea', 0.85)
-T_SIX = word_at('n38', 'six', 0.4)
+T_NUKE = 0.45
+T_DARK = word_at('n3', 'dark', 0.8)
+T_CALL = word_at('n10', 'Ankara', 0.6)
+T_CLOSE = word_at('n19', 'close', 0.5)
+T_CHOOSE = word_at('n24', 'No', 0.7)
+T_LAUNCH = word_at('n27', 'missiles', 0.3)
+T_HITS = [word_at('n28', 'frigates', 0.6), word_at('n28', 'submarines', 0.6), word_at('n28', 'headquarters', 0.7)]
+T_JETS = word_at('n29', 'down', 0.5)
+T_LEAK = word_at('n34', 'leaks', 0.5)
 CARDS = [x for x in TL['lines'] if x['kind'] in ('card', 'chapter')]
 
 
@@ -45,9 +47,9 @@ def env_steps(points):
 
 
 # ---- drone bed (intensity follows escalation)
-pts = [(0, .5), (S('title') - 0.1, .55), (S('title'), 0.0), (S('n1'), .22), (S('n6'), .26), (S('n14'), .3),
-       (S('n17'), .36), (S('n21'), .45), (S('radar'), .58), (S('tv2a'), .68), (S('n31'), .62), (S('n34'), .75),
-       (T_NUKE - 0.05, .85), (T_NUKE, 0.0), (T_NUKE + 2.5, 0.0), (S('n37'), .45), (TOTAL - 1.5, .55), (TOTAL, 0)]
+pts = [(0, .0), (T_NUKE, 0.0), (T_NUKE + 2.0, .35), (S('title') - 0.1, .55), (S('title'), 0.0), (S('n1'), .5),
+       (S('n6'), .42), (S('n11'), .46), (S('n15'), .5), (S('n19'), .55), (S('n24'), .62), (S('n27'), .75),
+       (S('n31'), .2), (S('n33'), .12), (S('n34'), .45), (S('memo'), .7), (S('n36'), .4), (TOTAL - 1.5, .55), (TOTAL, 0)]
 for x in CARDS[1:]:
     pts += [(x['start'] - 0.05, None), (x['start'] + 0.2, 0.08), (x['start'] + x['dur'] - 0.1, 0.08)]
 pts.sort(key=lambda p: p[0])
@@ -63,22 +65,24 @@ drone = (np.sin(2 * np.pi * 41.2 * t) + 0.7 * np.sin(2 * np.pi * 55.0 * t + 1) +
 rumble = lowpass(rng.normal(0, 1, N), 90) * 6
 bed = (drone * 0.22 + rumble * 0.18) * lfo * inten
 
-# ---- dissonant pad from Article 5 to the detonation
-pad_env = env_steps([(0, 0), (S('tv2a'), 0), (S('tv2a') + 3, .5), (T_NUKE - 0.05, .9), (T_NUKE, 0), (TOTAL, 0)])
+# ---- dissonant pad under the decision and the strike
+pad_env = env_steps([(0, 0), (S('n24'), 0), (S('n24') + 3, .5), (T_HITS[2], .9), (S('n31'), 0), (S('memo') - 1, 0),
+                     (S('memo'), .7), (S('n36'), 0), (TOTAL, 0)])
 pad = sum(np.sign(np.sin(2 * np.pi * f * t)) * a for f, a in [(110, .5), (116.5, .35), (164.8, .3), (174.6, .2)])
 bed += lowpass(pad, 900) * 0.05 * pad_env
 
-# ---- heartbeat pulse from the radar call to the detonation
+# ---- clock pulse (the six hours running) from the cold open to the deadline
 pulse = np.zeros(N)
-k = S('n34')
-while k < T_NUKE - 0.3:
-    for off, amp in [(0, 1.0), (0.22, 0.6)]:
-        i0 = int((k + off) * SR); n = int(0.25 * SR)
-        if i0 + n < N:
-            tt = np.arange(n) / SR
-            pulse[i0:i0 + n] += amp * np.sin(2 * np.pi * (60 - 25 * tt) * tt) * np.exp(-tt * 18)
-    k += 1.0 - 0.25 * min(1, (k - S('n34')) / (T_NUKE - S('n34')))
-bed += pulse * 0.35
+k = S('c0a')
+while k < S('n31') - 0.3:
+    if not any(x['start'] - 0.2 <= k <= x['start'] + x['dur'] for x in TL['lines'] if x['kind'] in ('card', 'chapter')):
+        for off, amp in [(0, 1.0), (0.22, 0.6)]:
+            i0 = int((k + off) * SR); n = int(0.25 * SR)
+            if i0 + n < N:
+                tt = np.arange(n) / SR
+                pulse[i0:i0 + n] += amp * np.sin(2 * np.pi * (60 - 25 * tt) * tt) * np.exp(-tt * 18)
+    k += 1.0 - 0.2 * min(1, (k - S('c0a')) / (S('n31') - S('c0a')))
+bed += pulse * 0.22
 
 sfx = np.zeros(N)
 
@@ -124,28 +128,33 @@ def tick():
     return np.sin(2 * np.pi * 2200 * tt) * np.exp(-tt * 120)
 
 
-# cold open: radio static, a deep hit as the title arrives
-add(static(0.35), S('open') + 0.05, 0.3)
-add(boom(4.0, 60, 20, 0.6), S('n0a') - 0.2, 0.7)
-add(whoosh(1.4, rev=True), S('title') - 0.9, 0.45)
-add(boom(3.0, 75, 28, 0.5), S('title') + 0.1, 0.6)
-for x in CARDS[1:]:
-    add(whoosh(1.0, rev=True), x['start'] - 0.6, 0.3)
-    add(boom(1.4, 90, 40, 0.2), x['start'] + 0.05, 0.35)
-add(boom(1.8, 110, 40, 0.5), T_SUL, 0.45)
-add(boom(1.0, 70, 30, 0.3), T_ZONE, 0.3)
-add(siren(LN['radar']['dur'] + 3.0), S('radar') + 0.2, 0.05)
-add(whoosh(1.8), S('radar') + 0.6, 0.25)
-add(boom(2.8, 95, 30, 0.8), T_MK, 0.85)
-add(boom(2.4, 85, 28, 0.7), T_MK + 0.25, 0.6)
-for i in range(3):
-    add(boom(1.8, 100, 35, 0.6), T_CRIMEA - 0.2 + 0.2 * i, 0.35)
-add(whoosh(2.2), T_NUKE - 2.0, 0.35)
+# cold open: black, then the flash
 add(boom(7.0, 70, 18, 1.2), T_NUKE, 1.0)
 n = int(3.5 * SR); tt = np.arange(n) / SR
 add(np.sin(2 * np.pi * 3400 * tt) * np.exp(-tt * 1.1) * np.minimum(1, tt / 0.3), T_NUKE + 0.4, 0.035)
+add(static(0.35), S('open') + 0.05, 0.3)
+add(whoosh(1.4, rev=True), S('title') - 0.9, 0.45)
+add(boom(3.0, 75, 28, 0.5), S('title') + 0.1, 0.6)
+for x in CARDS[1:]:   # chapter cut: whoosh in, soft drum on the card, whoosh out into the whip-pan
+    add(whoosh(1.0, rev=True), x['start'] - 0.6, 0.3)
+    add(boom(1.4, 90, 40, 0.2), x['start'] + 0.05, 0.35)
+    add(whoosh(0.45), x['start'] + x['dur'] - 0.1, 0.22)
 add(static(0.5), T_DARK, 0.25)
 add(boom(2.0, 60, 25, 0.4), T_DARK, 0.4)
+def ring():
+    n = int(1.2 * SR); tt = np.arange(n) / SR
+    s_ = (np.sin(2 * np.pi * 440 * tt) + np.sin(2 * np.pi * 480 * tt)) * ((tt % 0.6) < 0.4)
+    return s_ * np.minimum(1, tt / 0.02)
+add(ring(), T_CALL, 0.12)
+add(boom(1.6, 100, 40, 0.4), T_CLOSE, 0.4)
+add(boom(1.2, 90, 45, 0.3), T_CHOOSE, 0.35)
+for i in range(6):
+    add(whoosh(1.6), T_LAUNCH + 0.5 * i, 0.12)
+for i, th in enumerate(T_HITS):
+    add(boom(2.4, 95, 30, 0.7), th, 0.6)
+    add(boom(1.8, 85, 28, 0.5), th + 0.35, 0.35)
+add(boom(1.6, 110, 40, 0.5), T_JETS, 0.4)
+add(static(0.3), T_LEAK, 0.18)
 # TV wall: a short news sting at every channel switch, a soft hit when official statements start
 def sting():
     n = int(0.35 * SR); tt = np.arange(n) / SR
@@ -158,10 +167,6 @@ for x in TL['lines']:
         add(whoosh(0.5), x['start'] - 0.3, 0.12)
     if x['kind'] == 'statement':
         add(boom(1.2, 90, 45, 0.2), x['start'] - 0.25, 0.25)
-# countdown ticks
-k = T_SIX
-while k < S('end') + 0.2:
-    add(tick(), k, 0.18); k += 1.0
 # end card hit
 add(boom(3.0, 75, 28, 0.5), S('end') + 0.3, 0.6)
 
@@ -176,4 +181,23 @@ mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix = mix / np.max(np.abs(mix)) * 0.95
 fade = np.minimum(1, (N - np.arange(N)) / (0.8 * SR))
 sf.write('audio/mix.wav', (mix * fade).astype(np.float32), SR)
-print('mix', round(N / SR, 2), 's; nuke at', round(T_NUKE, 2))
+
+# 9:16 parts: same mix plus a discreet drum tick on every camera cut (renderer cuts every 3.0 s inside each map scene)
+SHOT = 3.0
+starts = [S('c0a') * 0 + 0.0] + [LN[x['id']]['start'] for x in TL['lines'] if False]
+scene_starts = [0.0] + [S(f) for f in ('n1', 'n6', 'n11', 'n15', 'n19', 'n24', 'n27', 'n31', 'n34')]
+ends = [S('title')] + [S(c) for c in ('ch2', 'ch3', 'ch4', 'ch5', 'ch6', 'ch7', 'ch8', 'ch9')] + [TOTAL]
+def drum():
+    n = int(0.18 * SR); tt = np.arange(n) / SR
+    return (np.sin(2 * np.pi * (140 - 60 * tt) * tt) * np.exp(-tt * 30) + lowpass(rng.normal(0, 1, n), 2500) * np.exp(-tt * 60) * 0.3)
+cut = np.zeros(N)
+for s0, e0 in zip(scene_starts, ends):
+    k = s0 + SHOT
+    while k < e0 - 0.5:
+        i0 = int(k * SR); d = drum()
+        if i0 + len(d) < N: cut[i0:i0 + len(d)] += d
+        k += SHOT
+mixv = mix * fade + cut * 0.10
+mixv = mixv / max(1.0, np.max(np.abs(mixv)) / 0.95)
+sf.write('audio/mix_v.wav', mixv.astype(np.float32), SR)
+print('mix', round(N / SR, 2), 's')
