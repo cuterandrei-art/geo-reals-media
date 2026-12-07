@@ -1,0 +1,76 @@
+EUROPA 2031 · EPISODE 4 · BLACKOUT — UPLOAD TEXTS
+==================================================
+
+YOUTUBE (long video, 16:9) · Sunday 27 Dec
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) Europe Goes Dark: The Blackout War
+  B) 11 Countries Lose Power in 90 Seconds | EUROPA 2031 Ep. 4
+  C) What If Russia Attacked Europe's Power Grid?
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: Europe at night, eleven countries going black, a few cities still lit. Words: LIGHTS OUT / IN 11 COUNTRIES. Colours: black, warm amber, alarm red. Emotion: shock.
+  B) Image: the air-defence slide with the red "6 DAYS". Words: 6 DAYS / OF MISSILES LEFT. Colours: dark blue, red. Emotion: countdown.
+  C) Image: the social wall with a red FAKE stamp over a "Berlin accepts" post. Words: FAKE. Colours: grey, red. Emotion: distrust.
+
+Description:
+A power grid attack turns off eleven European countries in ninety seconds: sabotage on the railways, drones on substations, deepfake war videos and refugees from Odesa.
+Then Europe learns it has air-defence missiles for six more days. Episode 4 of the EUROPA 2031 WW3 simulation.
+
+EUROPA 2031 is a fictional simulation series of a Russia–NATO war that starts in the Black Sea. It is not a prediction, and no real leader is portrayed.
+
+00:00 Cold open: 19:02, eleven countries go dark
+00:30 Chapter 1 · The Offer (Day 11 – 16 March 2031 – 10:00 – Brussels)
+01:23 Chapter 2 · One Machine (22:00 – Europe's Grid)
+02:15 Chapter 3 · The First Night (Day 12 – 17 March – 02:00 – Germany)
+03:17 Chapter 4 · The Rails (06:00 – Poland)
+04:09 Chapter 5 · The Wall (09:00 – Every Phone In Europe)
+04:56 Chapter 6 · The Roads West (12:00 – Odesa – The Prut)
+05:56 Chapter 7 · 19:02 (Day 12 – 17 March – Evening)
+06:48 Chapter 8 · The Dark Continent (22:00 – Europe)
+07:37 Chapter 9 · The Shield (Day 13 – 18 March – 03:00)
+08:31 Chapter 10 · Six Days (09:00 – NATO HQ – Brussels)
+
+What should Europe do? Comment one number: 1 take Moscow's offer · 2 ask Washington for every missile it has · 3 strike the launchers inside Russia.
+Next episode: ISTANBUL — the armistice.
+
+Real facts used (everything else is simulation):
+- Continental Europe's synchronous grid runs at 50 Hz and serves hundreds of millions of people; the Baltic states joined it on 9 Feb 2025 (ENTSO-E; Al Jazeera, https://www.aljazeera.com/news/2025/2/8/baltic-states-switch-off-russian-power).
+- 28 Apr 2025: Spain and Portugal lose almost all power; outages of up to ten hours; ENTSO-E's final report (March 2026) finds many interacting factors, no single cause. Sources: Euronews (https://www.euronews.com/2026/03/20/perfect-storm-of-multiple-factors-behind-2025-iberia-power-blackout-experts-say); PV Tech (https://www.pv-tech.org/combination-of-voltage-and-oscillation-caused-iberian-blackout-says-entso-e-report/); ENTSO-E (https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/).
+- 23 Dec 2015: hackers cut power to about 230,000 people in western Ukraine for up to six hours; attributed to Sandworm. Sources: Wikipedia (https://en.wikipedia.org/wiki/2015_Ukraine_power_grid_hack); CFR (https://www.cfr.org/cyber-operations/compromise-of-a-power-grid-in-eastern-ukraine).
+- Nov 2025: an explosion damages the Warsaw–Lublin railway near Mika; Poland calls it an unprecedented act of sabotage and blames two men working for Russia's FSB. Sources: Euronews (https://euronews.com/2025/11/17/polands-prime-minister-calls-weekend-rail-line-explosion-near-warsaw-act-of-sabotage); Meduza (https://meduza.io/en/feature/2025/11/19/poland-links-railway-sabotage-to-two-ukrainians-working-for-russia-s-fsb).
+- Mar 2022: a deepfake video of Ukraine's president asking soldiers to surrender spreads online and is taken down (widely reported, e.g. NPR, Reuters).
+- European Sky Shield Initiative, founded Oct 2022, 24 European states by 2025. Source: https://en.wikipedia.org/wiki/European_Sky_Shield_Initiative
+- PAC-3 MSE: about 620 delivered in 2025; a Jan 2026 framework deal aims at 2,000 a year. Source: The Aviationist (https://theaviationist.com/2026/01/06/lockheed-martin-pac-3-mse-production-2000-year/).
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, alerts, statements, social posts and the slide are fictional.
+
+#EUROPA2031 #WW3 #NATO
+
+Tags (15): EUROPA 2031, WW3 simulation, power grid attack, Europe blackout, sabotage Europe, deepfake war, Russia NATO war, hybrid war, European grid 50 Hz, Iberian blackout, Patriot missiles, European Sky Shield, Odesa refugees, what if WW3, geopolitics simulation
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 1.
+Pinned comment: "Six days of interceptors left. What should Europe do? 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 19–24, 9:16, one a day at 19:30, Sat 19 – Thu 24 Dec)
+---------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Part hooks:
+  19 11 countries just went dark in 90 seconds #blackout
+  20 Europe runs on one machine. Someone just attacked it #powergrid
+  21 A fake video just ended the war. For 40 million people #deepfake
+  22 Half a million people are fleeing Odesa #odesa
+  23 50 hertz. 49.5. 49.2. Then darkness #europe
+  24 Europe can defend its sky for 6 more days #airdefense
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"How long can Europe's air defense last?"
+1. Hook: "The best missile shield in Europe is limited by one number: how many interceptors a factory can make."
+2. The Patriot PAC-3 MSE: about 620 delivered in 2025 (Lockheed Martin).
+3. January 2026: a framework deal to reach 2,000 a year, over seven years.
+4. Since October 2022, 24 European states have joined the European Sky Shield Initiative to buy air defence together.
+5. A single night of mass drone and missile attacks can use dozens of interceptors.
+6. End: "In EUROPA 2031, Europe runs out in six days. Episode 4 is on my channel."
+Sources: The Aviationist; Wikipedia "European Sky Shield Initiative".

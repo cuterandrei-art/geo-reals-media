@@ -1,11 +1,11 @@
 set -x
-W=${1:-/home/claude/ep03}; mkdir -p $W/assets/flags $W/models/piper /home/claude/tts2/out
+export W=${1:-/home/claude/ep03}; mkdir -p $W/assets/flags $W/models/piper /home/claude/tts2/out
 cd $W/assets
 curl -sL -o ne_10m_admin_0_countries.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson
 curl -sL -o Oswald.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf"
 curl -sL -o Montserrat.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/montserrat/Montserrat%5Bwght%5D.ttf"
 curl -sL -o IBMPlexMono-Medium.ttf https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexmono/IBMPlexMono-Medium.ttf
-for c in ro ru us fr gb de pl tr ua md bg eu hu it es nl be gr fi se no ee lv lt sk cz by cn; do curl -sL -o flags/$c.png https://flagcdn.com/w320/$c.png; done
+for c in ro ru us fr gb de pl tr ua md bg eu hu it es nl be gr fi se no ee lv lt sk cz by cn dk; do curl -sL -o flags/$c.png https://flagcdn.com/w320/$c.png; done
 curl -sL -o ne_10m_rivers.geojson https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson
 cd $W/models
 curl -sL -o model.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
@@ -15,6 +15,19 @@ for v in ro/ro_RO/mihai/medium/ro_RO-mihai-medium ru/ru_RU/denis/medium/ru_RU-de
 pip install --break-system-packages -q kokoro-onnx piper-tts shapely faster-whisper soundfile librosa 2>&1 | tail -3
 cd /home/claude/tts2 && uv venv -p 3.11 venv && VIRTUAL_ENV=/home/claude/tts2/venv uv pip install -q "chatterbox-tts" "setuptools<81" faster-whisper librosa soundfile 2>&1 | tail -3
 ls -la $W/assets $W/assets/flags | head -50; ls -la $W/models $W/models/piper
+# NATO-style emblem (no official flag file on flagcdn): dark blue with a white compass rose
+python3 - <<'PY2'
+from PIL import Image, ImageDraw
+import math, os
+p = os.path.join(os.environ.get('W', '/home/claude/ep03'), 'assets/flags/nato.png')
+im = Image.new('RGB', (320, 240), (0, 40, 104)); d = ImageDraw.Draw(im); cx, cy = 160, 120
+d.ellipse([cx - 46, cy - 46, cx + 46, cy + 46], outline=(255, 255, 255), width=6)
+for k in range(4):
+    a = k * math.pi / 2
+    tip = (cx + 92 * math.cos(a), cy + 92 * math.sin(a)); l = (cx + 14 * math.cos(a + math.pi / 2), cy + 14 * math.sin(a + math.pi / 2))
+    r = (cx + 14 * math.cos(a - math.pi / 2), cy + 14 * math.sin(a - math.pi / 2)); d.polygon([tip, l, (cx, cy), r], fill=(255, 255, 255))
+im.save(p)
+PY2
 echo SETUP_DONE
 # narrator reference (synthetic Kokoro af_heart, pilot lines) for Chatterbox
 cd $W && python3 - <<'PY'

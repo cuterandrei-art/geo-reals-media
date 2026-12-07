@@ -5,13 +5,13 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 OUTD = 'out'
-EP = 3                      # episode number; TikTok parts continue the series numbering (E1 = 1-6, E2 = 7-12, ...)
+EP = 4                      # episode number; TikTok parts continue the series numbering (E1 = 1-6, E2 = 7-12, ...)
 OFS = 6 * (EP - 1)
-COLD = '00:00 Cold open: 13:40, the second sun'
-THUMBS = [('thumb_a.png', '65 KM', 'TO CUT OFF NATO', 'A_65_KM'),
-          ('thumb_b.png', 'NUKE IN SPACE', None, 'B_NUKE_IN_SPACE'),
-          ('thumb_c.png', 'LIGHTS OUT', None, 'C_LIGHTS_OUT')]
-COVER = ('THE GAP', 'RUSSIA CUTS OFF THE BALTICS')
+COLD = '00:00 Cold open: 19:02, eleven countries go dark'
+THUMBS = [('thumb_a.png', 'LIGHTS OUT', 'IN 11 COUNTRIES', 'A_LIGHTS_OUT'),
+          ('thumb_b.png', '6 DAYS', 'OF MISSILES LEFT', 'B_6_DAYS'),
+          ('thumb_c.png', 'FAKE', None, 'C_FAKE')]
+COVER = ('BLACKOUT', 'EUROPE GOES DARK')
 os.makedirs(OUTD, exist_ok=True)
 TL = json.load(open('timeline.json'))
 LN = {x['id']: x for x in TL['lines']}
@@ -39,6 +39,14 @@ for n in range(1, 7):
         '-shortest', f'{OUTD}/europa2031_ep{EP:02d}_part{n + OFS:02d}_9x16.mp4')
 
 # chapters
+KEEP = {'NATO', 'HQ', 'US', 'EU', 'UK', 'KM', 'F-35', 'EMP', 'UN'}
+
+
+def tc(s):
+    """Title case that keeps acronyms and lowercases after an apostrophe (EUROPE'S -> Europe's)."""
+    return ' '.join(w if w in KEEP else (w[:1] + w[1:].lower()) for w in s.split(' '))
+
+
 def mmss(t):
     t = int(t); return f'{t // 60:02d}:{t % 60:02d}'
 
@@ -46,7 +54,7 @@ def mmss(t):
 ch = [COLD]
 for x in TL['lines']:
     if x['kind'] == 'chapter':
-        m = x['meta']; ch.append(f"{mmss(x['start'])} Chapter {m['num']} · {m['title'].title()} ({m['when'].title().replace('·', '–')})")
+        m = x['meta']; ch.append(f"{mmss(x['start'])} Chapter {m['num']} · {tc(m['title'])} ({tc(m['when']).replace('·', '–')})")
 open(f'{OUTD}/chapters.txt', 'w').write('\n'.join(ch) + '\n')
 txt = open('upload_texts.txt').read()
 a = txt.index('00:00 Cold open'); b = txt.index('(chapter times are filled in chapters.txt)')
