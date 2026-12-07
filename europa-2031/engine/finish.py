@@ -5,13 +5,13 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 OUTD = 'out'
-EP = 4                      # episode number; TikTok parts continue the series numbering (E1 = 1-6, E2 = 7-12, ...)
+EP = 5                      # episode number; TikTok parts continue the series numbering (E1 = 1-6, E2 = 7-12, ...)
 OFS = 6 * (EP - 1)
-COLD = '00:00 Cold open: 19:02, eleven countries go dark'
-THUMBS = [('thumb_a.png', 'LIGHTS OUT', 'IN 11 COUNTRIES', 'A_LIGHTS_OUT'),
-          ('thumb_b.png', '6 DAYS', 'OF MISSILES LEFT', 'B_6_DAYS'),
-          ('thumb_c.png', 'FAKE', None, 'C_FAKE')]
-COVER = ('BLACKOUT', 'EUROPE GOES DARK')
+COLD = '00:00 Cold open: day 41, the signatures'
+THUMBS = [('thumb_a.png', 'DAY 41', 'THE GUNS GO QUIET', 'A_DAY_41'),
+          ('thumb_b.png', 'NO ONE', 'WAS PUNISHED', 'B_NO_ONE_PUNISHED'),
+          ('thumb_c.png', '400 BILLION', None, 'C_400_BILLION')]
+COVER = ('DAY 41', 'THE ISTANBUL ARMISTICE')
 os.makedirs(OUTD, exist_ok=True)
 TL = json.load(open('timeline.json'))
 LN = {x['id']: x for x in TL['lines']}
@@ -44,7 +44,8 @@ KEEP = {'NATO', 'HQ', 'US', 'EU', 'UK', 'KM', 'F-35', 'EMP', 'UN'}
 
 def tc(s):
     """Title case that keeps acronyms and lowercases after an apostrophe (EUROPE'S -> Europe's)."""
-    return ' '.join(w if w in KEEP else (w[:1] + w[1:].lower()) for w in s.split(' '))
+    cap = lambda w: w if w in KEEP else (w[:1] + w[1:].lower())
+    return ' '.join('–'.join(cap(p) for p in w.split('–')) for w in s.split(' '))
 
 
 def mmss(t):
