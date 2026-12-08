@@ -218,21 +218,11 @@ def shot_cam(sc, t):
     u = (t - sc['t0']) / max(sc['t1'] - sc['t0'], 0.01)
     c = lerp_cam(sc['a'], sc['b'], min(u, 1))
     w = t - sc['t0']
-    if w < 0.45:  # whip: fast pan settling on the opening frame
+    if w < 0.45 and not V:  # whip: fast pan settling on the opening frame (16:9 only)
         k = (1 - ease(w / 0.45))
         c = c + np.array([k * 0.55 * W / c[2], -k * 0.12 * H / c[2], 0])
-    if V:
-        n = int(w // SHOT)
-        z, dx, dy = _PUNCH[n % len(_PUNCH)] if n else _PUNCH[0]
-        uu = (w % SHOT) / SHOT
-        z *= 1 + 0.05 * uu                              # slow push inside each shot
-        c = np.array([c[0] + dx * W / c[2] * 0.5, c[1] + dy * H / c[2] * 0.5, c[2] * z])
-    if PART and sc.get('poi'):
-        p0 = PARTS[PART][0]
-        if p0 - 0.5 <= t < p0 + 2.6:                   # parts open on a close-up, never the wide map
-            k = 1 - ease(max(0.0, (t - p0 - 1.6) / 1.0))
-            cp = cam(*sc['poi']); cp[2] *= 1 + 0.06 * min(1, (t - p0 + 0.5) / 2.6)
-            c = lerp_cam(c, cp, k) if k < 1 else cp
+    if V:  # 9:16: one smooth, slow push-in per scene
+        c = np.array([c[0], c[1], c[2] * (1 + 0.06 * ease(min(u, 1)))])
     return c
 
 
@@ -514,7 +504,7 @@ def options_board(fr, t):
 def big_title(fr, l1, l2, a, y=None):
     if a <= 0: return
     if V:
-        y = y or 520
+        y = min(y or 520, 980)
         blit(fr, text_spr(l1, 'osw', 112, (255, 255, 255), 700, stroke=4), W // 2, y, a, 'ct')
         blit(fr, text_spr(l2, 'osw', 84, (235, 64, 52), 700, stroke=4), W // 2, y + 134, a, 'ct')
     else:
@@ -959,8 +949,8 @@ PARTS = {
     2: (S('n6') - 0.2, S('ch4') - 0.3, 'THE US HAD 4 OPTIONS. ONE WAS NUCLEAR.'),
     3: (S('n15') - 0.2, S('n22') - 0.3, 'EUROPE HAS 500 NUCLEAR WARHEADS OF ITS OWN'),
     4: (S('n22') - 0.2, S('ch7') - 0.3, "TURKEY JUST LOCKED RUSSIA'S FLEET IN THE BLACK SEA"),
-    5: (S('n27') - 0.2, S('n33') - 0.3, "THE US JUST HIT RUSSIA'S BLACK SEA FLEET"),
-    6: (S('n33') - 0.2, TOTAL, 'THIS SENTENCE SPLIT THE WEST'),
+    5: (S('ch7') - 0.2, S('n33') - 0.3, "THE US JUST HIT RUSSIA'S BLACK SEA FLEET"),
+    6: (S('n31') - 0.2, TOTAL, 'THIS SENTENCE SPLIT THE WEST'),
 }
 
 
@@ -1017,7 +1007,11 @@ def draw_subs(fr, t):
     for a, b, txt in PAIRS:
         if a - 0.04 <= t < b:
             u = ease(min(1, (t - a + 0.04) / 0.08))
-            s_ = text_spr(txt, 'mont', int(96 * (0.9 + 0.1 * u)), (255, 255, 255), 900, stroke=9)
+            sz = 96
+            s_ = text_spr(txt, 'mont', int(sz * (0.9 + 0.1 * u)), (255, 255, 255), 900, stroke=9)
+            while s_.shape[1] > W - 60 and sz > 48:
+                sz -= 8
+                s_ = text_spr(txt, 'mont', int(sz * (0.9 + 0.1 * u)), (255, 255, 255), 900, stroke=9)
             blit(fr, s_, W // 2, int(H * 0.705), 1.0, 'cm')
             return
 
