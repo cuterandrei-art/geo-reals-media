@@ -1,0 +1,60 @@
+EUROPA 2031 · EPISODE 6 · WHO PAYS? EUROPE'S HAMILTON MOMENT — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 10 Jan
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) Who Pays for the War? Europe's Hamilton Moment
+  B) France Just Vetoed Europe's Army Budget | EUROPA 2031 Ep. 6
+  C) Can Europe Become a Federation Without France?
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: Europe with the bill panel and damage markers. Words: WHO PAYS? / €1.2 TRILLION. Colours: night blue, amber, red. Emotion: weight.
+  B) Image: Paris with a red VETO stamp. Words: VETO. Colours: dark blue, red. Emotion: shock.
+  C) Image: Europe with the first federation countries in blue and France in grey. Words: WITHOUT / FRANCE?. Colours: blue, grey. Emotion: rupture.
+
+Description:
+EU joint debt after the war: a permanent defence bond, eurobonds for an EU army, Europe's defence spending and who pays for it, from Hamilton's 1790 deal to NextGenerationEU.
+Then France vetoes, and Berlin proposes a federation without France. Episode 6, the start of season 2 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+Can Europe become a federation without France? Comment one number: 1 yes, go now · 2 no, wait for Paris · 3 no federation at all.
+Next episode: WHO HOLDS THE BUTTON? Europe's bomb.
+
+Real facts used (everything else is simulation):
+- 1790: Alexander Hamilton's plan makes the federal government assume the states' war debts; the deal is tied to placing the capital on the Potomac (Compromise of 1790).
+- Jul 2020: the EU agrees NextGenerationEU, €750 billion borrowed jointly on the markets; Germany's then finance minister called it a "Hamilton moment" (Atlantic Council: https://www.atlanticcouncil.org/blogs/new-atlanticist/the-eu-recovery-plan-a-merkel-but-not-a-hamilton-moment/).
+- 18 Mar 2025: the Bundestag exempts defence spending above 1% of GDP from Germany's debt brake (Euronews: https://www.euronews.com/2025/03/18/germanys-parliament-passes-historic-package-boosting-defence-spending; NPR: https://www.npr.org/2025/03/18/g-s1-54475/germany-defense-spending-merz-debt-brake-parliament).
+- 27 May 2025: the Council adopts SAFE, €150 billion in loans for joint defence procurement (EEAS: https://www.eeas.europa.eu/delegations/ukraine/safe-council-adopts-%E2%82%AC150-billion-boost-joint-procurement-european-security-and-defence_en).
+- 25 Jun 2025: at The Hague summit, NATO allies commit to 5% of GDP on defence and security by 2035 (NATO: https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2025/06/25/the-hague-summit-declaration).
+- The EU's long-term budget is about 1% of the member states' gross national income.
+- Dec 2011: the UK blocks an EU treaty change; 25 states sign the Fiscal Compact outside EU law in March 2012.
+- France is the only EU member with nuclear weapons and a permanent seat on the UN Security Council.
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, statements, the bond proposal and the vote are fictional.
+
+#EUROPA2031 #EU #Europe
+
+Tags (15): EUROPA 2031, EU joint debt, eurobonds, EU army, European defence bond, defense spending Europe, Hamilton moment, NextGenerationEU, SAFE defence loans, NATO 5 percent, France veto, European federation, Fiscal Compact, geopolitics simulation, future of Europe
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 2.
+Pinned comment: "France vetoed. Should Europe federate without France? 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 31–36, 9:16, one a day at 19:30, Thu 31 Dec – Tue 5 Jan)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"Who pays for Europe's defense today"
+1. Hook: "Europe has 27 defence budgets, and almost no common one."
+2. The EU's own budget: about 1% of members' national income.
+3. March 2025: Germany frees defence spending above 1% of GDP from its debt brake.
+4. May 2025: the EU's SAFE instrument, €150 billion in loans for buying weapons together.
+5. June 2025: NATO's new target, 5% of GDP by 2035.
+6. End: "In EUROPA 2031, the war forces the question: who pays? Episode 6 is on my channel."

@@ -32,3 +32,6 @@ Voices in setup: Piper RO, RU, PL, DE, UA, TR, FR, LT (lt_LT-ingute, added for E
 
 ## Publishing (TikTok @mapthepower via Metricool)
 Push the six parts to `europa-2031/epNN/` here, then Metricool createScheduledPost, blogId 8189137, provider tiktok, media = raw.githubusercontent.com URL, tiktokData with title, privacyOption PUBLIC_TO_EVERYONE, isAigc true; text ends with "Fictional simulation. More on Instagram: @cuterandreidaniel" + hashtags. One part a day at 19:30 Europe/Bucharest, continuing the numbering (E2 = parts 7–12, E3 = 13–18).
+
+### patch_tail.py (from episode 6)
+Run after assembling `ep_tail.py`: `python3 engine/patch_tail.py ep_tail.py`. It shrinks 9:16 subtitles that would be wider than the frame and keeps `big_title` above the subtitle band in 9:16 (y ≤ 980). Keep poll-board titles under about 36 characters and put legends at y = 1470 in 9:16 so they do not collide with subtitles.
