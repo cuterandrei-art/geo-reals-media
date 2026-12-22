@@ -30,8 +30,8 @@ Narrator: use `run_narr.sh`, not `gen_narr.py` directly. Chatterbox grows to ~6 
 `finish.py`: set `EP`, `COLD`, `THUMBS` and `COVER` at the top; part numbers follow `6 * (EP - 1)`. Thumbnail bases are frames: `python3 ep_render.py h thumb_a.png --frame T` (and `v cover_base.png --frame T` for the cover).
 Voices in setup: Piper RO, RU, PL, DE, UA, TR, FR, LT (lt_LT-ingute, added for E3).
 
-## Publishing (TikTok @mapthepower via Metricool)
-Push the six parts to `europa-2031/epNN/` here, then Metricool createScheduledPost, blogId 8189137, provider tiktok, media = raw.githubusercontent.com URL, tiktokData with title, privacyOption PUBLIC_TO_EVERYONE, isAigc true; text ends with "Fictional simulation. More on Instagram: @cuterandreidaniel" + hashtags. One part a day at 19:30 Europe/Bucharest, continuing the numbering (E2 = parts 7–12, E3 = 13–18).
+## Publishing (TikTok @mapthepower via Buffer)
+Metricool's free quota is used up, so the series goes out through Buffer (org 6afcc4e20f3540ca1a68b2ef, TikTok channel 6afcc5f0ece6dfde5ffec030, max 10 scheduled posts at a time). Each finished episode adds `captions/epNN.json`; a daily task takes the next parts from there. One part a day at 19:30 Europe/Bucharest. See RUN_NEXT.md.
 
 ### patch_tail.py (from episode 6)
 Run after assembling `ep_tail.py`: `python3 engine/patch_tail.py ep_tail.py`. It shrinks 9:16 subtitles that would be wider than the frame and keeps `big_title` above the subtitle band in 9:16 (y ≤ 980). Keep poll-board titles under about 36 characters and put legends at y = 1470 in 9:16 so they do not collide with subtitles.
