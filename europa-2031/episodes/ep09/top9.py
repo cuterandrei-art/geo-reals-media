@@ -23,7 +23,7 @@ EU27 = {'BEL': (4.35, 50.85), 'LUX': (6.13, 49.61), 'DEU': (13.4, 52.52), 'ITA':
 # ---- the night: when each country turns blue (yes) or amber (no)
 T_18 = W_('n40', 'Eighteen', 0.75)
 T_FR = S('n42')
-T_WIN = S('n60')
+T_WIN = S('n60') + 0.7
 YES = {'LTU': S('tv1a') + 0.4, 'ROU': S('tv1b') + 0.4, 'ITA': S('tv1c') + 0.4, 'DEU': S('tv1d') + 0.4,
        'EST': W_('n39', 'Baltic', 0.5), 'LVA': W_('n39', 'Baltic', 0.5) + 0.25, 'FIN': W_('n39', 'Finland', 0.65), 'POL': W_('n39', 'Poland', 0.75),
        'ESP': W_('n40', 'Spain', 0.25), 'PRT': W_('n40', 'Portugal', 0.3), 'GRC': W_('n40', 'Greece', 0.35), 'BEL': W_('n40', 'Belgium', 0.55), 'SWE': W_('n40', 'Sweden', 0.62)}
@@ -40,7 +40,7 @@ def n_no(t): return 7 if t < S('title') else sum(1 for v in NO.values() if t >= 
 
 # ---- Hungarian turnout
 _TO = [(S('ch9'), 0.0), (W_('n52', 'three', 0.4), 0.0), (W_('n52', 'twenty', 0.6), 29.0), (W_('n52', 'five', 0.8), 29.0), (W_('n52', 'thirty', 0.9), 36.0), (S('n53') + 1.0, 36.0), (E('n53'), 44.5),
-       (S('n55'), 46.1), (E('hu1'), 48.6), (S('n58'), 48.9), (S('n59') - 0.05, 48.9), (S('n59') + 0.35, 49.1), (W_('n59', 'Forty', 0.5, 2), 49.1), (W_('n59', 'Forty', 0.5, 2) + 0.4, 49.8),
+       (S('n55'), 46.1), (E('hu1'), 48.6), (S('n58'), 48.9), (S('n59') + 0.6, 48.9), (S('n59') + 1.0, 49.1), (W_('n59', 'Forty', 0.5, 2) + 0.3, 49.1), (W_('n59', 'Forty', 0.5, 2) + 0.8, 49.8),
        (T_WIN - 0.05, 49.8), (T_WIN + 0.5, 50.3)]
 
 
@@ -93,6 +93,7 @@ EVENTS = [
 def status_pill(fr, t, s):
     sc = next((o for o in SCENES if o['t0'] <= t < o['t1']), None)
     if sc is None or sc.get('card'): return
+    if V and any(S(g[0]) - 0.35 <= t <= E(g[-1]) + 0.35 for g in GRIDS.values()): return
     sid = sc['id']
     amber, red, green, blue = ((20, 10, 0), (240, 170, 70)), ((255, 255, 255), (150, 20, 20)), ((255, 255, 255), (20, 100, 55)), ((255, 255, 255), (30, 75, 170))
     txt = None

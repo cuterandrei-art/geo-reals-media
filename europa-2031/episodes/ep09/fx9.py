@@ -57,8 +57,8 @@ def render(t):
         ov = fr.copy(); cv2.fillPoly(ov, ps, col, cv2.LINE_AA)
         cv2.addWeighted(ov, a, fr, 1 - a, 0, fr)
     L = lights.astype(np.float32) * (1 / 120.0)
-    L *= {'axis': 0.12, 'island': 0.35, 'boat': 0.25, 'eleven': 0.45, 'france': 0.5, 'holes': 0.45, 'born': 0.8, 'poll': 0.6, 'queue': 0.45, 'square': 0.5, 'open': 0.8, 'law': 0.6, 'rule': 0.6,
-          'oldnos': 0.45, 'potsdam': 0.7, 'crane': 0.7, 'phones': 0.7, 'home': 0.5}.get(sid, 0.9)
+    L *= {'axis': 0.12, 'island': 0.35, 'boat': 0.25, 'eleven': 0.45, 'france': 0.5, 'holes': 0.45, 'born': 0.8, 'poll': 0.6, 'queue': 0.05, 'square': 0.05, 'open': 0.42, 'horns': 0.5, 'light': 0.2, 'convention': 0.3, 'law': 0.6, 'rule': 0.6,
+          'oldnos': 0.45, 'potsdam': 0.45, 'crane': 0.42, 'phones': 0.7, 'home': 0.5}.get(sid, 0.9)
     f = fr.astype(np.float32) / 255 + L
     fr = (np.clip(f, 0, 1) * 255).astype(np.uint8)
     cv2.polylines(fr, scr_polys(ALL, c), True, BORDER, 1, cv2.LINE_AA)
@@ -111,31 +111,66 @@ def dot(fr, glow, x, y, r, col, g=1.0):
     if g > 0: cv2.circle(glow, (int(x), int(y)), int(r * 1.7), tuple(int(v * 0.6 * g) for v in col), -1, cv2.LINE_AA)
 
 
-# ---- the lines of people: a winding path from the door outwards (lon/lat)
-def _snake(p, km, legs, wide, ang=0.0):
-    """serpentine of about km kilometres starting at p"""
-    out, x, y, d = [(0.0, 0.0)], 0.0, 0.0, 1
-    leg = km / legs
-    rng = np.random.default_rng(6)
-    for k in range(legs):
-        if k % 2 == 0: x += d * leg * wide * (0.85 + 0.3 * rng.random())
-        else: y -= leg * (2 - wide) * 0.5; d = -d
-        out.append((x, y))
+# ---- the lines of people: along the streets, from the door outwards (lon/lat), true to scale
+def _local(p, ang):
     ca, sa = math.cos(ang), math.sin(ang); kx = 111.32 * math.cos(math.radians(p[1]))
-    return [(p[0] + (a * ca - b * sa) / kx, p[1] + (a * sa + b * ca) / 110.57) for a, b in out]
+    return lambda a, b: (p[0] + (a * ca - b * sa) / kx, p[1] + (a * sa + b * ca) / 110.57)
 
 
-Q_BUDA = _snake(SCHOOL, 5.4, 9, 1.25, 0.35)
-Q_CONST = _snake((28.6535, 44.1765), 9.0, 9, 1.15, -0.25)
+def _snake(p, legs, ang, leg=0.42, gap=0.15):
+    """a line of people folded along the street grid: legs of 420 m, 150 m apart; (0, 0) is the door"""
+    f, out, x, y = _local(p, ang), [], -leg / 2, 0.0
+    out.append((x, y))
+    for k in range(legs):
+        x = -x; out.append((x, y))
+        if k < legs - 1: y -= gap; out.append((x, y))
+    return [f(a, b) for a, b in out]
+
+
+A_BUDA, A_CONST = 0.22, -0.18
+SQUARE = (28.6525, 44.1790)
+Q_BUDA = _snake(SCHOOL, 4, A_BUDA)          # 2.1 km
+Q_CONST = _snake(SQUARE, 5, A_CONST)
+
+
+def streets(fr, glow, c, p, ang, seed=4):
+    """a schematic street grid with lit windows"""
+    f = _local(p, ang); rng = np.random.default_rng(seed)
+    for k in range(-12, 13):
+        for a0, a1, b0, b1 in ((-2.2, 2.2, k * 0.15, k * 0.15), (k * 0.21, k * 0.21, -2.2, 2.2)):
+            q = [tuple(int(v) for v in scr(*f(a, b), c)) for a, b in ((a0, b0), (a1, b1))]
+            cv2.line(fr, q[0], q[1], (44, 52, 70), 16, cv2.LINE_AA); cv2.line(fr, q[0], q[1], (58, 67, 88), 2, cv2.LINE_AA)
+    for a, b, v in rng.uniform(-1, 1, (900, 3)):
+        a, b = a * 1.9, b * 1.9
+        if abs((b / 0.15) - round(b / 0.15)) < 0.13 or abs((a / 0.21) - round(a / 0.21)) < 0.10: continue
+        x, y = scr(*f(a, b), c)
+        if on_screen(x, y): cv2.rectangle(fr, (int(x) - 3, int(y) - 3), (int(x) + 3, int(y) + 3), (150, 120, 70) if v > 0 else (92, 84, 70), -1)
+
+
+ISLAND = [(13.409, 40.789), (13.412, 40.7925), (13.4195, 40.796), (13.427, 40.8005), (13.4345, 40.804), (13.438, 40.8015), (13.4355, 40.7975), (13.429, 40.7935), (13.4215, 40.7895), (13.414, 40.7868)]
+ISLET = [(13.4545 + 0.0036 * math.cos(q) , 40.7885 + 0.0024 * math.sin(q)) for q in np.linspace(0, math.tau, 13)[:-1]]
+
+
+def islands(fr, glow, c, t, lit=1.0):
+    """Ventotene and Santo Stefano (too small for the base map): simplified outline"""
+    for sh_ in (ISLAND, ISLET):
+        q = np.round([scr(lo, la, c) for lo, la in sh_]).astype(np.int32)
+        cv2.polylines(fr, [q], True, (26, 38, 60), 26, cv2.LINE_AA)
+        cv2.fillPoly(fr, [q], (44, 50, 60), cv2.LINE_AA); cv2.polylines(fr, [q], True, (128, 138, 156), 2, cv2.LINE_AA)
+    rng = np.random.default_rng(2)
+    for i in range(46):
+        k = rng.random(); a = 13.412 + 0.024 * k + rng.normal(0, 0.0012); b = 40.7893 + 0.0125 * k + rng.normal(0, 0.0009)
+        x, y = scr(a, b, c); dot(fr, glow, x, y, 3, (230, 190, 120), 0.5 * lit * (0.7 + 0.3 * math.sin(t * 1.3 + i)))
 
 
 def crowd(fr, glow, c, path, t, u_end, n=260, col=(255, 214, 120), r=4, last=None):
     """people standing in the line; the line moves slowly towards the door"""
     q = [scr(lo, la, c) for lo, la in path]
     pts = np.array(q, float); seg = np.hypot(*(pts[1:] - pts[:-1]).T); cum = np.r_[0, np.cumsum(seg)]; L = cum[-1]
+    cv2.polylines(fr, [np.round(pts).astype(np.int32)], False, (72, 66, 52), 16, cv2.LINE_AA)
     at = lambda s: (np.interp(s, cum, pts[:, 0]), np.interp(s, cum, pts[:, 1]))
     step = L / n; off = (t * step * 0.55) % step
-    rng = np.random.default_rng(12); jit = rng.normal(0, 2.2, (n + 1, 2)); tone = rng.random(n + 1)
+    rng = np.random.default_rng(12); jit = rng.normal(0, 3.2, (n + 1, 2)); tone = rng.random(n + 1)
     for i in range(n, -1, -1):
         s = i * step - off
         if s < 0 or s > L * u_end: continue
@@ -160,8 +195,9 @@ def scene_fx(fr, glow, sid, t, c):
     if sid == 'axis':
         x, y = pt(VENTO, 'VENTOTENE', 'l' if not V else 'b', AMBER, P, fade_in(t, W_('n2', 'Ventotene', 0.55), 0.4))
         if t >= W_('n2', 'Ventotene', 0.55): pulse(fr, x, y, t, AMBER, 110)
+    if sid in ('island', 'convention', 'light'): islands(fr, glow, c, t, 0.5 if sid == 'light' else 1.0)
     if sid == 'island':
-        x, y = pt((13.4295, 40.7955), 'VENTOTENE · PRISONERS OF MUSSOLINI', 'b', AMBER, P - 4); pulse(fr, x, y, t, AMBER, 120)
+        x, y = pt((13.4365, 40.8036) if V else (13.4245, 40.7862), 'VENTOTENE' if V else 'VENTOTENE · PRISONERS OF MUSSOLINI', 'r' if V else 'b', AMBER, P - 4)
     if sid == 'boat':
         a, b = VENTO, GAETA
         pt(a, 'VENTOTENE', 'b', AMBER, P - 2); u = ease((t - W_('n5', 'smuggles', 0.65)) / 3.0)
@@ -181,7 +217,7 @@ def scene_fx(fr, glow, sid, t, c):
                 dot(fr, glow, *pth[m - 1], 5, (220, 235, 255))
         x, y = pt(VENTO, 'VENTOTENE', 'b', AMBER, P); pulse(fr, x, y, t, AMBER, 110)
     if sid == 'convention':
-        x, y = pt((13.4295, 40.7955), 'VENTOTENE', 'b', AMBER, P - 2); pulse(fr, x, y, t, AMBER, 140, 3)
+        pt((13.4365, 40.8036) if V else (13.4245, 40.7862), 'VENTOTENE', 'r' if V else 'b', AMBER, P - 4)
     if sid in ('rule', 'moscow'):
         for i, p in enumerate(EU27.values()):
             k = fade_in(t, W_('n15', 'Twenty-seven', 0.5) + 0.04 * i, 0.3); x, y = scr(*p, c)
@@ -208,8 +244,9 @@ def scene_fx(fr, glow, sid, t, c):
         x, y = pt((28.655, 44.125), 'MIHAI · CRANE 7', 'r' if not V else 't', GREEN, P); pulse(fr, x, y, t, GREEN, 100)
     if sid == 'square':
         u = 0.03 + 0.97 * ease((t - S('ro1') + 0.5) / (E('n30') - S('ro1')))
+        streets(fr, glow, c, SQUARE, A_CONST)
         d, e = crowd(fr, glow, c, Q_CONST, t, u, 330, (255, 214, 120), 4)
-        pin(fr, d[0], d[1], 'THE REAL MIHAI', P, 't' if not V else 'r', color=GREEN); pulse(fr, d[0], d[1], t, GREEN, 90)
+        pin(fr, d[0], d[1], 'THE REAL MIHAI', P, 't', color=GREEN); pulse(fr, d[0], d[1], t, GREEN, 90)
     if sid == 'hands':
         for p, nm, k0, sd in ((CONST, 'MIHAI · CONSTANȚA', S('n31') - 1, 'r' if not V else 'b'), (VILNIUS, 'RŪTA · VILNIUS', W_('n31', 'Vilnius', 0.05), 'r' if not V else 't'), (NAPLES, 'NAPLES', W_('n31', 'Naples', 0.4), 'b')):
             x, y = pt(p, nm, sd, GREEN, P - 2, fade_in(t, k0, 0.3))
@@ -231,9 +268,9 @@ def scene_fx(fr, glow, sid, t, c):
         else: pt(PARIS, 'FRANCE · 51.3% YES', 'r', BL, P)
     if sid == 'holes':
         # percentages of the two spoken results only; the others carry their name
-        for iso, nm, sd in (('DNK', 'DENMARK · 50.7% NO', 't'), ('NLD', 'NETHERLANDS · NO', 'l' if not V else 't'), ('AUT', 'AUSTRIA · NO', 'b'), ('IRL', 'IRELAND · NO', 'l' if not V else 'b'), ('MLT', 'MALTA · NO', 'r'),
+        for iso, nm, sd in (('DNK', 'DENMARK · 50.7% NO', 't'), ('NLD', 'NETHERLANDS · NO', 'l' if not V else 't'), ('AUT', 'AUSTRIA · NO', 'b'), ('IRL', 'IRELAND · NO', 'l' if not V else 'r'), ('MLT', 'MALTA · NO', 'r'),
                             ('CZE', 'CZECHIA · NO', 't'), ('SVK', 'SLOVAKIA · NO', 'r')):
-            if t >= NO[iso] and t < S('n48'): pt(EU27[iso], nm, sd, AMBER, P - 6, fade_in(t, NO[iso], 0.25))
+            if t >= NO[iso] and t < S('n47b') + 0.2: pt(EU27[iso], nm, sd, AMBER, P - 6, fade_in(t, NO[iso], 0.25))
         if t >= W_('n48', 'One', 0.7):
             x, y = pt(BUDA, 'HUNGARY · ?', 'r' if not V else 'b', RD, P); pulse(fr, x, y, t, RD, 140, 3)
     if sid == 'law':
@@ -245,6 +282,7 @@ def scene_fx(fr, glow, sid, t, c):
                 if on_screen(xx, yy): dot(fr, glow, xx, yy, 4, (255, 214, 120), 0.6 if i % 3 == 0 else 0)
     if sid == 'queue':
         u = 1.0 - 0.30 * (t - S('n55')) / (E('hu1') - S('n55'))
+        streets(fr, glow, c, SCHOOL, A_BUDA, 9)
         d, e = crowd(fr, glow, c, Q_BUDA, t, u, 300, (255, 214, 120), 4)
         pin(fr, d[0], d[1], 'SCHOOL · POLLING STATION', P - 4, 't', color=RD)
         k = fade_in(t, S('n56') + 0.2, 0.3)
@@ -263,7 +301,7 @@ def scene_fx(fr, glow, sid, t, c):
             cv2.circle(fr, (int(xx), int(yy)), int(q) + 6, tuple(int(v * (1 - q / 110)) for v in (255, 220, 140)), 2, cv2.LINE_AA); dot(fr, glow, xx, yy, 5, (255, 225, 160))
         pt((28.655, 44.125), 'CONSTANȚA · MIHAI', 'l' if not V else 't', GREEN, P)
     if sid == 'light':
-        x, y = pt((13.4295, 40.7955), 'VENTOTENE', 'b', AMBER, P); b = 0.8 + 0.2 * math.sin(t * 2)
+        x, y = pt((13.4245, 40.7955), 'VENTOTENE', 'b', AMBER, P); b = 0.8 + 0.2 * math.sin(t * 2)
         cv2.circle(glow, (int(x), int(y)), int(60 * b), (255, 190, 90), -1, cv2.LINE_AA); cv2.circle(fr, (int(x), int(y)), 9, (255, 240, 200), -1, cv2.LINE_AA)
     if sid == 'train':
         q = [scr(lo, la, c) for lo, la in TRAIN]
@@ -335,7 +373,7 @@ def voicemsg(fr, t, t0, t1, tag, name, views, v_t0, v_t1, stamp_t=1e9):
         on = i / n < ((t - t0) / 6.0) % 1.0
         rect(fr, bx, y + 220 - hh / 2, bx + 8, y + 220 + hh / 2, RED_ if on else (96, 104, 122), a)
     vv = views * ease((t - v_t0) / (v_t1 - v_t0))
-    if views: blit(fr, text_spr(f'PLAYED ON {fmt(round(vv / 1e4) * 1e4)} PHONES', 'mono', 26, AMBER, 500), x + 30, y + h - 56, a)
+    if views and t >= v_t0: blit(fr, text_spr(f'PLAYED ON {fmt(round(vv / 1e4) * 1e4)} PHONES', 'mono', 26, AMBER, 500), x + 30, y + h - 56, a)
     if t >= stamp_t:
         s_ = Image.new('RGBA', (560, 170), (0, 0, 0, 0)); d = ImageDraw.Draw(s_)
         d.rectangle([10, 10, 548, 158], fill=(14, 18, 28, 210), outline=(235, 40, 35, 255), width=10)
@@ -348,7 +386,7 @@ def paper(fr, t, title, sub, items, marks, t0, t1, stamp=None, stamp_t=1e9):
     a = fade_in(t, t0, 0.5) * (1 - fade_in(t, t1, 0.4))
     n = len(items); step = 108 if V else 92
     w, h = (960, 200 + step * n) if V else (900, 190 + step * n)
-    x, y = (W - w) // 2, (510 if V else 206)
+    x, y = ((W - w) // 2 if V else 90), (510 if V else 206)
     rect(fr, x + 14, y + 14, x + w + 14, y + h + 14, (0, 0, 0), 0.5 * a); rect(fr, x, y, x + w, y + h, (236, 232, 222), a)
     ink, grey = (30, 30, 34), (90, 90, 96)
     blit(fr, text_spr(title, 'osw', 48, ink, 700), x + 50, y + 34, a); blit(fr, text_spr(sub, 'mono', 20, grey, 500), x + 52, y + 104, a)
@@ -358,7 +396,7 @@ def paper(fr, t, title, sub, items, marks, t0, t1, stamp=None, stamp_t=1e9):
     if t >= stamp_t and stamp:
         s_ = Image.new('RGBA', (620, 190), (0, 0, 0, 0)); d = ImageDraw.Draw(s_)
         d.rectangle([12, 12, 608, 178], outline=(200, 25, 25, 255), width=10); d.text((310, 92), stamp, font=font('osw', 96, 700), fill=(200, 25, 25, 255), anchor='mm')
-        blit(fr, np.array(s_.rotate(9, expand=True, resample=Image.BICUBIC)), W // 2, y + h // 2 + 50, a * fade_in(t, stamp_t, 0.2), 'cm')
+        blit(fr, np.array(s_.rotate(9, expand=True, resample=Image.BICUBIC)), x + w // 2, y + h // 2 + 50, a * fade_in(t, stamp_t, 0.2), 'cm')
 
 
 NOTE_89 = [(S('n6') + 1.6, 'REFERENDUM · REAL', '18 JUN 1989', 'Italy: 88% say yes', 'A mandate for the European Parliament to draft a constitution.', (60, 130, 245))]
@@ -413,7 +451,7 @@ def overlays(fr, t, sid, c):
         notif_stack(fr, t, NOTE_SK, S('n22') - 0.2)
         big_title(fr, 'THIS IS REAL', 'SLOVAKIA 2023', _win(t, W_('n21', 'Slovakia', 0.2), S('n22') - 0.05), 500 if V else yb)
     if sid == 'fakemihai':
-        voicemsg(fr, t, S('fk1') - 0.3, S('n24b') - 0.05, 'INCOMING · 06:00', '"MIHAI" · CONSTANȚA', 40e6, S('n24'), S('n24') + 3.0, S('n23') + 0.4)
+        voicemsg(fr, t, S('fk1') - 0.3, S('n24b') - 0.05, 'INCOMING · 06:00', '"MIHAI" · CONSTANȚA', 40e6, S('n24'), S('n24') + 2.0, S('n23') + 0.4)
         big_title(fr, 'DELETED', 'BACK IN 11 MINUTES', _win(t, S('n24b') + 0.2, S('n25') - 0.05), yb)
     if sid == 'home': big_title(fr, '"STAY AT HOME"', '27 VOICES, ONE ORDER', _win(t, W_('n25', 'stay', 0.85), S('n26') + 1.0), yb); big_title(fr, 'WHY NOT', '"VOTE NO"?', _win(t, S('n26') + 1.0, S('ch5') - 0.05), yb)
     if sid == 'crane': big_title(fr, 'ONE MORE RECORDING?', 'WHO BELIEVES IT?', _win(t, S('n28') + 0.3, S('n29') - 0.05), yb)

@@ -7,7 +7,7 @@ R = lambda f: open(H + f).read()
 hud = cut('def draw_hud(fr, t):', '# ------------------------------------------------------------------ places')
 mid = cut('def blackout(c, t, sid):', '# ------------------------------------------------------------------ frame')
 mid = mid.replace("    y = 500 if V else (150 if side == 'r' else 250)\n", "    y = 500 if V else (206 if side == 'r' else 250)\n")   # below the status pill
-mid = mid.replace("val = (f'{v / 1e6:.2f}M' if abs(v1) >= 1e6 else fmt(v)) + suf", "val = (f'{v / 1e6:.0f}M' if abs(v1) >= 1e7 else f'{v / 1e6:.2f}M' if abs(v1) >= 1e6 else f'{v:.2f}' if v1 != int(v1) else fmt(v)) + suf")
+mid = mid.replace("val = (f'{v / 1e6:.2f}M' if abs(v1) >= 1e6 else fmt(v)) + suf", "val = (f'{v / 1e6:.0f}M' if abs(v1) >= 1e7 else f'{v / 1e6:.2f}M' if abs(v1) >= 1e6 else f'{v:.1f}' if v1 != int(v1) else fmt(v)) + suf")
 boa = cut('def board(fr, t, title', '# ------------------------------------------------------------------ TikTok parts')
 boa = boa.replace('EPISODE 7 · SEASON 2', 'EPISODE 9 · SEASON 2').replace("wrap('WHO HOLDS THE BUTTON?'", "wrap('THE NIGHT OF THE REFERENDUMS'")
 end = cut('def part_overlay(fr, t):', '\n\x00') if False else s7[s7.index('def part_overlay(fr, t):'):]

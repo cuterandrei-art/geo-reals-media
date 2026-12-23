@@ -25,13 +25,13 @@ def word_at(line, key, frac=0.5, nth=1):
     return S(line) + frac * LN[line]['dur']
 
 
-T_FR, T_WIN = S('n42'), S('n60')
+T_FR, T_WIN = S('n42'), S('n60') + 0.7
 T_VOICES = S('n19') + 1.6
 T_STAMP = S('n23') + 0.4
 T_BOAT = word_at('n5', 'smuggles', 0.65)
 T_NO = [word_at('n44', 'Denmark', .05), word_at('n45', 'Netherlands', .05), word_at('n45', 'Austria', .3), word_at('n45', 'Ireland', .4), word_at('n45', 'Malta', .5), word_at('n46', 'Czechia', .1), word_at('n46', 'Slovakia', .6)]
 T_YES = [S(x) + 0.4 for x in ('tv1a', 'tv1b', 'tv1c', 'tv1d')] + [word_at('n39', w, f) for w, f in (('Baltic', .5), ('Finland', .65), ('Poland', .75))] + [word_at('n40', w, f) for w, f in (('Spain', .25), ('Portugal', .3), ('Greece', .35), ('Belgium', .55), ('Sweden', .62))]
-T_NUM = [S('n59'), word_at('n59', 'Forty', .5, 2)]
+T_NUM = [S('n59') + 0.9, word_at('n59', 'Forty', .5, 2) + 0.7]
 CARDS = [x for x in TL['lines'] if x['kind'] in ('card', 'chapter')]
 
 
@@ -50,7 +50,7 @@ def env_steps(points):
 pts = [(0, .5), (S('c0a'), .5), (S('title') - 0.1, .7), (S('title'), 0.0), (S('n1'), .3), (S('n2'), .5), (S('n4'), .35), (S('n6'), .3), (S('n7'), .28), (S('n10'), .45), (S('n12'), .5),
        (S('n13'), .28), (S('n15'), .4), (S('n18'), .6), (S('n19'), .4), (T_VOICES, .6), (S('n21'), .4), (S('fk1'), .6), (S('n23'), .45), (S('n26'), .6), (S('n27'), .25), (S('ro1'), .3), (S('n32'), .4),
        (S('n33'), .28), (S('n35'), .4), (S('n37'), .55), (S('n38'), .5), (S('n40'), .55), (S('n41'), .7), (T_FR - 0.35, .7), (T_FR - 0.25, .05), (T_FR + 0.1, .6), (S('n43'), .35), (S('n48'), .55),
-       (S('n49'), .4), (S('n51'), .55), (S('n53'), .5), (S('n55'), .35), (S('hu1'), .3), (S('n57'), .5), (S('n59'), .85), (T_WIN - 0.7, .85), (T_WIN - 0.6, 0.02), (T_WIN + 0.1, .7), (S('n62'), .3), (S('n64'), .4),
+       (S('n49'), .4), (S('n51'), .55), (S('n53'), .5), (S('n55'), .35), (S('hu1'), .3), (S('n57'), .5), (S('n59'), .85), (T_WIN - 1.4, .85), (T_WIN - 1.3, 0.02), (T_WIN + 0.1, .7), (S('n62'), .3), (S('n64'), .4),
        (S('n65'), .7), (S('n66'), .4), (TOTAL - 1.5, .5), (TOTAL, 0)]
 for x in CARDS[1:]:
     pts += [(x['start'] - 0.05, None), (x['start'] + 0.2, 0.08), (x['start'] + x['dur'] - 0.1, 0.08)]
@@ -69,7 +69,7 @@ bed = (drone * 0.22 + rumble * 0.18) * lfo * inten
 
 # ---- dissonant pad under the decision and the strike
 pad_env = env_steps([(0, .5), (S('title') - 0.2, .6), (S('title'), 0), (S('n19'), 0), (T_VOICES, .5), (S('n21'), .1), (S('fk1') - 0.2, .6), (S('n24b'), .3), (S('n27'), 0), (S('n41'), 0), (T_FR - 0.3, .6), (T_FR, 0),
-                     (S('n57'), 0), (S('n59'), .8), (T_WIN - 0.6, 0), (S('n65'), 0), (S('n65') + 1.5, .6), (S('n66'), 0), (TOTAL, 0)])
+                     (S('n57'), 0), (S('n59'), .8), (T_WIN - 1.3, 0), (S('n65'), 0), (S('n65') + 1.5, .6), (S('n66'), 0), (TOTAL, 0)])
 pad = sum(np.sign(np.sin(2 * np.pi * f * t)) * a for f, a in [(110, .5), (116.5, .35), (164.8, .3), (174.6, .2)])
 bed += lowpass(pad, 900) * 0.05 * pad_env
 
@@ -175,7 +175,7 @@ add(boom(1.8, 70, 26, 0.5), S('n51'), 0.4)
 k = S('n53') + 0.8
 while k < E('n53'): add(tick(), k, 0.18); k += 0.22
 k = S('n58') + 1.0
-while k < T_WIN - 0.7: add(tick(), k, 0.24); k += 0.62
+while k < T_WIN - 1.4: add(tick(), k, 0.24); k += 0.62
 for q in T_NUM: add(boom(1.4, 85, 34, 0.3), q, 0.45)
 add(boom(5.0, 60, 24, 0.7), T_WIN, 0.9); add(boom(2.6, 75, 28, 0.4), S('n61') - 0.03, 0.55); add(bell(1047, 2.0), S('n61'), 0.12)
 for k, f in enumerate((98, 73.4, 110, 82.4, 123.5)): add(horn(f, 2.6 + 0.3 * k), S('n62') + 0.5 + 0.8 * k, 0.085)
