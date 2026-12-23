@@ -1,0 +1,61 @@
+EUROPA 2031 · EPISODE 9 · THE NIGHT OF THE REFERENDUMS — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 31 Jan
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) One Night, 27 Referendums
+  B) Europe Needs 20 Yes Votes. It Has 19 | EUROPA 2031 Ep. 9
+  C) The United States of Europe, Decided by 0.3%
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: Hungary glowing blue on a dark map of Europe. Words: 50.3%. Colours: blue, white, black. Emotion: disbelief.
+  B) Image: the map of Europe in blue, amber and one grey country. Words: 19 YES / 20 NEEDED. Colours: blue, amber, red. Emotion: suspense.
+  C) Image: red rings around every European capital. Words: STAY HOME?. Colours: red, black, white. Emotion: threat.
+
+Description:
+United States of Europe simulation: 27 EU referendums in one night, one rule (20 countries must say yes) and a last country stuck at the turnout line.
+EU referendum, European federation, A.I. voice deepfakes, Ventotene Manifesto, Hungary turnout rule: Episode 9 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed. Claire, Mihai, Rūta, Lena, Eszter and all results after 2026 are invented.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+What would your country do? Comment its name and one number: 1 in · 2 out · 3 nobody would go to vote.
+Next episode: BIRTH OF A SUPERPOWER.
+
+Real facts used (everything else is simulation):
+- 1941: the Ventotene Manifesto, "For a Free and United Europe", by Altiero Spinelli and Ernesto Rossi, with Eugenio Colorni, prisoners of the Italian fascist regime (Wikipedia: https://en.wikipedia.org/wiki/Ventotene_Manifesto). Written on cigarette papers and hidden in a tin box with a double bottom (AFP via SCMP: https://www.scmp.com/news/world/europe/article/2007301/ventotene-island-where-dreams-united-europe-were-drawn-cigarette). Ursula Hirschmann smuggled it to the mainland (European Union: https://european-union.europa.eu/principles-countries-history/history-eu/eu-pioneers/ursula-hirschmann_en).
+- 18 June 1989: Italy votes 88% yes in an advisory referendum on a constitutional mandate for the European Parliament (Istituto Affari Internazionali: https://www.iai.it/sites/default/files/iai0619.pdf; Wikipedia: https://en.wikipedia.org/wiki/1989_Italian_advisory_referendum).
+- 1992: Denmark rejects the Maastricht Treaty, 50.7% to 49.3% (The Irish Times: https://www.irishtimes.com/news/denmark-rejected-eu-on-two-occasions-1.312188). 2005: France (54.7%) and the Netherlands (61.5%) reject the European Constitution (Wikipedia: https://en.wikipedia.org/wiki/Treaty_establishing_a_Constitution_for_Europe).
+- September 2023, Slovakia: a fake audio recording about rigging the election spreads two days before the vote, during the media silence (International Press Institute: https://ipi.media/slovakia-deepfake-audio-of-dennik-n-journalist-offers-worrying-example-of-ai-abuse/; Harvard Misinformation Review: https://misinforeview.hks.harvard.edu/article/beyond-the-deepfake-hype-ai-democracy-and-the-slovak-case/).
+- 10 April 1938: the last nationwide referendum held in Germany (Wikipedia: https://en.wikipedia.org/wiki/1938_German_parliamentary_election_and_referendum).
+- European elections: no results before 23:00, when the last polling stations close (European Parliament: https://www.europarl.europa.eu/news/en/press-room/20240605IPR21837/).
+- Hungary: a national referendum is valid only if more than half of all electors cast a valid vote (International IDEA, Article 8 of the Hungarian constitution: https://www.idea.int/node/81180). 2 October 2016: more than 98% gave the same answer, but only just over 40% cast a valid ballot, so the referendum was invalid (NPR: https://www.npr.org/sections/thetwo-way/2016/10/03/496376263/hungarian-referendum-on-refugees-is-overwhelming-but-invalid).
+- Hungary: voters already in line at 19:00 can still vote (National Election Office: https://valasztas.hu/web/national-election-office/faq). 8 April 2018: the last voter at Bocskai Street in Budapest votes a few minutes before 22:30; neighbours bring food and drinks to the line (444.hu: https://444.hu/2018/04/08/ime-az-utolso-bocskai-uti-szavazo).
+- Map in chapter 1: countries held by or allied with Nazi Germany in June 1941, drawn on today's borders (simplified).
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, alerts, results, statements and characters are fictional.
+
+#EUROPA2031 #EU #Referendum
+
+Tags (15): EUROPA 2031, United States of Europe, EU referendum, European federation, EU constitution, Ventotene Manifesto, Altiero Spinelli, Hungary referendum, A.I. voice deepfake, election interference, what if Europe united, EU army, geopolitics simulation, WW3 simulation, future of Europe
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 2.
+Pinned comment: "He came to vote no, and he helped yes to win. What would your country do: 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 49–54, 9:16, one a day at 19:30, right after part 48)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"The 1941 manifesto that imagined a federal Europe"
+1. Hook: "The plan for a united Europe was written in a prison, on cigarette papers."
+2. June 1941, the island of Ventotene. Mussolini locks up his enemies there.
+3. Two prisoners, Altiero Spinelli and Ernesto Rossi, write "For a Free and United Europe".
+4. They hide it in a tin box with a false bottom. Ursula Hirschmann smuggles it to the mainland.
+5. In 1989, 88% of Italian voters backed a constitutional mandate for the European Parliament.
+6. End: "In EUROPA 2031, it takes one more night. Episode 9 is on my channel."

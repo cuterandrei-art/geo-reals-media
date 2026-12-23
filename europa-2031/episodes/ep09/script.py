@@ -60,6 +60,7 @@ LINES = [
     CH("ch2", 2, "NINETY NIGHTS", "SEPTEMBER 2032 · VENTOTENE"),
     N("n7", "Back to the simulation. Two hundred delegates take the ferry to the same island. They have ninety nights to write a constitution."),
     N("n8", "The first pages are easy. One army. One budget. One president, elected by everybody on the same day."),
+    N("n8b", "Only the first sentence takes a whole week. We, the peoples of Europe, have seen the dark."),
     N("n9", "Page nine is harder. The French bomb stays French, for now. But an attack on one is an attack on all, and this time, it is the law."),
     N("n10", "Then they reach Article 40, and the island stops sleeping. If a country joins, can it ever leave?",
       "Then they reach Article forty, and the island stops sleeping. If a country joins, can it ever leave?"),
@@ -75,6 +76,7 @@ LINES = [
     N("n15", "So the new rule is simple, and brutal. One day. Twenty-seven referendums. Twenty countries must say yes."),
     N("n16", "With twenty, a new state is born. With nineteen, nothing is born at all."),
     N("n17", "A country that votes no stays in the European Union. It just stays outside the new state."),
+    N("n17b", "Every government is betting something. In Paris, Claire promises to resign if she loses."),
     N("n18", "In Moscow, they do the same maths. They do not need to win everywhere. They need eight countries to fail.",
       "In Moscow, they do the same math. They do not need to win everywhere. They need eight countries to fail.", 0.5),
 
@@ -89,6 +91,7 @@ LINES = [
     N("n23", "Everybody knows that voice. It is the man who called for help on the radio, the night Constanța went dark.",
       "Everybody knows that voice. It is the man who called for help on the radio, the night Constanta went dark."),
     N("n24", "By noon, forty million phones have played one of the twenty-seven messages."),
+    N("n24b", "The police take the recordings down. New ones appear eleven minutes later."),
     N("n25", "But listen carefully. Not one of these voices says: vote no. They all say: stay at home."),
     N("n26", "Why? Keep that question. The answer is in Budapest.", gap=0.5),
 
@@ -109,6 +112,8 @@ LINES = [
     N("n35", "The last nationwide referendum in Germany was in 1938, under Hitler. My mother told me about it, the old woman says. Only one answer was allowed.",
       "The last nationwide referendum in Germany was in nineteen thirty-eight, under Hitler. My mother told me about it, the old woman says. Only one answer was allowed."),
     N("n36", "In Paris, Claire waits in line like everybody else. If France says no, she is finished, after ten months."),
+    N("n36b", "In Tallinn, it is snowing. In Nicosia, people vote in T-shirts. One question, in twenty-four languages.",
+      "In Tallinn, it is snowing. In Nicosia, people vote in tee shirts. One question, in twenty-four languages."),
     N("n37", "At three in the afternoon, the numbers look good. In twenty-six countries.", gap=0.5),
 
     CH("ch7", 7, "ELEVEN O'CLOCK", "27 MARCH 2033 · 23:00"),
@@ -136,6 +141,7 @@ LINES = [
     ST("nl1", "NL", "We stay good neighbours. We are not moving in together.", "We blijven goede buren. We gaan niet samenwonen.",
        "DUTCH GOVERNMENT", "nl", "NL"),
     N("n47", "That makes seven. The rule allows seven. It does not allow eight."),
+    N("n47b", "In The Hague and in Prague, people celebrate too. Not everybody wants to move into a bigger house."),
     N("n48", "Nineteen yes. Seven no. One country is silent.", gap=0.5),
 
     CH("ch9", 9, "THE LINE", "27 MARCH 2033 · BUDAPEST"),
@@ -148,6 +154,7 @@ LINES = [
     N("n54", "The doors close at seven. But Hungarian law says that everybody already in line can still vote. In 2018, the last voter in one Budapest street voted just before half past ten. Real, too.",
       "The doors close at seven. But Hungarian law says that everybody already in line can still vote. In twenty eighteen, the last voter in one Budapest street voted just before half past ten. Real, too."),
     N("n55", "Tonight, the line is two kilometres long. The neighbours bring tea, soup and blankets. Nobody goes home."),
+    N("n55b", "One man has been standing there for five hours. I came to vote no, he says, and I am staying. He does not know it, but he is helping yes to win."),
     N("n56", "The last person is Eszter, a bicycle courier. She arrived at two minutes to seven.",
       "The last person is Ester, a bicycle courier. She arrived at two minutes to seven."),
     ST("hu1", "HU2", "All day I carry other people's things. This one is mine.", "Egész nap mások csomagjait viszem. Ez az enyém.",
