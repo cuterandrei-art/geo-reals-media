@@ -106,7 +106,7 @@ LINES = [
        "GLOBAL ONE", "EN", "FRENCH NUCLEAR PORT BLOCKED"),
     TV("tv1c", "DE", "Berlin asks: was it a test?", "Berlin fragt: War das ein Test?", 1,
        "BERLIN DIREKT", "DE", "WAR DAS EIN TEST?", 0.4),
-    N("n30", "Moscow says it knows nothing. Four days later, it says a lot more.", gap=0.5),
+    N("n30", "Moscow says it knows nothing. Eight days later, it says a lot more.", gap=0.5),
 
     CH("ch6", 6, "THE ULTIMATUM", "10 FEBRUARY 2032 · MOSCOW"),
     N("n31", "On February 10th, the Kremlin publishes one page.", "On February tenth, the Kremlin publishes one page."),

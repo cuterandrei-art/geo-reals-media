@@ -143,7 +143,7 @@ def scene_fx(fr, glow, sid, t, c):
             pin(fr, x, y, 'BARENTS SEA', P, 'b', color=(235, 64, 52), alpha=fade_in(t, S('c0a') + 2.6, 0.3))
     if sid == 'umbrella':
         if t >= S('n5'):
-            x, y = scr(*WARSAW, c); pin(fr, x, y, 'WARSAW · THE FOUNDERS MEET', P - 2, 'r', color=(60, 130, 245), alpha=fade_in(t, S('n5'), 0.3))
+            x, y = scr(*WARSAW, c); pin(fr, x, y, 'WARSAW · THE FOUNDERS MEET', P - 2, 't' if V else 'r', color=(60, 130, 245), alpha=fade_in(t, S('n5'), 0.3))
         if S('n3') <= t < S('n5'):
             x, y = scr(*CONST, c)
             if on_screen(x, y): pin(fr, x, y, 'CONSTANȚA · MIHAI' if t >= S('n4b') else 'CONSTANȚA', P - 2, 'l', color=AMBER, alpha=fade_in(t, W_('n3', 'Constan', 0.4), 0.3))
@@ -169,12 +169,12 @@ def scene_fx(fr, glow, sid, t, c):
                 u = ease((t - S('n11') - 3.0 - 0.5 * i) / 3.5)
                 if u > 0: fly(fr, glow, c, [STDIZIER, p], u, (120, 180, 255), 1)
             if t >= W_('n12', 'Romania', 0.6):
-                for nm, p, sd in (('ROMANIA', BUCH, 'l'), ('BALTIC STATES', (25.5, 56.9), 'r')):
+                for nm, p, sd in (('ROMANIA', BUCH, 'l'), ('BALTIC STATES', (25.5, 56.9), 'l' if V else 'r')):
                     x, y = scr(*p, c)
                     if on_screen(x, y): pin(fr, x, y, nm, P - 6, sd, color=ORANGE, alpha=fade_in(t, W_('n12', 'Romania', 0.6), 0.3))
     if sid == 'offer':
         x, y = scr(*PARIS, c)
-        if on_screen(x, y): pin(fr, x, y, 'ÉLYSÉE PALACE', P - 2, 'l', color=(60, 130, 245) if t < T_REFUSE else (235, 64, 52))
+        if on_screen(x, y): pin(fr, x, y, 'ÉLYSÉE PALACE', P - 2, 'b' if V else 'l', color=(60, 130, 245) if t < T_REFUSE else (235, 64, 52))
         if t >= T_LEAVE:
             x, y = scr(*LASK, c)
             if on_screen(x, y): pin(fr, x, y, 'POLISH AIR BASE', P - 4, 'b', color=AMBER, alpha=fade_in(t, S('n17'), 0.3))
@@ -212,7 +212,7 @@ def scene_fx(fr, glow, sid, t, c):
             x, y = scr(-4.98 - 0.002 * (t - S('n29')), 48.27, c)
             if on_screen(x, y): sub_icon(fr, glow, x, y, CYAN, 26, None, fade_in(t, S('n29'), 0.5) * (0.7 + 0.3 * math.sin(t * 3)))
     if sid == 'ultimatum':
-        x, y = scr(*KGD, c); pin(fr, x, y, 'KALININGRAD', P - 2, 'r', color=(235, 64, 52))
+        x, y = scr(*KGD, c); pin(fr, x, y, 'KALININGRAD', P - 2, 't', color=(235, 64, 52))
         if t >= S('n33'):
             for i in range(6):
                 k = ease((t - S('n33') - 0.4 - 0.3 * i) / 1.2)
@@ -239,7 +239,7 @@ def scene_fx(fr, glow, sid, t, c):
             x, y = scr(*VILNIUS, c)
             if on_screen(x, y): pin(fr, x, y, 'VILNIUS · RŪTA', P - 2, 'b', color=AMBER, alpha=fade_in(t, S('n35'), 0.3))
     if sid == 'bunker':
-        x, y = scr(2.316, 48.870, c); pin(fr, x, y, 'THE BUNKER', P, 'r', color=(60, 130, 245))
+        x, y = scr(2.316, 48.870, c); pin(fr, x, y, 'THE BUNKER', P, 'r' if t >= S('n40') and not (S('n44') - 0.2 <= t < T_DEADLINE) else 'l', color=(60, 130, 245))
     if sid == 'flight':
         x, y = scr(*STDIZIER, c)
         if on_screen(x, y): pin(fr, x, y, 'SAINT-DIZIER', P - 4, 'l', color=(60, 130, 245))
@@ -250,7 +250,7 @@ def scene_fx(fr, glow, sid, t, c):
             pill(fr, 'TANKER', xx + 60, yy + 10, P - 8, (255, 255, 255), (20, 60, 30), fade_in(t, S('n46') + 3, 0.3), 'lm')
         if t >= S('n47') and t < S('n48'):
             x, y = scr(*OSLO, c)
-            if on_screen(x, y): pin(fr, x, y, 'OSLO · NO ANSWER FROM PARIS', P - 4, 'r', color=AMBER, alpha=fade_in(t, S('n47'), 0.3))
+            if on_screen(x, y): pin(fr, x, y, 'OSLO · NO ANSWER FROM PARIS', P - 4, 't' if V else 'r', color=AMBER, alpha=fade_in(t, S('n47'), 0.3))
         for p in ((12.6, 66.0), (18.0, 69.3), (25.8, 70.9)):     # Norwegian coastal radars sweeping
             if t < T_DROP: 
                 x, y = scr(*p, c)
@@ -325,7 +325,7 @@ POLL = [('1', 'FRANCE ALONE', 'One president, one button', (90, 160, 255)),
         ('2', 'EUROPE, TOGETHER', 'A shared European decision', (110, 220, 140)),
         ('3', 'NOBODY', 'No bomb for Europe', (235, 64, 52))]
 OFFER = ['EUROPE HELPS PAY FOR THE FRENCH ARSENAL', 'A COUNCIL OF FIVE COUNTRIES', 'ASKED BEFORE ANY LAUNCH']
-ONEPAGE = ['FRANCE NEVER JOINS THE FEDERATION', 'NO FRENCH NUCLEAR WEAPONS EAST OF THE RHINE', 'SIGNATURE WITHIN 72 HOURS']
+ONEPAGE = ['FRANCE NEVER JOINS THE FEDERATION', 'NO FRENCH BOMB EAST OF THE RHINE', 'SIGNATURE WITHIN 72 HOURS']
 
 
 def paper(fr, t, title, sub, items, marks, t0, t1, stamp=None, stamp_t=1e9):
@@ -381,7 +381,7 @@ def calls(fr, t):
         k = a * fade_in(t, tk, 0.25); yy = y + 26 + 100 * i
         if k <= 0: continue
         f = flag(fl, 54); blit(fr, f, x + 28, yy + 6, k)
-        blit(fr, text_spr(nm, 'osw', 48, (255, 255, 255), 600), x + 140, yy, k)
+        blit(fr, text_spr(nm, 'osw', 48, (255, 255, 255), 600), x + 172, yy, k)
         blit(fr, text_spr('TOLD' if ok else 'NOT TOLD', 'osw', 44, GREEN if ok else (235, 64, 52), 700), x + w - 28, yy + 3, k, 'rt')
 
 
@@ -390,17 +390,17 @@ def overlays(fr, t, sid, c):
     if sid == 'open':
         big_title(fr, 'WHO HOLDS', 'THE BUTTON?', fade_in(t, S('c0d') - 0.6, 0.5) * (1 - fade_in(t, S('title') - 0.3, 0.3)))
     if sid == 'umbrella':
-        army_panel(fr, t, 'THE FEDERATION · JANUARY 2032', [('eu', 'FOUNDING COUNTRIES', 0, 18, S('n1') + 1.0, S('n1') + 2.6, (90, 160, 255), ''),
+        army_panel(fr, t, 'THE FEDERATION', [('eu', 'FOUNDING COUNTRIES', 0, 18, S('n1') + 1.0, S('n1') + 2.6, (90, 160, 255), ''),
                                                              ('eu', 'NUCLEAR WEAPONS', 0, 0, S('n2'), S('n2') + 0.5, (235, 64, 52), '')],
-                   S('n1') + 0.6, S('n3') - 0.2, note='SIMULATED')
+                   S('n1') + 0.6, S('n3') - 0.2, note='SIMULATED · 2032')
         if S('n5') <= t:
             big_title(fr, 'RUSSIA FIRES AGAIN.', 'WHO ANSWERS?', fade_in(t, W_('n5', 'Russia', 0.6), 0.4) * (1 - fade_in(t, S('n6') - 0.2, 0.3)), 620 if V else 620)
     if sid == 'button':
-        army_panel(fr, t, "FRANCE'S NUCLEAR FORCES · REAL", [('fr', 'WARHEADS (ESTIMATE)', 0, 290, W_('n7', 'two', 0.5), W_('n7', 'two', 0.5) + 1.2, (90, 160, 255), ''),
+        army_panel(fr, t, 'FRANCE · NUCLEAR FORCES', [('fr', 'WARHEADS (ESTIMATE)', 0, 290, W_('n7', 'two', 0.5), W_('n7', 'two', 0.5) + 1.2, (90, 160, 255), ''),
                                                               ('fr', 'MISSILE SUBMARINES', 0, 4, S('n8') + 0.6, S('n8') + 1.4, CYAN, ''),
                                                               ('fr', 'NUCLEAR RAFALE JETS', 0, 50, S('n9') + 1.4, S('n9') + 2.6, AMBER, ''),
-                                                              ('ru', 'RUSSIA · WARHEADS (ESTIMATE)', 0, 4400, S('n9b') + 0.3, S('n9b') + 1.8, (235, 64, 52), '')],
-                   S('n7'), S('n10') - 0.2, note='2025–2026 · REAL')
+                                                              ('ru', 'RUSSIA · WARHEADS (EST.)', 0, 4400, S('n9b') + 0.3, S('n9b') + 1.8, (235, 64, 52), '')],
+                   S('n7'), S('n10') - 0.2, note='REAL · 2025–26')
         if S('n10') <= t < S('n11'):
             big_title(fr, 'ONE PERSON', 'NO VOTE. NO ALLY.', fade_in(t, S('n10') + 0.4, 0.4) * (1 - fade_in(t, S('n11') - 0.3, 0.3)), 620 if V else 620)
         notif_stack(fr, t, NOTE_SPEECH[:1], S('n12') - 0.2)
@@ -409,9 +409,9 @@ def overlays(fr, t, sid, c):
         paper(fr, t, 'EUROPEAN NUCLEAR COUNCIL · OFFER', 'FROM 18 FOUNDERS · JANUARY 2032 · SIMULATION', OFFER,
               [S('n15') + 0.4, W_('n15', 'council', 0.6), W_('n15', 'asked', 0.8)], S('n15') - 0.1, E('fr1') + 0.1, 'NON', T_REFUSE)
     if sid == 'london':
-        army_panel(fr, t, "BRITAIN'S NUCLEAR FORCES · REAL", [('gb', 'MISSILE SUBMARINES', 0, 4, S('n21') + 0.5, S('n21') + 1.3, CYAN, ''),
+        army_panel(fr, t, 'BRITAIN · NUCLEAR FORCES', [('gb', 'MISSILE SUBMARINES', 0, 4, S('n21') + 0.5, S('n21') + 1.3, CYAN, ''),
                                                                ('gb', 'WARHEADS (ESTIMATE)', 0, 225, S('n21') + 2.0, S('n21') + 3.4, (90, 160, 255), '')],
-                   S('n21'), S('n22') - 0.2, note='2025 · REAL')
+                   S('n21'), S('n22') - 0.2, note='REAL · 2025')
         notif_stack(fr, t, NOTE_NORTH, S('n23') - 0.2)
         cover_list(fr, t)
     if sid == 'harbour' and S('n29b') <= t < S('tv1a') - 0.4:
@@ -437,7 +437,7 @@ def overlays(fr, t, sid, c):
         if t >= T_DEADLINE:
             big_title(fr, '22:00', 'DEADLINE PASSED', fade_in(t, T_DEADLINE, 0.25) * (1 - fade_in(t, S('ch8') - 0.3, 0.3)), 620 if V else 330)
     if sid == 'flight' and t >= S('n51') and t < S('fr2') - 0.3:
-        army_panel(fr, t, 'NUCLEAR DETONATIONS IN EUROPE', [('ru', 'BLACK SEA · MARCH 2031', 0, 1, S('n51'), S('n51') + 0.4, (235, 64, 52), ''),
+        army_panel(fr, t, 'NUCLEAR DETONATIONS', [('ru', 'BLACK SEA · MARCH 2031', 0, 1, S('n51'), S('n51') + 0.4, (235, 64, 52), ''),
                                                             ('ru', 'ABOVE LITHUANIA · MARCH 2031', 0, 1, S('n51') + 1.0, S('n51') + 1.4, (235, 64, 52), ''),
                                                             ('fr', 'BARENTS SEA · FEBRUARY 2032', 0, 1, S('n51') + 2.0, S('n51') + 2.4, (90, 160, 255), '')],
                    S('n51'), S('fr2') - 0.6, note='SIMULATED', side='l')
@@ -472,6 +472,7 @@ def legend(fr, t, sid):
     if sid == 'morning' and t < S('n54'): items = [('RADIOACTIVE CLOUD · DRIFTS NORTH-EAST', (215, 190, 90))]
     if not items: return
     x, y = (44, 1470) if V else (30, 200)
+    if V: rect(fr, 24, y - 10, 24 + sum(58 + text_spr(n_, 'mono', 20, (215, 220, 228), 500).shape[1] for n_, _ in items) + 14, y + 40, (6, 9, 15), 0.8)
     for name, col in items:
         rect(fr, x, y + 4, x + 22, y + 26, col, 0.9)
         s_ = text_spr(name, 'mono', 20 if V else 18, (215, 220, 228), 500)

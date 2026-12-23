@@ -71,7 +71,7 @@ def status_pill(fr, t, s):
     elif sid == 'morning' and t < S('n54'):
         txt, (fg, bg) = 'WAITING FOR MOSCOW', amber
     if not txt: return
-    x, y = (W // 2, 455) if V else (W - 30, 150)
+    x, y = (W // 2, 455) if V else (W - 30, 166)
     pill(fr, txt, x, y, 26 if V else 22, fg, bg, 1, 'cm' if V else 'rm')
 
 
