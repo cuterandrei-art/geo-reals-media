@@ -56,11 +56,12 @@ def synth(role, text, lid=None):
     if eng == 'kokoro':
         a, sr = kok.create(text, voice=voice, speed=speed, lang=lang)
         return resample(a, sr)
+    voice, _, spk = voice.partition('#')          # 'fr_FR-upmc-medium#1' = speaker 1 of a multi-speaker model
     if voice not in _piper:
         _piper[voice] = PiperVoice.load(f'models/piper/{voice}.onnx')
     pv = _piper[voice]
     from piper import SynthesisConfig
-    cfg = SynthesisConfig(length_scale=1.0 / speed, speaker_id=1 if 'ukrainian' in voice else None)
+    cfg = SynthesisConfig(length_scale=1.0 / speed, speaker_id=int(spk) if spk else (1 if 'ukrainian' in voice else (0 if 'upmc' in voice else None)))
     parts = [c.audio_float_array for c in pv.synthesize(text, syn_config=cfg)]
     return resample(np.concatenate(parts), pv.config.sample_rate)
 
