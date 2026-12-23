@@ -1,0 +1,40 @@
+DEAD LIGHTS · EPISODE 1 · 72 HOURS — UPLOAD TEXTS
+=================================================
+
+YOUTUBE (16:9)
+--------------
+Title options (A/B test, all under 60 characters):
+  A) I Simulated a Zombie Outbreak in Europe: 72 Hours
+  B) Zombie Apocalypse: Europe Goes Dark in 28 Days
+  C) One Bite, One Train: How Europe Falls to Zombies
+
+Thumbnails:
+  A) Europe at night, the red front, dead cities. Words: DAY 28 / EUROPE IS DARK. Black, red, white. Dread.
+  B) The hospital in Antwerp. Words: 6 HOURS / AFTER THE BITE. Amber, red. Urgency.
+  C) The Rhine as the last line. Words: HOLD THE RIVER. Blue, red. Tension.
+
+Description:
+A zombie outbreak simulation on a real map of Europe: one ship in Antwerp, one bite, one train to Brussels, and 28 days later the lights are out from Paris to Berlin.
+Every light on the map is a real place. The spread comes from our own simple model: more light means more people, more people means more bites.
+
+DEAD LIGHTS is fiction. There is no outbreak. No real official is portrayed.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+Where would you go? Comment one number: 1 the mountains · 2 an island · 3 stay home.
+Next episode: THE ISLAND.
+
+Real facts used (everything else is fiction):
+- Rabies spreads by bite, usually takes 2-3 months to show, and is almost always fatal once symptoms start (WHO: https://www.who.int/News-Room/Fact-Sheets/Detail/Rabies).
+- Cornell physicists simulated a zombie outbreak across the United States and wrote "we are largely doomed" (APS March Meeting 2015: https://archive.aps.org/mar/2015/s48/8; full paper: https://arxiv.org/abs/1503.01104).
+- CONPLAN 8888, "Counter-Zombie Dominance", is a real US Strategic Command training document from 30 April 2011 (https://en.wikipedia.org/wiki/CONOP_8888).
+Map data: NASA GIBS (VIIRS Black Marble, Landsat, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels and statements are fictional.
+
+#zombie #simulation #apocalypse
+
+Tags (15): zombie apocalypse, zombie simulation, zombie outbreak map, Europe zombie outbreak, what if zombies were real, CONPLAN 8888, zombie epidemic model, Cornell zombie study, apocalypse simulation, outbreak simulation, Antwerp, survive zombie apocalypse, map simulation, dead lights, pandemic simulation
+
+Settings: Altered or synthetic content = YES. Category: Entertainment. Not made for kids. Playlist: DEAD LIGHTS · Season 1.
+
+TIKTOK / SHORTS (parts 1-6, 9:16): captions in captions.json. "AI-generated content" ON.
