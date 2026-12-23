@@ -35,13 +35,14 @@ def _hd(d, m, y=2032):
     return dict(date=x.strftime('%d %b %Y').upper(), day=f'ARMISTICE + {(x - datetime.date(2031, 4, 15)).days} DAYS')
 
 
-ESC = {1: 'TENSION', 2: 'CRISIS', 3: 'ULTIMATUM', 4: 'NUCLEAR ALERT', 5: 'NUCLEAR WAR'}
+ESC = {0: 'PEACE', 1: 'TENSION', 2: 'CRISIS', 3: 'ULTIMATUM', 4: 'NUCLEAR ALERT', 5: 'NUCLEAR WAR'}
 EVENTS = [
     (0.0, dict(_hd(2, 5), clock='19:58', dead=38000, ref=850000, nuc=3, war=0, esc=2), False),
     (S('ch1'), dict(_hd(29, 2), clock='19:00', ref=1050000), False),
     (S('ch2'), dict(_hd(2, 3), clock='09:00', ref=1050000), False),
     (S('n12'), dict(_hd(11, 3), clock='23:30', ref=1000000), True),
-    (S('ch4'), dict(_hd(18, 4), clock='20:00', ref=900000), True),
+    (S('ch3'), dict(date='29 MAY 2005', day='REAL HISTORY', clock='', dead=0, ref=0, nuc=0, esc=0), False),
+    (S('ch4'), dict(dead=38000, nuc=3, esc=2, **_hd(18, 4), clock='20:00', ref=900000), False),
     (S('n22'), dict(clock='20:41'), False),
     (S('ch5'), dict(_hd(21, 4), clock='11:00'), False),
     (S('n28'), dict(_hd(22, 4), clock='07:00'), False),

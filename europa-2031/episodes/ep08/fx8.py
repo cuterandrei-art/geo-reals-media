@@ -47,7 +47,7 @@ TREV['29'], TREV['75'] = T_29, T_75
 def shade(r, blue=None, amber=None):
     """colour of a department from Claire's share: the clearer the win, the brighter the colour"""
     base = np.array(blue or (50, 115, 255) if r > 50 else amber or (245, 165, 55), float)
-    k = min(1.0, 0.50 + abs(r - 50) / 14.0)
+    k = min(1.0, 0.64 + abs(r - 50) / 18.0)
     return tuple(int(v) for v in base * k)
 
 
@@ -172,7 +172,7 @@ def render(t):
         cv2.addWeighted(ov, a, fr, 1 - a, 0, fr)
     if sid in DEPT_SCENES: dept_fill(fr, t, sid, c)
     L = lights.astype(np.float32) * (1 / 120.0)
-    L *= {'count': 0.30, 'final': 0.30, 'oldno': 0.30, 'round1': 0.32, 'open': 0.7, 'signs': 0.6, 'brest': 0.6, 'codes': 0.6, 'rally': 0.75}.get(sid, 1.0)
+    L *= {'count': 0.30, 'final': 0.30, 'oldno': 0.30, 'round1': 0.32, 'open': 0.7, 'signs': 0.6, 'brest': 0.95, 'codes': 0.55, 'lille': 0.6, 'posters': 0.75, 'rally': 0.75}.get(sid, 1.0)
     f = fr.astype(np.float32) / 255 + L
     fr = (np.clip(f, 0, 1) * 255).astype(np.uint8)
     if sid in DEPT_SCENES: dept_lines(fr, c, (16, 20, 32) if sid in ('count', 'final', 'oldno', 'round1') else (58, 70, 96))
@@ -247,7 +247,7 @@ def scene_fx(fr, glow, sid, t, c):
         if t >= W_('n5', 'Poland', 0.2):
             x, y = pt(WARSAW, 'WARSAW', 'r', RD, P - 2, fade_in(t, W_('n5', 'Poland', 0.2), 0.3)); pulse(fr, x, y, t, RD, 120)
     if sid == 'brest':
-        x, y = pt(BREST, 'BREST', 'r', BL, P)
+        x, y = pt(BREST, 'BREST', 'r', BL, P, 1 - fade_in(t, S('n8'), 0.3))
         x, y = pt(ILELONGUE, 'ÎLE LONGUE · HARBOUR OPEN', 'b' if V else 'l', GREEN, P - 6, fade_in(t, S('n7') + 0.8, 0.4) * (1 - fade_in(t, S('n8') + 1.0, 0.4)))
         if t >= S('n8'):
             x, y = pt((-4.505, 48.375), 'CLAIRE · NAVAL HOSPITAL', 't', AMBER, P - 4, fade_in(t, S('n8') + 0.3, 0.3)); pulse(fr, x, y, t, AMBER, 90)
@@ -270,7 +270,7 @@ def scene_fx(fr, glow, sid, t, c):
         for code, nm, key, sd in (('75', 'PARIS', 'Paris', 'r'), ('69', 'LYON', 'Lyon', 'r'), ('67', 'STRASBOURG', 'Strasbourg', 'l'), ('35', 'BRITTANY', 'Brittany', 'b')):
             dept_tag(fr, code, nm + ' · YES', c, BL, fade_in(t, W_('n15', key, 0.4), 0.25), sd)
     if sid == 'round1' and t >= W_('n21', 'Brittany', 0.75) and t < S('tv1a') - 0.3:
-        dept_tag(fr, '29', 'FINISTÈRE · CLAIRE', c, BL, fade_in(t, W_('n21', 'Brittany', 0.75), 0.3), 'b' if V else 'b')
+        dept_tag(fr, '29', 'FINISTÈRE · CLAIRE', c, BL, fade_in(t, W_('n21', 'Brittany', 0.75), 0.3), 'r' if V else 'b')
     if sid == 'warsaw':
         x, y = pt(WARSAW, 'WARSAW', 'r', RD if t < S('n25') else BL, P); pulse(fr, x, y, t, RD if t < S('n25') else BL, 110)
         if t >= W_('n25', 'nuclear', 0.6):
@@ -283,14 +283,14 @@ def scene_fx(fr, glow, sid, t, c):
     if sid == 'posters':
         pt(PARIS, 'PARIS', 'b', AMBER, P)
     if sid == 'debate':
-        pt(WARSAW, 'WARSAW', 'r', RD if t >= T_ASK else BL, P)
+        pt(WARSAW, 'WARSAW', 't' if V else 'r', RD if t >= T_ASK else BL, P)
         if t >= T_ASK and t < S('n36'):
             p = [tuple(q) for q in bez(scr(27.8, 56.4, c), scr(*WARSAW, c), -0.12, 140)]
             u = min(0.80, 0.10 + 0.70 * (t - T_ASK) / max(S('n35') - T_ASK, 1))
             draw_missile(fr, glow, np.array(p), u, (255, 120, 90))
             x, y = scr(*WARSAW, c); r = 26 + 7 * math.sin(t * 5)
             cv2.circle(fr, (int(x), int(y)), int(r), RD, 3, cv2.LINE_AA)
-            pt(PARIS, 'PARIS · ONE BUTTON', 'b' if V else 'l', AMBER, P - 4, fade_in(t, S('n33') + 1.8, 0.4))
+            pt(PARIS, 'PARIS · ONE BUTTON', 'b', AMBER, P - 4, fade_in(t, S('n33') + 1.8, 0.4))
     if sid == 'vilnius':
         x, y = pt(VILNIUS, 'VILNIUS · RŪTA', 'r' if not V else 't', AMBER, P); pulse(fr, x, y, t, AMBER, 130, 3)
     if sid == 'sunday':
@@ -302,7 +302,7 @@ def scene_fx(fr, glow, sid, t, c):
                 b = 0.55 + 0.45 * math.sin(t * 6 + i)
                 cv2.circle(fr, (int(x), int(y)), 6, (235, 64, 52), -1, cv2.LINE_AA); cv2.circle(glow, (int(x), int(y)), 9, (int(200 * b), int(40 * b), int(30 * b)), -1)
     if sid == 'lille':
-        x, y = pt(LILLE, 'LILLE · POLLING STATION 34', 'b' if V else 'l', GREEN if t >= T_OUT else RD, P - 2); pulse(fr, x, y, t, GREEN if t >= T_OUT else RD, 110)
+        x, y = pt(LILLE, 'LILLE · POLLING STATION 34', 'b' if V else 'r', GREEN if t >= T_OUT else RD, P - 2); pulse(fr, x, y, t, GREEN if t >= T_OUT else RD, 110)
         if t >= S('n49'):
             rng = np.random.default_rng(4); n = int(90 * ease((t - S('n49')) / 3))
             for i in range(n):
@@ -312,7 +312,7 @@ def scene_fx(fr, glow, sid, t, c):
             dept_tag(fr, code, nm, c, BL, fade_in(t, TREV[code], 0.25), 'l' if code == '67' else 'b')
     if sid == 'final':
         if t < S('cl3') - 0.3:
-            for code, nm, tk, sd in (('29', 'FINISTÈRE', T_29, 'b'), ('75', 'PARIS', T_75, 'r')):
+            for code, nm, tk, sd in (('29', 'FINISTÈRE', T_29, 'r' if V else 'b'), ('75', 'PARIS', T_75, 'r')):
                 done = t >= tk
                 txt = nm + (' · 62% CLAIRE' if done and code == '29' else ' · 71% CLAIRE' if done else ' · ?')
                 x, y = dept_xy(code, c); pulse(fr, x, y, t, BL if done else (255, 255, 255), 90)
@@ -323,15 +323,14 @@ def scene_fx(fr, glow, sid, t, c):
             rng = np.random.default_rng(int(t * 3))
             for i in range(5):       # fireworks over the city
                 p = np.random.default_rng(i * 7 + int(t / 1.6 + i * 0.37)).random(3); age = (t + i * 0.6) % 1.6
-                x, y = W * (0.2 + 0.6 * p[0]), H * (0.40 + 0.28 * p[1]); col = [(90, 150, 255), (255, 255, 255), (240, 90, 80)][i % 3]; k = max(0, 1 - age / 1.6)
+                x, y = W * (0.06 + 0.88 * p[0]), H * (0.30 + 0.50 * p[1]); col = [(120, 190, 255), (255, 255, 255), (255, 120, 100)][i % 3]; k = max(0, 1 - age / 1.6)
                 for j in range(14):
                     r = 90 * ease(age / 1.0); q = j * math.tau / 14
-                    cv2.circle(fr, (int(x + r * math.cos(q)), int(y + r * math.sin(q) + 18 * age * age)), 3, tuple(int(v * k) for v in col), -1, cv2.LINE_AA)
-                    cv2.circle(glow, (int(x + r * math.cos(q)), int(y + r * math.sin(q) + 18 * age * age)), 6, tuple(int(v * k * 0.7) for v in col), -1)
+                    cv2.circle(glow, (int(x + r * math.cos(q)), int(y + r * math.sin(q) + 18 * age * age)), 9, tuple(int(v * k) for v in col), -1)
     if sid == 'union':
         if t < S('n66'):
             pt(WARSAW, 'WARSAW', 't', GREEN if t >= T_STOP else RD, P - 2)
-            if t >= S('n65'): pt(CONST, 'CONSTANȚA · MIHAI', 'b' if V else 'b', AMBER, P - 2, fade_in(t, S('n65'), 0.3))
+            if t >= S('n65'): pt(CONST, 'CONSTANȚA · MIHAI', 'l' if V else 'b', AMBER, P - 2, fade_in(t, S('n65'), 0.3))
         if t >= S('n67') - 0.2 and t < S('n68'):
             m = scr(*MOSCOW, c)
             for i, p in enumerate(EU27.values()):
@@ -351,7 +350,7 @@ def scene_fx(fr, glow, sid, t, c):
 def _win(t, t0, t1, d=0.35): return fade_in(t, t0, d) * (1 - fade_in(t, t1 - d, d))
 
 
-def poster(fr, t, t0, t1, big, small, foot, col, x=None):
+def poster(fr, t, t0, t1, big, small, foot, col, x=None, graf=None, graf_t=0):
     a = _win(t, t0, t1)
     if a <= 0: return
     w, h = (760, 560) if V else (620, 470)
@@ -360,10 +359,14 @@ def poster(fr, t, t0, t1, big, small, foot, col, x=None):
     rect(fr, x + 14, y + 14, x + w + 14, y + h + 14, (0, 0, 0), 0.5 * a)
     rect(fr, x, y, x + w, y + h, (240, 238, 232), a)
     rect(fr, x, y, x + w, y + 22, (30, 60, 140), a); rect(fr, x, y + h - 74, x + w, y + h, col, a)
-    ls = wrap(big, 'osw', 116, w - 60)
-    for i, ln in enumerate(ls[:2]): blit(fr, text_spr(ln, 'osw', 116, (22, 26, 40), 700), x + w // 2, y + 60 + i * 140 + (70 if len(ls) == 1 else 0), a, 'ct')
-    blit(fr, text_spr(small, 'mont', 34, (90, 94, 108), 700), x + w // 2, y + h - 126, a, 'ct')
+    sz = 116 if len(big) < 14 else 84
+    ls = wrap(big, 'osw', sz, w - 60)
+    for i, ln in enumerate(ls[:3]): blit(fr, text_spr(ln, 'osw', sz, (22, 26, 40), 700), x + w // 2, y + (40 if len(ls) > 1 else 90) + i * int(sz * 1.18), a, 'ct')
+    if not graf: blit(fr, text_spr(small, 'mont', 34, (90, 94, 108), 700), x + w // 2, y + h - 126, a, 'ct')
     blit(fr, text_spr(foot, 'mono', 22, (255, 255, 255), 500), x + w // 2, y + h - 50, a, 'ct')
+    if graf and t >= graf_t:
+        s_ = Image.new('RGBA', (520, 160), (0, 0, 0, 0)); ImageDraw.Draw(s_).text((260, 80), graf, font=font('osw', 96, 700), fill=(205, 25, 25, 255), anchor='mm')
+        blit(fr, np.array(s_.rotate(-6, expand=True, resample=Image.BICUBIC)), x + w // 2, y + 312 + (40 if V else 0), a * fade_in(t, graf_t, 0.15), 'cm')
 
 
 def gauge(fr, t, t0, t1):
@@ -371,7 +374,7 @@ def gauge(fr, t, t0, t1):
     a = _win(t, t0, t1)
     if a <= 0: return
     b, cnt, gap = counted(t)
-    w = 1000 if V else 1020; x = 40; y = 500 if V else 128; h = 206
+    w = 1000 if V else 640; x = 40; y = 500 if V else 128; h = 206
     rect(fr, x, y, x + w, y + h, (6, 9, 15), 0.90 * a)
     blit(fr, text_spr('THE PRESIDENT', 'osw', 30, AMBER, 600, track=1), x + 22, y + 12, a)
     blit(fr, text_spr('CLAIRE', 'osw', 30, VBLUE, 600, track=1), x + w - 22, y + 12, a, 'rt')
@@ -383,7 +386,7 @@ def gauge(fr, t, t0, t1):
     else: rect(fr, x + 22, y + 134, x + w - 22, y + 158, (50, 56, 70), a)
     rect(fr, x + w / 2 - 2, y + 124, x + w / 2 + 2, y + 168, (255, 255, 255), a)
     blit(fr, text_spr(f'COUNTED {cnt:.0f}%', 'mono', 22, (170, 178, 192), 500), x + 22, y + 168, a)
-    lab = f'GAP {fmt(round(abs(gap) / 10000) * 10000)} VOTES' if cnt > 0 else 'SIMULATED · FROM THE REAL 2005 MAP'
+    lab = f'GAP {fmt(round(abs(gap) / 10000) * 10000)} VOTES' if cnt > 0 else 'BASED ON THE REAL 2005 MAP'
     blit(fr, text_spr(lab, 'mono', 22, (170, 178, 192), 500), x + w - 22, y + 168, a, 'rt')
     if cnt > 0 and t < T_WIN: blit(fr, text_spr('50%', 'mono', 20, (255, 255, 255), 500), x + w / 2, y + 96, a, 'ct')
 
@@ -486,7 +489,7 @@ def two_clocks(fr, t, t0, t1):
 REAL_RULE = [(S('n11') + 0.8, 'RULE · REAL', 'FRANCE', '500 signatures to run for president', 'From elected officials in at least 30 departments.', (60, 130, 245))]
 NOTE_DANZIG = [(S('n29') + 1.0, 'HISTORY · REAL', '4 MAY 1939', '"Mourir pour Dantzig ?"', 'A French newspaper asks if Danzig is worth a war. Germany attacks on 1 September.', (240, 170, 70))]
 NOTE_LEAK = [(S('n40') + 1.2, 'HISTORY · REAL', '5 MAY 2017', '20,000 campaign emails leaked', 'Two days before the vote. The campaign says fakes were mixed in.', (60, 130, 245)),
-             (S('n41') + 0.6, 'STATEMENT · REAL', '29 APR 2025', 'Paris blames APT28, Russian military intelligence', 'It cites attempts to destabilise the 2017 French elections.', (235, 64, 52))]
+             (S('n41') + 0.6, 'STATEMENT · REAL', '29 APR 2025', 'Paris blames APT28, a GRU unit', 'Russian military intelligence. It cites the 2017 French elections.', (235, 64, 52))]
 NOTE_BOMB = [(S('n46') + 0.6, 'POLICE · SIMULATION', '09:10', 'Bomb threat: 400 polling stations', 'Same email, same minute, 71 departments.', (235, 64, 52))]
 NOTE_US = [(S('n47') + 1.6, 'HISTORY · REAL', '5 NOV 2024', 'Fake bomb threats at US polling places', 'The FBI: many appear to come from Russian email domains.', (60, 130, 245))]
 NOTE_CONST = [(S('n66') + 1.4, 'HISTORY · REAL', '1992 – 2008', 'Six changes to the French constitution', 'All of them needed for Europe: from Maastricht to Lisbon.', (60, 130, 245))]
@@ -528,7 +531,7 @@ def overlays(fr, t, sid, c):
     if sid == 'round1':
         army_panel(fr, t, 'FIRST ROUND · 18 APRIL 2032', [('fr', 'THE PRESIDENT', 0, 36, W_('n20', 'thirty', 0.5), W_('n20', 'thirty', 0.5) + 1, AMBER, '%'),
                                                            ('fr', 'CLAIRE', 0, 23, S('n22') + 0.2, S('n22') + 1.2, BLU, '%'),
-                                                           ('fr', 'AHEAD OF THIRD PLACE, VOTES', 0, 90000, W_('n22', 'ninety', 0.7), W_('n22', 'ninety', 0.7) + 0.8, (200, 205, 214), '')],
+                                                           ('fr', 'LEAD OVER THIRD PLACE', 0, 90000, W_('n22', 'ninety', 0.7), W_('n22', 'ninety', 0.7) + 0.8, (200, 205, 214), '')],
                    S('n20') + 0.6, S('tv1a') - 0.5, note='SIMULATED')
         big_title(fr, '13 POINTS BEHIND', '14 DAYS LEFT', _win(t, S('n23') + 0.2, S('ch5') - 0.1), 540 if V else 330)
     if sid == 'warsaw':
@@ -537,19 +540,21 @@ def overlays(fr, t, sid, c):
         big_title(fr, 'FRENCH BUTTON', 'EUROPEAN SHIELD', _win(t, S('n26') + 0.4, S('pl1') - 0.2), 540 if V else 640)
         two_clocks(fr, t, S('n27') + 0.3, S('n28') - 0.05)
     if sid == 'posters':
-        poster(fr, t, W_('n28', 'Three', 0.4), S('n29') + 0.7, 'MOURIR POUR VARSOVIE ?', '"Die for Warsaw?"', 'PARIS · 22 APRIL 2032', (150, 30, 30))
+        poster(fr, t, W_('n28', 'question', 0.55), S('n29') + 0.7, 'MOURIR POUR VARSOVIE ?', '"Die for Warsaw?"', 'PARIS · 22 APRIL 2032', (150, 30, 30))
         notif_stack(fr, t, NOTE_DANZIG, S('n30') - 0.2)
         poll_chart(fr, t, S('n30') + 0.2, S('ch6') - 0.05, [(T_POLL[0], '22 APR', 56), (T_POLL[1], '24 APR', 54), (T_POLL[2], '27 APR', 52)])
     if sid == 'debate':
         duel(fr, t, S('n31') + 0.2, S('n33') - 0.05)
         big_title(fr, 'A MISSILE FLIES', 'DO YOU FIRE?', _win(t, T_ASK, S('pr2') - 0.2), 540 if V else 330)
         big_title(fr, 'DETERRENCE', 'IS DOUBT', _win(t, W_('n35', 'deterrence', 0.35), S('n36') - 0.1), 540 if V else 330)
-        poll_chart(fr, t, S('n36') + 0.1, S('ch7') - 0.05, [(0, '22 APR', 56), (0, '24 APR', 54), (0, '27 APR', 52), (T_POLL[3], '29 APR', 50)])
+        poll_chart(fr, t, S('n36') + 0.1, S('n36b') + 0.05, [(0, '22 APR', 56), (0, '24 APR', 54), (0, '27 APR', 52), (T_POLL[3], '29 APR', 50)])
+    if sid == 'debate' and t >= S('n36b'): poster(fr, t, S('n36b') + 0.1, S('ch7') - 0.05, 'PROTÉGÉS', '"Protected"', 'LYON · 29 APRIL 2032', (30, 60, 140), x=(W - 620) // 2, graf='DE QUOI ?', graf_t=W_('n36b', 'Protected', 0.7))
     if sid == 'voice':
         big_title(fr, '24 MINUTES', 'THEN SILENCE', _win(t, S('n37') + 1.0, T_VOICE - 0.05), 540 if V else 330)
         recording(fr, t)
         notif_stack(fr, t, NOTE_LEAK, S('n42') - 0.2)
-        army_panel(fr, t, 'THE FAKE VOICE', [(None, 'VIEWS BY SATURDAY NOON', 900000, 30e6, S('n42') + 0.3, S('n42') + 2.6, RD, '')], S('n42') + 0.1, S('n43') - 0.1, note='SIMULATED')
+        army_panel(fr, t, 'THE FAKE VOICE', [(None, 'VIEWS BY SATURDAY NOON', 900000, 30e6, S('n42') + 0.3, S('n42') + 2.6, RD, '')], S('n42') + 0.1, S('n42b') - 0.1, note='SIMULATED')
+        big_title(fr, 'NOT HER VOICE', 'NOTE REMOVED BY POLICE', _win(t, W_('n42b', 'note', 0.25), S('n43') - 0.05), 540 if V else 330)
     if sid == 'vilnius':
         army_panel(fr, t, 'SUNDAY, 07:30', [('fr', 'THE FAKE, VIEWS', 30e6, 33e6, S('n44') + 0.2, S('n44') + 1.5, RD, ''), ('lt', 'RŪTA, VIEWS', 0, 41e6, S('n44') + 0.4, S('n44') + 2.4, GREEN, '')],
                    S('n44') + 0.1, S('ch8') - 0.1, note='SIMULATED')
@@ -559,7 +564,7 @@ def overlays(fr, t, sid, c):
         big_title(fr, 'FRANCE VOTES', '2 MAY 2032', _win(t, S('n45') + 0.5, S('n46') - 0.1), 540 if V else 330)
     if sid == 'lille':
         big_title(fr, 'VOTE OUTSIDE', 'IN THE RAIN', _win(t, S('n49') + 0.2, S('n50') - 0.05), 540 if V else 330)
-        army_panel(fr, t, 'TURNOUT AT 17:00', [('fr', 'REGISTERED VOTERS WHO VOTED', 0, 79, S('n50') + 0.4, S('n50') + 2.0, GREEN, '%')], S('n50') + 0.2, S('ch9') - 0.1, note='SIMULATED')
+        army_panel(fr, t, 'TURNOUT AT 17:00', [('fr', 'VOTED SO FAR', 0, 79, S('n50') + 0.4, S('n50') + 2.0, GREEN, '%')], S('n50') + 0.2, S('ch9') - 0.1, note='SIMULATED')
     if sid == 'count':
         big_title(fr, '20:00', 'NO FACE ON THE SCREEN', _win(t, S('n51') + 0.8, S('tv2a') - 0.4), 540 if V else 330)
         gauge(fr, t, S('n52') + 0.1, S('n55') + 0.35)
@@ -567,10 +572,10 @@ def overlays(fr, t, sid, c):
     if sid == 'final':
         gauge(fr, t, S('n55') - 0.4, S('n59') - 0.05)
         inset(fr, t, S('n55') - 0.4, S('n59') - 0.05)
-        army_panel(fr, t, 'CLOSEST FRENCH ELECTIONS', [('fr', '1974 · REAL, VOTES', 424599, 424599, S('n59') + 0.2, S('n59') + 0.4, (200, 205, 214), ''),
-                                                        ('fr', '2032 · SIMULATED, VOTES', 0, 280000, W_('n59', 'two', 0.2), W_('n59', 'two', 0.2) + 1.4, BLU, '')], S('n59') + 0.05, S('n60') - 0.1, note='SECOND ROUND GAP')
-        army_panel(fr, t, 'DEPARTMENTS WON (OF 96)', [('fr', 'THE PRESIDENT', 0, 61, S('n60') + 0.4, S('n60') + 1.4, AMBER, ''), ('fr', 'CLAIRE', 0, 35, W_('n60', 'thirty', 0.35), W_('n60', 'thirty', 0.35) + 1, BLU, '')],
-                   S('n60') + 0.1, S('cl3') - 0.3, note='SIMULATED · MAINLAND')
+        army_panel(fr, t, 'THE CLOSEST RUNOFFS', [('fr', '1974 · REAL', 424599, 424599, S('n59') + 0.2, S('n59') + 0.4, (200, 205, 214), ''),
+                                                        ('fr', '2032 · SIMULATED', 0, 280000, W_('n59', 'two', 0.2), W_('n59', 'two', 0.2) + 1.4, BLU, '')], S('n59') + 0.05, S('n60') - 0.1, note='GAP IN VOTES', side='l')
+        army_panel(fr, t, 'DEPARTMENTS WON, OF 96', [('fr', 'THE PRESIDENT', 0, 61, S('n60') + 0.4, S('n60') + 1.4, AMBER, ''), ('fr', 'CLAIRE', 0, 35, W_('n60', 'thirty', 0.35), W_('n60', 'thirty', 0.35) + 1, BLU, '')],
+                   S('n60') + 0.1, S('cl3') - 0.3, note='SIMULATED', side='l')
         big_title(fr, 'FRANCE', 'IS READY', _win(t, T_READY, S('ch10') - 0.05), 540 if V else 330)
     if sid == 'codes':
         big_title(fr, 'HALF SINGS', 'HALF IS SILENT', _win(t, S('n61') + 0.5, S('n62') - 0.1), 540 if V else 330)
@@ -602,7 +607,6 @@ def legend(fr, t, sid):
     if sid == 'europe': items = [('18 FOUNDERS', BLUE), ('OUTSIDE', AMBER)] + ([('LEAVING THE TREATY', REDC)] if t >= W_('n5', 'Poland', 0.2) else [])
     if sid == 'oldno' and t >= W_('n14', 'Almost', 0.7): items = [('YES · 2005', VBLUE), ('NO · 2005', AMBER)]
     if sid == 'round1' and t >= S('n20') and t < S('tv1a'): items = [('PRESIDENT LEADS', AMBER)] + ([('CLAIRE LEADS', VBLUE)] if t >= W_('n21', 'Brittany', 0.75) else [])
-    if sid == 'final' and t >= S('n59'): items = [('THE PRESIDENT', AMBER), ('CLAIRE', VBLUE)]
     if sid == 'union' and t < S('n66'): items = [('18 FOUNDERS', BLUE)] + ([('FRANCE', CYAN)] if t >= W_('n65', 'Nineteen', 0.7) else [])
     if not items: return
     x, y = (44, 1470) if V else (30, 200)
