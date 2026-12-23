@@ -1,0 +1,67 @@
+EUROPA 2031 · EPISODE 10 · BIRTH OF A SUPERPOWER — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 7 Feb
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) A New Superpower Is Born
+  B) Europe vs US vs China: The Real Numbers | EUROPA 2031
+  C) 7 Minutes Old, and the Warheads Are Moving
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: fireworks over a glowing blue Europe, one red dot at the border. Words: 7 MINUTES OLD. Colours: blue, gold, red. Emotion: joy, then alarm.
+  B) Image: the twenty countries as one bright blue block. Words: #3 IN THE WORLD. Colours: blue, white, black. Emotion: surprise.
+  C) Image: a red line from a dark forest to one lit house in Vilnius. Words: 4 MINUTES. Colours: red, black, amber. Emotion: threat.
+
+Description:
+European federation simulation: an EU army, one border and one phone number. On its first day, the new superpower finds Russian nuclear warheads 30 km away.
+EU vs US vs China in real numbers, EU army, Russia nuclear weapons, UN Security Council: Episode 10 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed after 2026. Lena, Jānis, Claire, Rūta, Mihai, the trains, the forests, the votes and all events after 2026 are invented.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+What would you do tonight? Comment one number: 1 move the French bombs east · 2 call Moscow · 3 build a European bomb.
+Next episode: THE EUROPEAN BOMB.
+
+Real facts used (everything else is simulation):
+- 9 May 1950: Robert Schuman reads his declaration at the French Foreign Ministry at 18:00. It calls the pooling of coal and steel "the first concrete foundation of a European federation" (Council of the EU: https://www.consilium.europa.eu/en/schuman-declaration/). No photographer, radio or television reporter was present, and he had to record it a second time (Europeana: https://europeana.eu/exhibitions/70th-anniversary-of-the-schuman-declaration/the-press-conference).
+- Since 2023, Russia stages a Victory Day concert in Ivangorod aimed at Narva, Estonia (ERR News: https://news.err.ee/1609689896/two-separate-holidays-marked-in-narva-on-may-9; Meduza: https://meduza.io/amp/en/news/2025/05/09/estonia-s-narva-hangs-banner-depicting-putin-as-hitler-on-castle-wall-visible-from-across-russian-border).
+- "Who do I call if I want to call Europe?" In Warsaw in June 2012, Henry Kissinger said: "I am not sure I actually said it" (AP via Fox News: https://www.foxnews.com/world/kissinger-says-calling-europe-quote-not-likely-his).
+- Population: EU 452 million on 1 January 2026 (Eurostat via The Brussels Times: https://www.brusselstimes.com/2223770/eus-population-grew-by-more-than-700000-people-in-2025). Minus the seven countries outside the federation: about 395 million. United States: 341.8 million (US Census Bureau: https://census.gov/newsroom/press-releases/2026/population-growth-slows.html).
+- Economy: IMF figures for 2026, nominal GDP (table: https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)). EU 23.0 minus the seven = 19.0 trillion dollars; US 32.4; China 20.9; Russia 2.7.
+- Active soldiers: GlobalMilitary.net, December 2026 (https://www.globalmilitary.net/rankings/countries/active-military/). Sum of the twenty: 1.31 million; US 1.33; China 2.04; Russia 1.10. Other sources give higher numbers for Russia.
+- Defence spending in 2025: SIPRI (https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf). Sum of the ten members in SIPRI's top 40: 374 billion dollars, so the real total is a little higher; US 954; China 336 and Russia 190 (SIPRI estimates). At market exchange rates; prices in China and Russia are lower.
+- Nuclear warheads, January 2026: Russia about 4,400 in stockpile, France about 290 (SIPRI figures via Militarnyi: https://militarnyi.com/en/news/china-russia-and-north-korea-increase-deployed-nuclear-warheads-nato-holds-steady-sipri/). In March 2026 France said it would stop publishing its number (SIPRI: https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now).
+- October 2022: a video of a train linked to the Russian unit that guards nuclear weapons goes viral; analysts warn it may have nothing to do with a nuclear move (The War Zone: https://twz.com/russias-nuclear-train-is-not-necessarily-what-the-media-is-portraying-it-to-be).
+- Belarus: new security fences around a depot near Asipovichy (Federation of American Scientists: https://fas.org/publication/depot-in-belarus-shows-new-upgrades-possibly-for-russian-nuclear-warhead-storage/) and loading platforms next to a rail line (RFE/RL: https://www.rferl.org/amp/russian-nuclear-base-belarus/33357516.html). There is no public proof that warheads are stored there.
+- October 2022: French Leclerc tanks for Romania cannot cross Germany on their trucks (limit: 12 tonnes per axle) and go by rail (Europe 1: https://www.europe1.fr/international/chars-leclerc-en-roumanie-pourquoi-loperation-a-tourne-a-limbroglio-avec-lallemagne-4146337).
+- 2019: the German magazine ESUT counts eleven types of main battle tank in the EU, not the often quoted seventeen (https://esut.de/en/2019/12/meldungen/ruestung2/17331/das-maerchen-der-17-eu-kampfpanzer/). The EU of 2019 still included the UK.
+- 9 May 2026: Moscow's parade has no tanks or missiles, for the first time in nearly two decades (AP via PBS: https://www.pbs.org/newshour/world/moscow-holds-scaled-back-victory-day-parade-under-heavy-security).
+- 24 December 1991: Russia informs the UN by letter that it continues the Soviet membership, including the Security Council. "The position of the Russian Federation was not challenged" (United Nations: https://ask.un.org/faq/378083).
+- Iskander-M missiles have a range of about 500 km (CSIS: https://missilethreat.csis.org/missile/ss-26-2/). The four-minute flight time is our own estimate.
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, satellite images, statements and characters are fictional. The bridge in Narva is a schematic drawing.
+
+#EUROPA2031 #EUarmy #Geopolitics
+
+Tags (15): EUROPA 2031, European federation, United States of Europe, EU army, EU vs US vs China, new superpower, Russia nuclear weapons, Narva, UN Security Council, Kaliningrad, Belarus nuclear weapons, Europe Day, geopolitics simulation, WW3 simulation, future of Europe
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 2.
+Pinned comment: "It has a flag, a chair and a phone. It has no answer to one question. 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 55–60, 9:16, one a day at 19:30, right after part 54)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"EU vs US vs China: the real numbers"
+1. Hook: "What if the EU were one country? Here are the real numbers."
+2. People, 2026: EU 452 million. US 342 million. China 1.4 billion.
+3. Economy, IMF 2026: US 32.4 trillion dollars. EU 23.0. China 20.9. Yes, the whole EU is ahead of China.
+4. Defence, SIPRI 2025: US 954 billion dollars. Germany alone is number four in the world, with 114.
+5. But the EU has 27 armies, and in 2019 a German magazine counted eleven types of battle tank. The US has one.
+6. End: "In EUROPA 2031, twenty of them become one country. Episode 10 is on my channel."
