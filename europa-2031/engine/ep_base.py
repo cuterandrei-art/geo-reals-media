@@ -519,7 +519,7 @@ def lower_third(fr, t, lid, title, lang):
     rect(fr, x, y, x + 8, y + 100, (235, 64, 52), a)
     if int(t * 3) % 2 == 0:
         cv2.circle(fr, (x + 34, y + 30), 9, (235, 64, 52), -1, cv2.LINE_AA)
-    blit(fr, text_spr(f'RADIO INTERCEPT · {lang}', 'mono', 22, (235, 64, 52), 500), x + 54, y + 16, a)
+    blit(fr, text_spr(f"{globals().get('RADIO_TAG', 'RADIO INTERCEPT')} · {lang}", 'mono', 22, (235, 64, 52), 500), x + 54, y + 16, a)
     blit(fr, text_spr(title, 'osw', 36, (255, 255, 255), 600), x + 30, y + 46, a)
     for i in range(14):
         hgt = 8 + 28 * abs(math.sin(t * 9 + i * 1.7)) * (0.5 + 0.5 * math.sin(t * 3 + i))
@@ -547,7 +547,7 @@ def statement(fr, t, lid):
     fl = flag(m['flag'], 64)
     blit(fr, fl, x + 24, y + 30, a)
     tx = x + 24 + fl.shape[1] + 22
-    blit(fr, text_spr(f"OFFICIAL STATEMENT · {m['lang']}", 'mono', 22, (240, 170, 70), 500), tx, y + 22, a)
+    blit(fr, text_spr(f"{m.get('tag', 'OFFICIAL STATEMENT')} · {m['lang']}", 'mono', 22, (240, 170, 70), 500), tx, y + 22, a)
     blit(fr, text_spr(m['who'], 'osw', 40, (255, 255, 255), 600), tx, y + 52, a)
 
 
