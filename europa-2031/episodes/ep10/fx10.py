@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------ frame
-FACTOR = {'open': 0.5, 'openforest': 0.45, 'newborn': 0.85, 'schuman': 0.45, 'nophoto': 0.30, 'narva': 0.45, 'bridge': 0.04, 'narva2': 0.04, 'birth': 0.8, 'brussels': 0.40, 'press': 0.45,
-          'num1': 0.6, 'num2': 0.6, 'num3': 0.6, 'num4': 0.6, 'janis': 0.5, 'forest': 0.35, 'old22': 0.45, 'road': 0.55, 'hands': 0.4, 'parade': 0.26, 'ny': 0.24, 'ny2': 0.22, 'table': 0.38,
+FACTOR = {'open': 0.5, 'openforest': 0.45, 'newborn': 0.85, 'schuman': 0.45, 'nophoto': 0.13, 'narva': 0.45, 'bridge': 0.04, 'narva2': 0.04, 'birth': 0.8, 'brussels': 0.32, 'press': 0.45,
+          'num1': 0.6, 'num2': 0.6, 'num3': 0.6, 'num4': 0.6, 'janis': 0.5, 'forest': 0.35, 'old22': 0.45, 'road': 0.55, 'hands': 0.4, 'parade': 0.18, 'ny': 0.24, 'ny2': 0.22, 'table': 0.28,
           'mihai': 0.42, 'moldova': 0.6, 'button': 0.7, 'poll': 0.6, 'photo': 0.55}
 FEDS = ('newborn', 'birth', 'calls', 'num1', 'num2', 'num3', 'num4', 'three', 'order', 'road', 'launch', 'photo', 'answer', 'moldova', 'button', 'poll', 'press', 'janis', 'open', 'openforest', 'narva')
 
@@ -91,7 +91,7 @@ def _local(p, ang):
 
 
 # ---- fireworks: added light, never paint
-FWC = [(255, 214, 120), (120, 175, 255), (255, 255, 255), (150, 225, 255), (255, 170, 90)]
+FWC = [(255, 205, 95), (255, 236, 180), (255, 255, 255), (255, 150, 120), (255, 180, 70)]
 
 
 def fireworks(fr, glow, pts, t, size, period=1.9, amt=1.0, n=22):
@@ -100,13 +100,15 @@ def fireworks(fr, glow, pts, t, size, period=1.9, amt=1.0, n=22):
         if not on_screen(x, y, 80): continue
         ph = t / period + (i * 0.618) % 1; k = int(ph); u = ph - k
         rng = np.random.default_rng(1000 * i + k); dx, dy = rng.normal(0, size * 0.5, 2); col = FWC[int(rng.integers(len(FWC)))]
-        r = size * (0.6 + 0.6 * rng.random()) * ease(min(1, u * 1.7)); fa = amt * max(0, 1 - u) ** 1.3
-        for q in range(n):
-            an = math.tau * q / n + rng.random() * 0.2; rr = r * (0.75 + 0.25 * rng.random())
-            x1, y1 = x + dx + rr * math.cos(an), y + dy - size * 0.6 + rr * math.sin(an) + size * 0.5 * u * u
-            x0, y0 = x1 - 0.22 * rr * math.cos(an), y1 - 0.22 * rr * math.sin(an)
-            cv2.line(lay, (int(x0), int(y0)), (int(x1), int(y1)), tuple(int(v * fa) for v in col), 2, cv2.LINE_AA)
-    fr[:] = cv2.add(fr, lay); glow[:] = cv2.add(glow, (lay * 0.6).astype(np.uint8))
+        r = size * (0.6 + 0.6 * rng.random()) * ease(min(1, u * 1.7)); fa = amt * min(1, 1.9 * max(0, 1 - u) ** 1.1)
+        for q in range(int(n * 1.7)):
+            an = rng.random() * math.tau; rr = r * math.sqrt(0.08 + 0.92 * rng.random()); g_ = size * 0.55 * u * u
+            tip = (x + dx + rr * math.cos(an), y + dy - size * 0.5 + rr * math.sin(an) + g_)
+            tail = (x + dx + 0.55 * rr * math.cos(an), y + dy - size * 0.5 + 0.55 * rr * math.sin(an) + 0.45 * g_)
+            cv2.line(lay, (int(tail[0]), int(tail[1])), (int(tip[0]), int(tip[1])), tuple(int(v * fa * 0.55) for v in col), 1 if size < 80 else 2, cv2.LINE_AA)
+            cv2.circle(lay, (int(tip[0]), int(tip[1])), 2 if size < 80 else 4, tuple(int(v * fa) for v in col), -1, cv2.LINE_AA)
+        if u < 0.15: cv2.circle(lay, (int(x + dx), int(y + dy - size * 0.5)), int(size * 0.12), (255, 250, 235), -1, cv2.LINE_AA)
+    fr[:] = cv2.add(fr, lay); glow[:] = cv2.add(glow, (lay * 0.8).astype(np.uint8))
 
 
 # ---- the bridge of Narva: schematic, true to scale (river ~150 m wide), two fortresses, one stage
@@ -218,11 +220,11 @@ def scene_fx(fr, glow, sid, t, c):
     if sid == 'newborn':
         fireworks(fr, glow, caps(), t, 46, amt=1.0 if t < W_('c0b', 'thirty', 0.35) else 0.55)
         k = fade_in(t, W_('c0b', 'thirty', 0.35), 0.3)
-        if k > 0: forest(F1, 'TRAIN · 30 KM FROM THE BORDER', 'r' if not V else 't', k, 150)
+        if k > 0: forest(F1, 'TRAIN · 30 KM FROM THE BORDER' if not V else 'TRAIN', 'r' if not V else 'b', k, 150)
     if sid == 'twomays':
         k = fade_in(t, W_('n2', 'Moscow', 0.35), 0.4)
-        x, y = pt(BERLIN, 'BERLIN · STILL 8 MAY', 'l' if not V else 'b', (220, 225, 235), P - 4, fade_in(t, W_('n2', 'Germany', 0.15), 0.4))
-        x, y = pt(MOSCOW, 'MOSCOW · ALREADY 9 MAY', 'b', RD, P - 4, k)
+        x, y = pt(BERLIN, 'BERLIN · STILL 8 MAY' if not V else 'BERLIN · 8 MAY', 'l' if not V else 'b', (220, 225, 235), P - 4, fade_in(t, W_('n2', 'Germany', 0.15), 0.4))
+        x, y = pt(MOSCOW, 'MOSCOW · ALREADY 9 MAY' if not V else 'MOSCOW · 9 MAY', 'b', RD, P - 4, k)
         if k > 0: pulse(fr, x, y, t, RD, 120)
     if sid == 'schuman':
         x, y = pt(PARIS, 'PARIS · 18:00', 'l' if not V else 'b', BL, P - 2); pulse(fr, x, y, t, BL, 100)
@@ -412,7 +414,7 @@ def _satpic(seed, n=520):
     noise = rng.normal(0, 5, (n, n, 1)); im = (im + noise).clip(0, 255).astype(np.uint8).copy()
     road = T([(n * 0.56, y1 + 40), (n * 0.56, y0 + 60)]); cv2.line(im, tuple(road[0].tolist()), tuple(road[1].tolist()), (140, 134, 118), 14, cv2.LINE_AA)
     for k, d in enumerate((0, 19, 38)): cv2.polylines(im, [B(x0 - d, y0 - d, x1 + d, y1 + d)], True, (226, 224, 214), 2, cv2.LINE_AA)
-    for bx, by, bw, bh in ((0.38, 0.27, 0.13, 0.10), (0.62, 0.27, 0.13, 0.10), (0.50, 0.47, 0.17, 0.11)):
+    for bx, by, bw, bh in {11: ((0.38, 0.27, 0.13, 0.10), (0.62, 0.27, 0.13, 0.10), (0.50, 0.47, 0.17, 0.11)), 12: ((0.36, 0.30, 0.24, 0.12), (0.64, 0.46, 0.13, 0.13)), 14: ((0.36, 0.25, 0.10, 0.09), (0.51, 0.25, 0.10, 0.09), (0.66, 0.25, 0.10, 0.09), (0.38, 0.48, 0.14, 0.10))}[seed]:
         cv2.fillPoly(im, [B(n * bx + 9, n * by + 9, n * (bx + bw) + 9, n * (by + bh) + 9)], (38, 40, 34), cv2.LINE_AA); cv2.fillPoly(im, [B(n * bx, n * by, n * (bx + bw), n * (by + bh))], (150, 148, 138), cv2.LINE_AA)
     ry = n * 0.84; r = T([(-n * 0.3, ry), (n * 1.3, ry)])
     for o in (-4, 4): cv2.line(im, (int(r[0][0]), int(r[0][1]) + o), (int(r[1][0]), int(r[1][1]) + o), (70, 62, 56), 2, cv2.LINE_AA)
@@ -461,7 +463,7 @@ def versus(fr, t, title, rows, t0, t1, src):
 def calllog(fr, t, t0, t1, rows):
     a = _win(t, t0, t1)
     if a <= 0: return
-    w, rh = (1000, 104) if V else (720, 96); h = 84 + rh * len(rows); x, y = (40, 500) if V else (W - w - 40, 206)
+    w, rh = (1000, 104) if V else (720, 96); h = 84 + rh * max(1, sum(1 for r in rows if t >= r[0])); x, y = (40, 500) if V else (W - w - 40, 206)
     rect(fr, x, y, x + w, y + h, (10, 14, 24), 0.93 * a); rect(fr, x, y, x + w, y + 5, GREEN, a)
     blit(fr, text_spr('EUROPE · ONE PHONE NUMBER', 'osw', 34, (255, 255, 255), 600, track=1), x + 24, y + 18, a); blit(fr, text_spr('SIMULATED', 'mono', 16, (150, 158, 172), 500), x + w - 22, y + 30, a, 'rt')
     for i, (ta, tm, who, note, col) in enumerate(rows):
@@ -499,7 +501,7 @@ def council(fr, t, t0, t1):
     cx_, cy_ = x + w / 2, y + h - 100; R1, R2 = (370, 300) if V else (320, 285)
     cv2.ellipse(fr, (int(cx_), int(cy_)), (int(R1 * 0.74), int(R2 * 0.74)), 0, 178, 362, (120, 96, 66), 26, cv2.LINE_AA)
     P5 = {2: 'CHINA', 5: 'RUSSIA', 7: 'FRANCE', 9: 'UK', 12: 'US'}
-    for i in range(15):
+    for i in [q for q in range(15) if q not in P5] + list(P5):
         an = math.pi + math.pi * (i / 14); px, py = cx_ + R1 * math.cos(an), cy_ + R2 * math.sin(an); nm = P5.get(i); s = 30 if nm else 18
         col = (200, 206, 218) if nm else (92, 100, 116)
         if nm == 'FRANCE':
@@ -508,7 +510,7 @@ def council(fr, t, t0, t1):
         if nm == 'RUSSIA' : col = (235, 90, 76)
         rect(fr, px - s, py - s, px + s, py + s, col, a); 
         if P5.get(i): blit(fr, text_spr(nm, 'osw', 30 if nm in ('FRANCE', 'EUROPE') else 24, (255, 255, 255), 700), px, py - s - (44 if nm in ('FRANCE', 'EUROPE') else 36), a, 'ct')
-        if P5.get(i) == 'FRANCE' and S('ru1') + 0.4 <= t < S('it1'): x_mark(fr, px, py, 40, (255, 255, 255), 8)
+        if P5.get(i) == 'FRANCE' and S('ru1') + 0.4 <= t < S('it1'): x_mark(fr, px, py, 24, (255, 255, 255), 8)
     if t >= T_SIGN: fedflag(fr, cx_ - 84, cy_ - 110, 168, t, a * fade_in(t, T_SIGN, 0.3))
 
 
@@ -527,7 +529,7 @@ def paper(fr, t, title, sub, items, marks, t0, t1, stamp=None, stamp_t=1e9):
     if t >= stamp_t and stamp:
         s_ = Image.new('RGBA', (620, 190), (0, 0, 0, 0)); d = ImageDraw.Draw(s_)
         d.rectangle([12, 12, 608, 178], outline=(200, 25, 25, 255), width=10); d.text((310, 92), stamp, font=font('osw', 84, 700), fill=(200, 25, 25, 255), anchor='mm')
-        blit(fr, np.array(s_.rotate(9, expand=True, resample=Image.BICUBIC)), x + w // 2, y + h // 2 + 50, a * fade_in(t, stamp_t, 0.2), 'cm')
+        blit(fr, np.array(s_.rotate(9, expand=True, resample=Image.BICUBIC)), x + w - 330, y + h + 24, a * fade_in(t, stamp_t, 0.2), 'cm')
 
 
 def icons(fr, t, t0, t1, title, note, draw, n, per, s, times, col):
@@ -591,7 +593,7 @@ def overlays(fr, t, sid, c):
     if sid == 'nophoto': big_title(fr, 'NO PHOTOGRAPHER', 'HE HAD TO READ IT AGAIN' if not V else 'READ IT AGAIN', _win(t, S('n6') + 0.5, S('ch2') - 0.05), yb)
     if sid == 'narva':
         notif_stack(fr, t, NOTE_NAR, S('n9') - 0.2)
-        big_title(fr, 'NARVA', 'ONE RIVER, TWO WORLDS', _win(t, S('n7') + 0.8, S('n8') + 0.2), yb)
+        big_title(fr, 'NARVA', 'ONE RIVER, TWO WORLDS', _win(t, S('n7') + (2.5 if PART else 0.8), S('n8') + 0.2), yb)
     if sid == 'bridge':
         big_title(fr, '40 SOLDIERS', '11 COUNTRIES', _win(t, W_('n9', 'forty', 0.75), S('n10') - 0.05), yb)
         clocks(fr, t, S('n10') + 0.3, S('n11') - 0.05, [('LISBON', 11, '23:00', W_('n10', 'Lisbon', 0.7)), ('BRUSSELS', 0, '00:00', W_('n10', 'Brussels', 0.45)), ('NARVA', 1, '01:00', W_('n10', 'here', 0.75))])
@@ -628,7 +630,7 @@ def overlays(fr, t, sid, c):
     if sid == 'follow': big_title(fr, 'BIRTHDAY MONEY', 'SATELLITE PICTURES', _win(t, W_('n32', 'birthday', 0.35), S('n33') - 0.05), yb)
     if sid == 'forest':
         k = _win(t, S('n33') + 0.3, S('n34') + (2.2 if V else 99)) if V else _win(t, S('n33') + 0.3, S('n35') - 0.05)
-        satcard(fr, 220 if V else 90, 520 if V else 206, 640 if V else 500, 11, k, 'FOREST 1 · 3 FENCES')
+        satcard(fr, 220 if V else 90, 520 if V else 206, 640 if V else 620, 11, k, 'FOREST 1 · 3 FENCES')
         notif_stack(fr, t, NOTE_BEL, S('n35') - 0.2)
     if sid == 'three':
         big_title(fr, 'CALL NUMBER 4', 'SOMEBODY LISTENS', _win(t, S('n35') + 0.3, S('lv1') - 0.3), yb)
@@ -656,9 +658,9 @@ def overlays(fr, t, sid, c):
         if r and t > t_g + 0.5: blit(fr, text_spr('0', 'osw', 230, RED_, 700, stroke=4), r[0] + r[2] / 2, r[1] + r[3] / 2 + 30, fade_in(t, t_g + 0.5, 0.2) * (1 - fade_in(t, S('n47') - 0.3, 0.3)), 'cm')
     if sid == 'launch': big_title(fr, 'NOT AN ATTACK', 'A HAND ON THE TABLE', _win(t, W_('n47', 'not', 0.45), S('ch8') - 0.05), yb)
     if sid in ('ny', 'ny2'):
-        council(fr, t, S('n48') + (2.5 if PART else 0.3), S('ch9') - 0.05) if not V else None
+        council(fr, t, S('n48') + 0.3, S('ch9') - 0.05) if not V else None
         if V:
-            council(fr, t, S('n48') + 2.5, S('n50') + 0.5); council(fr, t, S('it1') - 0.3, S('ch9') - 0.05)
+            council(fr, t, S('n48') + 0.3, S('n51') + 0.5); council(fr, t, S('it1') - 0.3, S('ch9') - 0.05)
         t_l = S('n51') + 0.4
         paper(fr, t, '24 DECEMBER 1991', 'LETTER TO THE UN · REAL', ['Soviet membership "is being continued by the Russian Federation"', 'Vote: none', 'Challenged by: nobody'],
               [W_('n51', 'letter', 0.5), W_('n51', 'vote', 0.8), W_('n51', 'Nobody', 0.9)], t_l, S('n52') - 0.1)
