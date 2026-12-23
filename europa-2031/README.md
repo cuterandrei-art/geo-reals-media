@@ -35,3 +35,8 @@ Metricool's free quota is used up, so the series goes out through Buffer (org 6a
 
 ### patch_tail.py (from episode 6)
 Run after assembling `ep_tail.py`: `python3 engine/patch_tail.py ep_tail.py`. It shrinks 9:16 subtitles that would be wider than the frame and keeps `big_title` above the subtitle band in 9:16 (y ≤ 980). Keep poll-board titles under about 36 characters and put legends at y = 1470 in 9:16 so they do not collide with subtitles.
+
+### From episode 7
+`render_par.sh` renders the 16:9 episode and the parts side by side (about 4 GB RAM, ~40 min instead of ~70) and skips finished files on a re-run. Encode afterwards: parts `-crf 24` (10–23 MB each), 16:9 in two passes at 690k (under 60 MB).
+Start the next `ep_tail.py` from `episodes/ep07/ep_tail.py`: panel rows appear when they are spoken, the HUD clock no longer runs under DEAD, and phone alerts sit below the status pill in 16:9. `make_audio.py` of ep07 has no drum tick in the 9:16 mix, because the vertical camera no longer cuts inside a scene.
+Extra Piper voices used in E7: `fr/fr_FR/tom/medium`, `no/no_NO/talesyntese/medium` (not in `setup.sh`).
