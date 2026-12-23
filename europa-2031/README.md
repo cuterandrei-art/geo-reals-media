@@ -40,3 +40,11 @@ Run after assembling `ep_tail.py`: `python3 engine/patch_tail.py ep_tail.py`. It
 `render_par.sh` renders the 16:9 episode and the parts side by side (about 4 GB RAM, ~40 min instead of ~70) and skips finished files on a re-run. Encode afterwards: parts `-crf 24` (10–23 MB each), 16:9 in two passes at 690k (under 60 MB).
 Start the next `ep_tail.py` from `episodes/ep07/ep_tail.py`: panel rows appear when they are spoken, the HUD clock no longer runs under DEAD, and phone alerts sit below the status pill in 16:9. `make_audio.py` of ep07 has no drum tick in the 9:16 mix, because the vertical camera no longer cuts inside a scene.
 Extra Piper voices used in E7: `fr/fr_FR/tom/medium`, `no/no_NO/talesyntese/medium` (not in `setup.sh`).
+
+### From episode 8
+Start the next `ep_tail.py` from `episodes/ep08/`: `assemble.py` joins `top8.py` (HUD, status pill) + `places8.py` (cameras; a chapter can now hold several scenes) + `fx8.py` + `parts8.py` with the shared code from ep07.
+New widgets in `fx8.py`: `dept_layer` (map of France by department, needs `assets/departements-version-simplifiee.geojson` from github.com/gregoiredavid/france-geojson), `gauge` (live vote count), `inset`, `poll_chart`, `poster`, `recording` (A.I. fake voice), `duel`, `two_clocks`, `rain`.
+`make_voice.py` accepts a speaker number for multi-speaker Piper voices: `fr_FR-upmc-medium#1`. Extra voices used: `fr/fr_FR/tom/medium`, `fr/fr_FR/upmc/medium`. `LN[id]['meta']['tag']` changes the label of a statement card (rally, debate, phone video).
+`thumbs.py` renders clean thumbnail and cover bases (no HUD, titles or labels). Encode with a target bitrate in two passes: parts over 25 MB at about 2400k, 16:9 at 635k (59 MB for 9:19).
+The word "Brest" sounds like "breast" in the narrator's voice: use it sparingly.
+Story facts for E9: Claire (navy doctor, fictional) wins 50.4 to 49.6 on 2 May 2032 and takes office on 14 May; Poland stops its treaty exit six days before the end (stopped, not cancelled); all 27 countries vote on the same night; Moscow prepares 27 fake voices.
