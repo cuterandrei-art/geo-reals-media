@@ -156,7 +156,7 @@ LINES = [
       "Four weeks later, off Constanta. The exercise is called Black Sea Shield. Sixty ships, one flag. Even Moldova, the newest member, has sent one. It is a very small ship."),
     N("n62", "Mihai watches them from his crane. Then, one after the other, the sixty ships stop their engines. They are listening."),
     N("n63", "There are submarines under the fleet. Four of them. They are not hiding. They want to be heard."),
-    N("n64", "At eleven at night, one of them begins to knock. Three knocks. A pause. Three knocks.", gap=0.5),
+    N("n64", "At eleven at night, one of them begins to knock. Three knocks. A pause. Three knocks.", gap=3.8),
     RA("ro1", "RO", "Somebody is knocking. Like at a door.", "Bate cineva. Ca la ușă.", "MIHAI · PORT RADIO", "RO", 0.4),
     N("n65", "Three knocks, for three keys. They know about the room. They know about her."),
     N("n66", "In Vilnius, every light in Rūta's house is on. She still has the key. Nobody has dared to ask for it back.",
