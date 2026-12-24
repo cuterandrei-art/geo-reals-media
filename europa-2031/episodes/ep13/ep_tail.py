@@ -933,7 +933,7 @@ def pushk(t, sid):
 
 def drawn(t, sid):
     p = pushk(t, sid)
-    if sid == 'open': return undersea(t, x=0.60 if not V else 0.57, torp=0.05 + 0.62 * ease((t - E('open') + 0.6) / max(4, S('title') - E('open'))), far=1.0, dark=0.72, push=p)
+    if sid == 'open': return undersea(t, x=0.60 if not V else 0.57, torp=0.05 + 0.62 * ease((t - E('open') + 0.6) / max(4, S('title') - E('open'))), far=1.0, dark=0.72 if not V else 0.95, push=p)
     if sid == 'tanks': return terminal(t, 0.985 - 0.02 * p, p)
     if sid == 'knives': return smithy(t, (t - W_('n10', 'turn', 0.35)) / 4.2, p)
     if sid == 'night7': return city(t, 1.05 - 0.63 * ease((t - S('n16') - 0.4) / 3.5) - 0.22 * ease((t - W_('n17', 'Then', 0.3)) / 3.0), p)
@@ -1043,7 +1043,7 @@ def scene_fx(fr, glow, sid, t, c):
             if k > 0: cv2.circle(fr, (int(x), int(y)), int(26 + 4 * math.sin(t * 4 + i)), tuple(int(v * k) for v in RD), 3, cv2.LINE_AA); cv2.line(fr, (int(x) - 36, int(y)), (int(x) + 36, int(y)), tuple(int(v * k) for v in RD), 2); cv2.line(fr, (int(x), int(y) - 36), (int(x), int(y) + 36), tuple(int(v * k) for v in RD), 2)
         k = fade_in(t, W_('n8', 'Shanghai', 0.95) - 0.3, 0.3); x, y = pt(SHANG, 'SHANGHAI', 'r' if not V else 't', RD, P, k)
         if k > 0 and off < 1: pulse(fr, x, y, t, RD, 120, 3)
-        if off > 0: x, y = scr(118.6, 27.2, c); blit(fr, text_spr('NOT YET', 'osw', 120, (255, 255, 255), 700, stroke=6), int(x), int(y), off * (1 - fade_in(t, W_('n9', 'secret', 0.45), 0.4)), 'cm')
+        if off > 0: x, y = scr(118.6, 27.2 if not V else 30.4, c); blit(fr, text_spr('NOT YET', 'osw', 120, (255, 255, 255), 700, stroke=6), int(x), int(y), off * (1 - fade_in(t, W_('n9', 'secret', 0.45), 0.4)), 'cm')
     if sid == 'matsu':
         a = pt(MATSU, 'MATSU ISLANDS', 't' if V else 'l', TWC, P); pt(TAIPEI, 'TAIPEI', 'r' if not V else 'b', TWC, P - 4)
         for i, (e, cv_) in enumerate((((121.42, 25.18), 0.16), ((121.05, 25.05), -0.10))):
@@ -1308,7 +1308,7 @@ def overlays(fr, t, sid, c):
     if sid == 'pier':
         bt('MIHAI', 'CONSTANȚA', W_('n32', 'Mihai', 0.22), W_('n32', 'daughter', 0.65), 520 if V else 760); letter(fr, t, _win(t, S('n33') + 1.0, S('n35') - 0.05), 'The crane is fixed. The cat is fat. Come home.', W_('n33', 'sixty', 0.45), max(3.0, S('ro1') - W_('n33', 'sixty', 0.45)), y=None)
     if sid == 'barents': bt('61 PEOPLE', 'ALONE', S('n35') + 0.5, W_('n35', 'Americans', 0.7)); (not V) and waterfall(fr, t, _win(t, S('n36') + 0.4, S('n37') - 0.05), 0.02 + min(1, max(0, t - W_('n36', 'engines', 0.2)) * 2) + 10 * ease((t - W_('n36', 'Eleven', 0.45)) / 1.6)); bt('11 SUBMARINES', 'ONE NIGHT', W_('n36', 'Eleven', 0.45) + 0.2, S('n37') - 0.05)
-    if sid == 'antenna': bt('TO SEND', 'IS TO BE HEARD', W_('n37', 'anybody', 0.62), W_('n37', 'captain', 0.85) - 0.1, 1230 - 250 if V else 780); bt('THEY GO UP', '03:58', W_('n37', 'They', 0.93), S('ch8') - 0.05, 980 if V else 780)
+    if sid == 'antenna': bt('TO SEND', 'IS TO BE HEARD', W_('n37', 'anybody', 0.62), W_('n37', 'captain', 0.85) - 0.1, 500 if V else 780); bt('THEY GO UP', '03:58', W_('n37', 'They', 0.93), S('ch8') - 0.05, 500 if V else 780)
     if sid == 'cuba62': bt('27 OCTOBER 1962', 'CUBAN MISSILE CRISIS' if not V else 'CUBA', S('n38') + 0.8, W_('n38', 'Inside', 0.8)); bt('SO HOT', 'THAT MEN FAINT', W_('n38', 'Inside', 0.8) + 0.1, S('n39') - 0.05)
     if sid == 'b59':
         bt('ON BOARD', '1 NUCLEAR TORPEDO', W_('n39', 'nuclear', 0.3), S('n40') - 0.05, ya); bt('VASILI ARKHIPOV', 'SAID NO', W_('n40', 'name', 0.38), W_('n40', 'world', 0.7), ya); (not V) and ns(NOTE_62, S('n41') - 0.2)
@@ -1436,7 +1436,7 @@ def render_card(t, sc):
 # ------------------------------------------------------------------ TikTok parts (numbered 73–78)
 PART_OFS = 72
 PARTS = {
-    1: (0.0, S('ch2') - 0.3, 'TAIWAN HAS GAS FOR 11 DAYS'),
+    1: (0.0, S('ch2') - 0.3, 'RUSSIA FIRES. AMERICA IS NOT THERE'),
     2: (S('n6') - 0.2, S('ch3') - 0.3, 'AMERICA PLANNED TO NUKE CHINA. IN 1958'),
     3: (S('n20') - 0.2, S('ch6') - 0.3, 'CHINA TESTS A NUCLEAR BOMB. FIRST SINCE 1996'),
     4: (S('n32') - 0.2, S('ch8') - 0.3, 'SHE CAN READ HIS LETTERS. SHE CANNOT ANSWER'),

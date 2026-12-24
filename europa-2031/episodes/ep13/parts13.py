@@ -1,7 +1,7 @@
 # ------------------------------------------------------------------ TikTok parts (numbered 73–78)
 PART_OFS = 72
 PARTS = {
-    1: (0.0, S('ch2') - 0.3, 'TAIWAN HAS GAS FOR 11 DAYS'),
+    1: (0.0, S('ch2') - 0.3, 'RUSSIA FIRES. AMERICA IS NOT THERE'),
     2: (S('n6') - 0.2, S('ch3') - 0.3, 'AMERICA PLANNED TO NUKE CHINA. IN 1958'),
     3: (S('n20') - 0.2, S('ch6') - 0.3, 'CHINA TESTS A NUCLEAR BOMB. FIRST SINCE 1996'),
     4: (S('n32') - 0.2, S('ch8') - 0.3, 'SHE CAN READ HIS LETTERS. SHE CANNOT ANSWER'),

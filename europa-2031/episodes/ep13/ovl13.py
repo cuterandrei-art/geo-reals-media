@@ -109,7 +109,7 @@ def overlays(fr, t, sid, c):
     if sid == 'pier':
         bt('MIHAI', 'CONSTANȚA', W_('n32', 'Mihai', 0.22), W_('n32', 'daughter', 0.65), 520 if V else 760); letter(fr, t, _win(t, S('n33') + 1.0, S('n35') - 0.05), 'The crane is fixed. The cat is fat. Come home.', W_('n33', 'sixty', 0.45), max(3.0, S('ro1') - W_('n33', 'sixty', 0.45)), y=None)
     if sid == 'barents': bt('61 PEOPLE', 'ALONE', S('n35') + 0.5, W_('n35', 'Americans', 0.7)); (not V) and waterfall(fr, t, _win(t, S('n36') + 0.4, S('n37') - 0.05), 0.02 + min(1, max(0, t - W_('n36', 'engines', 0.2)) * 2) + 10 * ease((t - W_('n36', 'Eleven', 0.45)) / 1.6)); bt('11 SUBMARINES', 'ONE NIGHT', W_('n36', 'Eleven', 0.45) + 0.2, S('n37') - 0.05)
-    if sid == 'antenna': bt('TO SEND', 'IS TO BE HEARD', W_('n37', 'anybody', 0.62), W_('n37', 'captain', 0.85) - 0.1, 1230 - 250 if V else 780); bt('THEY GO UP', '03:58', W_('n37', 'They', 0.93), S('ch8') - 0.05, 980 if V else 780)
+    if sid == 'antenna': bt('TO SEND', 'IS TO BE HEARD', W_('n37', 'anybody', 0.62), W_('n37', 'captain', 0.85) - 0.1, 500 if V else 780); bt('THEY GO UP', '03:58', W_('n37', 'They', 0.93), S('ch8') - 0.05, 500 if V else 780)
     if sid == 'cuba62': bt('27 OCTOBER 1962', 'CUBAN MISSILE CRISIS' if not V else 'CUBA', S('n38') + 0.8, W_('n38', 'Inside', 0.8)); bt('SO HOT', 'THAT MEN FAINT', W_('n38', 'Inside', 0.8) + 0.1, S('n39') - 0.05)
     if sid == 'b59':
         bt('ON BOARD', '1 NUCLEAR TORPEDO', W_('n39', 'nuclear', 0.3), S('n40') - 0.05, ya); bt('VASILI ARKHIPOV', 'SAID NO', W_('n40', 'name', 0.38), W_('n40', 'world', 0.7), ya); (not V) and ns(NOTE_62, S('n41') - 0.2)

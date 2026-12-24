@@ -82,7 +82,7 @@ def pushk(t, sid):
 
 def drawn(t, sid):
     p = pushk(t, sid)
-    if sid == 'open': return undersea(t, x=0.60 if not V else 0.57, torp=0.05 + 0.62 * ease((t - E('open') + 0.6) / max(4, S('title') - E('open'))), far=1.0, dark=0.72, push=p)
+    if sid == 'open': return undersea(t, x=0.60 if not V else 0.57, torp=0.05 + 0.62 * ease((t - E('open') + 0.6) / max(4, S('title') - E('open'))), far=1.0, dark=0.72 if not V else 0.95, push=p)
     if sid == 'tanks': return terminal(t, 0.985 - 0.02 * p, p)
     if sid == 'knives': return smithy(t, (t - W_('n10', 'turn', 0.35)) / 4.2, p)
     if sid == 'night7': return city(t, 1.05 - 0.63 * ease((t - S('n16') - 0.4) / 3.5) - 0.22 * ease((t - W_('n17', 'Then', 0.3)) / 3.0), p)
@@ -192,7 +192,7 @@ def scene_fx(fr, glow, sid, t, c):
             if k > 0: cv2.circle(fr, (int(x), int(y)), int(26 + 4 * math.sin(t * 4 + i)), tuple(int(v * k) for v in RD), 3, cv2.LINE_AA); cv2.line(fr, (int(x) - 36, int(y)), (int(x) + 36, int(y)), tuple(int(v * k) for v in RD), 2); cv2.line(fr, (int(x), int(y) - 36), (int(x), int(y) + 36), tuple(int(v * k) for v in RD), 2)
         k = fade_in(t, W_('n8', 'Shanghai', 0.95) - 0.3, 0.3); x, y = pt(SHANG, 'SHANGHAI', 'r' if not V else 't', RD, P, k)
         if k > 0 and off < 1: pulse(fr, x, y, t, RD, 120, 3)
-        if off > 0: x, y = scr(118.6, 27.2, c); blit(fr, text_spr('NOT YET', 'osw', 120, (255, 255, 255), 700, stroke=6), int(x), int(y), off * (1 - fade_in(t, W_('n9', 'secret', 0.45), 0.4)), 'cm')
+        if off > 0: x, y = scr(118.6, 27.2 if not V else 30.4, c); blit(fr, text_spr('NOT YET', 'osw', 120, (255, 255, 255), 700, stroke=6), int(x), int(y), off * (1 - fade_in(t, W_('n9', 'secret', 0.45), 0.4)), 'cm')
     if sid == 'matsu':
         a = pt(MATSU, 'MATSU ISLANDS', 't' if V else 'l', TWC, P); pt(TAIPEI, 'TAIPEI', 'r' if not V else 'b', TWC, P - 4)
         for i, (e, cv_) in enumerate((((121.42, 25.18), 0.16), ((121.05, 25.05), -0.10))):
