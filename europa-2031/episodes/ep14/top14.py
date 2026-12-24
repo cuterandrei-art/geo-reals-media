@@ -47,7 +47,7 @@ ESC = {0: 'PEACE', 1: 'TENSION', 2: 'CRISIS', 3: 'ULTIMATUM', 4: 'NUCLEAR ALERT'
 RH = dict(day='REAL HISTORY', clock='', dead=0, ref=0, nuc=0)
 SIMD = dict(dead=38134, ref=210000, nuc=7)
 EVENTS = [
-    (0.0, dict(_hd(15, 6), SIMD, clock='23:58', war=0, esc=2), False),
+    (0.0, dict(SIMD, **_hd(15, 6), clock='23:58', war=0, esc=2), False),
     (S('ch1'), dict(_hd(28, 1), clock='10:00', esc=4), False),
     (S('n3'), dict(clock='20:00', esc=3), False),
     (S('ch2'), dict(RH, date='8 APR 1933', esc=0), False),

@@ -1,0 +1,63 @@
+EUROPA 2031 · EPISODE 14 · THE FIRST EXIT — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 7 Mar
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) The First Country to Leave
+  B) 2,800 Envelopes. Then Her Country Left Europe
+  C) Hungary Leaves by 3,412 Votes | EUROPA 2031
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: Budapest at night, the river between two crowds, fireworks on one side. Words: THE FIRST EXIT / 3,412 VOTES. Colours: dark blue, gold, red. Emotion: rupture.
+  B) Image: an open envelope with money and a card that says LEAVE. Words: BOUGHT? Colours: cream, green, red. Emotion: suspicion.
+  C) Image: army trucks on a bridge, a cyclist and a crowd with candles in front of them. Words: 12 TRUCKS / 4 NUKES. Colours: dark blue, yellow, white. Emotion: tension.
+
+Description:
+A government in Budapest opens Article 40 and Hungary votes to leave the European federation, with nuclear bombs on its soil, a courier full of envelopes and a result of 50.03 percent.
+Leave the federation, populism in Europe, vote buying, Quebec 1995, Moldova 2024, Western Australia 1933: Episode 14 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed after 2026. Eszter, her grandmother, Lena, the prime minister of 2036, the air base with four bombs, the referendum of 2036 and all events after 2026 are invented.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+Is Hungary out? Comment one number: 1 yes, a vote is a vote · 2 no, it was bought · 3 vote again.
+Next episode: THE KREMLIN CLOCK.
+
+Real facts used (everything else is simulation):
+- 8 April 1933: 66.23% of the voters in Western Australia want to leave Australia (138,653 to 70,706). A petition goes to London in December 1934, together with a book of 489 pages, The Case for Secession. In 1935 the British parliament refuses to act without a request from Australia as a whole (Hansard, 20 June 1935: https://api.parliament.uk/historic-hansard/commons/1935/jun/20/western-australia; WA Electoral Commission: https://www.elections.wa.gov.au/node/427; History Today: https://www.historytoday.com/archive/history-matters/separate-australia; https://en.wikipedia.org/wiki/1933_Western_Australian_secession_referendum).
+- After the end of the Soviet Union, about 1,900 strategic nuclear warheads are in Ukraine, the third largest arsenal in the world. Budapest, 5 December 1994: the United States, Britain and Russia sign security assurances and Ukraine gives up the warheads. The last train arrives in Russia on 1 June 1996. In 2014 Russia annexes Crimea (Arms Control Association: https://www.armscontrol.org/factsheets/ukraine-nuclear-weapons-and-security-assurances-glance; Brookings: https://www.brookings.edu/articles/getting-rid-of-nukes-the-trilateral-statement-at-20-years/; bpb: https://www.bpb.de/kurz-knapp/hintergrund-aktuell/557151/5-dezember-1994-budapester-memorandum/).
+- Autumn 1956: Soviet tanks in Budapest (https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956).
+- Moldova, 20 October 2024: 50.35% yes to the road to the European Union (Moldova 1: https://moldova1.md/p/38383), about 11,000 votes more than no (Kyiv Independent: https://kyivindependent.com/how-russia-tried-to-influence-moldovan-elections-and-referendum-what-it-means-going-forward). No was ahead for most of the count (Al Jazeera: https://www.aljazeera.com/news/2024/10/21/moldova-eu-membership-referendum-hangs-in-the-balance-early-results-show).
+- Moldovan police: 39 million dollars in two months through the Russian bank Promsvyazbank, some 138,000 people identified, payments by bank transfer or by couriers. Moscow denies it and asks for proof (RFE/RL: https://www.rferl.org/a/moldova-police-accuse-shor-russia-oligarch-39m-vote-buying/33172951.html).
+- A BBC producer hears a woman who has just voted ask where she will be paid (Digi24: https://www.digi24.ro/stiri/externe/moldova/caz-de-corupere-a-votului-in-regiunea-transnistreana-observat-de-un-jurnalist-bbc-2976863).
+- March 2026: a court in Drochia fines a woman 37,500 lei (almost 2,000 euros) for sending 10,000 lei by app to one voter (Cotidianul: https://cotidianul.md/en/28501/electoral-bribe-with-the-application-of-10-000-lei-for-voting-and-not-at-the-referendum--two-women-convicted/).
+- Quebec, 30 October 1995: 50.58% no, 49.42% yes, a difference of 54,288 votes; turnout 93.52%; 86,501 rejected ballots, 11.61% in the district of Chomedey (Élections Québec: https://www.electionsquebec.qc.ca/en/results-and-statistics/1995-referendum-on-quebecs-accession-to-sovereignty/; the night of the count: https://thecanadianencyclopedia.ca/en/article/narrow-win-for-federalists).
+- The Clarity Act of 29 June 2000 asks for a clear question and a clear majority, without a number (https://thecanadianencyclopedia.ca/en/article/quebec-referendum-1995; https://en.wikipedia.org/wiki/Clarity_Act).
+- Alberta, 19 October 2026: about 75% want to stay in Canada, about 25% want to start the process that could lead to a vote on leaving (Al Jazeera: https://www.aljazeera.com/news/2026/10/20/alberta-voters-reject-separation-from-canada-early-results-show; Poliwave: https://www.poliwave.com/ca/ab/live/referendum-2026).
+- Soviet television and Swan Lake: linked to the deaths of Leonid Brezhnev (1982), Yuri Andropov (1984) and Konstantin Chernenko (1985), and shown again during the coup of August 1991 (Sky History: https://www.history.co.uk/articles/swan-lakes-link-to-political-turmoil-in-the-soviet-union).
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, statements and characters are fictional. The street, the bridge, the river, the money and the rooms are drawn by code and are not real images. The vote counts on the maps of 2036 are invented; the curves of 1995 and 2024 are schematic.
+
+#EUROPA2031 #Europe #Geopolitics
+
+Tags (15): EUROPA 2031, leave the federation, Hungary referendum, first country to leave, populism Europe, vote buying, Moldova referendum 2024, Quebec referendum 1995, Western Australia secession, Alberta referendum 2026, Budapest Memorandum, European federation, Swan Lake Russia, WW3 simulation, geopolitics simulation
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 3.
+Pinned comment: "50.03 percent. Would you accept that result: 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 79–84, 9:16, one a day at 19:30, right after part 78)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"How a country leaves the EU, step by step"
+1. Hook: "There is a door in the European Union. One country has used it."
+2. Step one: the country tells the other members that it wants to go. That is Article 50 of the EU treaty.
+3. Step two: a clock starts. Two years to agree on the terms, and more only if everybody says yes.
+4. The example: Britain voted on 23 June 2016 and left on 31 January 2020. Three and a half years.
+5. The exception: Greenland, a part of Denmark, voted in 1982 and left the Community in 1985.
+6. End: "In EUROPA 2031, the next one tries. Episode 14 is on my channel."

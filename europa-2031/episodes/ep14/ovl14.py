@@ -25,6 +25,12 @@ def numbox(fr, t, a, title, note, val, foot, col, y=None):
     w, h = (900, 280) if V else (700, 270); x, y = panel(fr, w, h, a, col, title, note, y); blit(fr, text_spr(val, 'osw', 132, (255, 255, 255), 700), x + 26, y + 58, a); blit(fr, text_spr(foot, 'mono', 22, (205, 210, 220), 500), x + 28, y + h - 42, a)
 
 
+def mid_title(fr, l1, l2, a):
+    if a <= 0: return
+    if V: return big_title(fr, l1, l2, a, 485)
+    blit(fr, text_spr(l1, 'osw', 104, (255, 255, 255), 700, stroke=4), W // 2, 170, a, 'ct'); blit(fr, text_spr(l2, 'osw', 80, (235, 64, 52), 700, stroke=4), W // 2, 298, a, 'ct')
+
+
 def _qc(t): return float(np.interp(t, [W_('n36', 'yes', 0.05), W_('n36', 'no', 0.18), W_('n36', 'yes', 0.28, 2), W_('n36', 'end', 0.40), W_('n36', 'together', 0.5)], [53.4, 48.9, 50.6, 49.6, 49.42]))
 def _md(t): return float(np.interp(t, [S('n24'), W_('n24', 'hours', 0.2), W_('n24', 'abroad', 0.42), W_('n24', 'wins', 0.55)], [44.0, 45.5, 47.5, 50.35]))
 
@@ -34,12 +40,12 @@ NOTE_MD = [(W_('n22', 'police', 0.05) + 0.6, 'REAL', '25 OCT 2024', 'Moldovan po
 NOTE_FN = [(S('n25') + 0.5, 'REAL', '31 MAR 2026', 'Drochia court', '10,000 lei, sent by app to a 69-year-old voter. The fine: 37,500 lei.', AMBER)]
 NOTE_CV = [(T_MSG, 'UNKNOWN SENDER', '01:51', 'They are stealing our bombs', 'Twelve trucks. This is the road. Send it to everybody.', RED_)]
 NOTE_CV2 = NOTE_CV + [(T_MSG + 1.1, 'FAMILY GROUP', '01:52', 'Mum', 'Are you awake?? Look at this map', AMBER), (T_MSG + 2.0, 'NEIGHBOURS', '01:53', 'We are going to the bridge', 'Bring candles.', (110, 220, 140))]
-NOTE_SW = [(W_('n55', '1982', 0.45), 'HISTORY · REAL', 'NOV 1982', 'Soviet television', 'Ballet and sad music instead of the usual programme.', GREEN), (W_('n55', '1984', 0.55), 'HISTORY · REAL', 'FEB 1984', 'Soviet television', 'Again.', GREEN), (W_('n55', '1985', 0.65), 'HISTORY · REAL', 'MAR 1985', 'Soviet television', 'And again.', GREEN)]
+NOTE_SW = [(W_('n55', '1982', 0.45), 'HISTORY · REAL', 'NOV 1982', 'Soviet television', 'Music and ballet instead of the usual programme.', GREEN), (W_('n55', '1984', 0.55), 'HISTORY · REAL', 'FEB 1984', 'Soviet television', 'Again.', GREEN), (W_('n55', '1985', 0.65), 'HISTORY · REAL', 'MAR 1985', 'Soviet television', 'And again.', GREEN)]
 
 
 def overlays(fr, t, sid, c):
     global RADIO_TAG
-    wall = any(S(ids[0]) - 0.35 <= t <= E(ids[-1]) + 0.35 for ids in GRIDS.values()); yb = 540 if V else 330; ya = 560 if V else 190
+    wall = any(S(ids[0]) - 0.35 <= t <= E(ids[-1]) + 0.35 for ids in GRIDS.values()); yb = 540 if V else 330; ya = 485 if V else 190; cn = lambda l1, l2, t0, t1: mid_title(fr, l1, l2, _win(t, t0, t1))
     bt = lambda l1, l2, t0, t1, y=None: big_title(fr, l1, l2, _win(t, t0, t1), y or yb)
     ns = lambda items, t1: notif_stack(fr, t, items if not PART else [(max(i[0], PARTS[PART][0] + 2.4),) + i[1:] for i in items], t1)
     if sid == 'open':
@@ -55,7 +61,7 @@ def overlays(fr, t, sid, c):
     if sid == 'bud94': paper(fr, t, 'BUDAPEST MEMORANDUM', 'REAL · 5 DECEMBER 1994 · SUMMARY', ['Ukraine gives up its warheads.', 'America, Britain and Russia respect its borders.'], [S('n14'), S('n14') + 0.7], _win(t, S('n14') + 0.2, S('n15') - 0.05), 'BROKEN 2014', W_('n14', 'happened', 0.35)); bt('HE HAS', 'COUNTED THEM', W_('n15', 'counted', 0.9) - 0.3, S('ch4') - 0.05)
     if sid == 'night': bt('A NEW CUSTOMER', 'NO FACE' if V else 'NO NAME, NO FACE', W_('n16', 'customer', 0.4), S('n17') - 0.05, ya); bt('40 ENVELOPES', 'EVERY EVENING', W_('n17', 'forty', 0.18), W_('n17', 'Concert', 0.6), ya); bt('"CONCERT', 'TICKETS"', W_('n17', 'Concert', 0.6) + 0.1, S('n18') - 0.05, ya)
     if sid == 'doors': bt('"WHICH', 'BAND?"', W_('n18', 'Which', 0.88), S('n19') - 0.05, 980 if V else 640)
-    if sid == 'kitchen': bt('87 YEARS OLD', 'NOT FOR SALE', W_('n19', 'sale', 0.38), W_('n19', 'seven,', 0.58), 480 if V else None); bt('1956', 'TANKS IN HER STREET', W_('n19', '1956', 0.82), S('gm1') - 0.3, 480 if V else None); bt('LEAVE', 'AND STAY', S('n20') + 0.6, S('ch5') - 0.05, 480 if V else None)
+    if sid == 'kitchen': bt('87', 'NOT FOR SALE', W_('n19', 'sale', 0.38), W_('n19', 'seven,', 0.58), 490 if V else ya); bt('1956', 'SOVIET TANKS', W_('n19', '1956', 0.82) - 0.5, S('gm1') - 0.3, 490 if V else ya); bt('LEAVE', 'AND STAY', S('n20') + 0.6, S('ch5') - 0.05, 490 if V else ya)
     if sid == 'moldova': bt('HOW DO YOU', 'BUY A VOTE?', S('n21') + 0.2, W_('n21', 'October', 0.45)); bt('$39 MILLION', '138,000 PEOPLE', W_('n22', 'thirty-nine', 0.22), S('n23') - 0.05); (not V) and ns(NOTE_MD, S('n23') - 0.2)
     if sid == 'mbox': bt('WHERE DO I GET', 'MY MONEY?', W_('n23', 'asking', 0.70), S('n24') - 0.05, ya)
     if sid == 'mcount': split(fr, t, _win(t, S('n24') + 0.2, S('n25') - 0.05), 'MOLDOVA · 20 OCTOBER 2024', 'REAL · COUNT SCHEMATIC', 'YES', _md(t), STAY, 'NO', LEAV, '~11,000 VOTES' if t > W_('n24', 'eleven', 0.88) else None); bt('ALMOST €2,000', 'FOR ONE VOTE', W_('n25', 'fine', 0.62), S('n26') - 0.05); (not V) and ns(NOTE_FN, S('n26') - 0.2)
@@ -71,13 +77,13 @@ def overlays(fr, t, sid, c):
     if sid == 'day': bt('15 JUNE 2036', '34 DEGREES', W_('n40', 'June', 0.35), S('n41') - 0.05, ya if V else None); bt('ONE LEAVES', 'ONE STAYS', W_('n41', 'One', 0.38) + 0.2, S('n42') - 0.05, ya if V else 640)
     if sid == 'count' and not wall:
         v = leave_pct(t); split(fr, t, _win(t, S('n42') + 0.2, S('tv1a') - 0.4), 'SHOULD HUNGARY LEAVE?', 'SIMULATED', 'LEAVE', v, LEAV, 'STAY', STAY, 'DIFFERENCE: 3,412 VOTES' if t > W_('n43', 'Three', 0.62) else None, 500 if V else 660)
-    if sid == 'river' and not wall: bt('THEY DANCE', 'IN PEST', S('n44') + 0.2, W_('n44', 'other', 0.45) - 0.05, ya if V else 150); bt('THEY SIT DOWN', 'IN BUDA', W_('n44', 'other', 0.45), S('ch9') - 0.05, ya if V else 150)
+    if sid == 'river' and not wall: cn('THEY DANCE', 'IN PEST', S('n44') + 0.2, W_('n44', 'other', 0.45) - 0.05); cn('THEY SIT DOWN', 'IN BUDA', W_('n44', 'other', 0.45), S('ch9') - 0.05)
     if sid == 'stairs':
         bt('23:58', 'THE LAST ENVELOPE', S('n45') + 0.4, W_('n45', 'first', 0.75), ya if V else None); money(fr, t, _win(t, S('n46') + 0.3, S('n47') - 0.05), (t - W_('n46', 'one', 0.25)) / 1.3 if t < T_CARD else 1.6 + (t - T_CARD), 700 if V else None)
         n = int(2800 * ease((t - W_('n47', 'Forty', 0.12)) / max(1.5, W_('n47', 'hundred', 0.62) - W_('n47', 'Forty', 0.12)))); numbox(fr, t, _win(t, W_('n47', 'Forty', 0.12), S('n48') - 0.05), 'ENVELOPES · ESZTER', '40 × 70 NIGHTS', fmt(n), 'THE DIFFERENCE WAS 3,412', LEAV, 500 if V else 330); bt('IF SHE TALKS', 'LEAVE HAS LOST', S('n48') + 0.3, W_('n48', 'silent', 0.45) - 0.2, ya if V else None); bt('IF SHE IS SILENT', 'A STOLEN VOTE', W_('n48', 'silent', 0.45) - 0.1, S('n49') - 0.05, ya if V else None)
     if sid == 'photos': bt('00:00', 'EVERY NEWSPAPER', T_MID + 0.2, W_('n49', 'Thousands', 0.75), 700 if V else 400); bt('HE WANTED', 'TO BE FOUND', W_('n50', 'found', 0.25) - 0.4, W_('n50', 'did', 0.55), 700 if V else 400); bt('NOT THE RESULT', 'THE DOUBT', W_('n50', 'doubt', 0.75) - 0.2, S('ru1') - 0.3, 700 if V else 400)
-    if sid == 'boat': bt('STOP', 'SAYS THE COURT', W_('n51', 'stops', 0.38), T_BOAT - 0.6, ya if V else None); bt('WE VOTED', 'WE ARE OUT', W_('n51', 'voted', 0.86) - 0.2, S('n52') - 0.05, ya if V else None)
-    if sid == 'river2': bt('200,000', 'ON EACH SIDE', W_('n52', 'hundred', 0.80), S('n53') - 0.05, ya if V else 150); bt('A THIEF', 'OR A WITNESS', W_('n53', 'thief', 0.35), T_GM - 0.1, ya if V else 150)
+    if sid == 'boat': bt('STOP', 'SAYS THE COURT', W_('n51', 'stops', 0.38), T_BOAT - 0.6, ya if V else None); bt('WE VOTED', 'WE ARE OUT', W_('n51', 'voted', 0.86) - 0.2, S('n52') - 0.05, 700 if V else None)
+    if sid == 'river2': cn('200,000', 'ON EACH SIDE', W_('n52', 'hundred', 0.80), S('n53') - 0.05); cn('A THIEF', 'OR A WITNESS', W_('n53', 'thief', 0.35), T_GM - 0.1)
     if sid == 'swans': bt('MOSCOW', 'IS SILENT', W_('n54', 'stops', 0.2), T_BALLET - 0.5, 980 if V else 800); bt('EVERY CHANNEL', 'WHITE SWANS', W_('n54', 'White', 0.92), S('n55') - 0.05, 980 if V else 800); (not V) and ns(NOTE_SW, S('n56') - 0.3); bt('EACH TIME', 'HE WAS DEAD', W_('n55', 'Each', 0.78), S('n56') - 0.05, 980 if V else 800)
     if sid == 'poll':
         act = max([i for i, w in enumerate(['One:', 'Two:', 'Three:']) if t >= W_('n56', w, 0.42 + 0.2 * i)], default=-1); board(fr, t, 'IS HUNGARY OUT?', POLL, S('n56') + 0.4, S('end') + (1.4 if PART else 0.1), act=act, accent=AMBER)

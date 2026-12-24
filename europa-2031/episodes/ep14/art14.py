@@ -173,13 +173,13 @@ def doors(t, T0, push=0.0):
     """one door after the other, every 2.9 seconds"""
     q = max(0, t - T0); n = int(q / 2.9); u = q / 2.9 - n; im = doorpic(W, H, n + 1, ease((u - 0.25) * 3.2), ease(u * 5), t) if not V else None
     if V:
-        im = np.zeros((H, W, 3), np.uint8); hh = int(H * 0.60); p = doorpic(W, hh, n + 1, ease((u - 0.25) * 3.2), ease(u * 5), t); y0 = int(H * 0.115); im[:y0] = p[0:1]; im[y0:y0 + hh] = p; im[y0 + hh:] = p[-1:]
+        im = np.zeros((H, W, 3), np.uint8); hh = int(H * 0.50); p = doorpic(W, hh, n + 1, ease((u - 0.25) * 3.2), ease(u * 5), t); y0 = int(H * 0.215); im[:y0] = p[0:1]; im[y0:y0 + hh] = p; im[y0 + hh:] = p[-1:]
     k = max(0, 1 - u * 8); im = (im.astype(np.float32) * 0.80 * (1 - k)).clip(0, 255).astype(np.uint8); return _push(im, push, 0.55)
 
 
 def photos(t, T0, push=0.0, red=0.0):
     """midnight: every newspaper gets the same pictures"""
-    fr = art('pbg', lambda: grad(H, W, (16, 20, 30), (8, 10, 16))).copy(); nx, ny = (3, 6) if V else (6, 4); pw, ph = (330, 236) if V else (300, 214); gx, gy = W / nx, (H * 0.60 if V else H * 0.80) / ny; y0 = H * (0.16 if V else 0.115); rng = np.random.default_rng(77); order = rng.permutation(nx * ny)
+    fr = art('pbg', lambda: grad(H, W, (16, 20, 30), (8, 10, 16))).copy(); nx, ny = (3, 6) if V else (6, 4); pw, ph = (330, 236) if V else (300, 214); gx, gy = W / nx, (H * 0.58 if V else H * 0.77) / ny; y0 = H * (0.225 if V else 0.135); rng = np.random.default_rng(77); order = rng.permutation(nx * ny)
     for j, i in enumerate(order):
         a = t - T0 - 0.05 - 5.0 * (1 - (1 - j / (nx * ny)) ** 0.55) * 0.9
         if a <= 0: continue
@@ -195,7 +195,7 @@ def desk(t, kind, u, push=0.0):
     pg(fr, [(-120, 0), (-112, -100), (-66, -142), (66, -142), (112, -100), (120, 0)], (36, 42, 60), cx, Y, s); pg(fr, [(-26, -142), (26, -142), (0, -64)], (236, 238, 242), cx, Y, s); pg(fr, [(-8, -134), (8, -134), (12, -72), (0, -56), (-12, -72)], (120, 34, 44), cx, Y, s); pg(fr, [(-18, -176), (18, -176), (22, -138), (-22, -138)], (196, 152, 124), cx, Y, s)
     pg(fr, [(-38, -232), (38, -232), (40, -190), (20, -160), (-20, -160), (-40, -190)], SKIN, cx, Y, s); pg(fr, [(-42, -206), (-44, -240), (-20, -262), (24, -262), (44, -238), (42, -206), (34, -232), (-32, -234)], (142, 142, 148), cx, Y, s)
     cv2.rectangle(fr, (0, ty), (W, H), (92, 62, 44), -1); cv2.rectangle(fr, (0, ty), (W, ty + 14), (134, 94, 66), -1); [cv2.line(fr, (0, ty + 40 + k * k * 7), (W, ty + 40 + k * k * 7), (82, 54, 38), 3) for k in range(1, 9)]
-    fr = (fr.astype(np.float32) * 0.58).astype(np.uint8); fr = light(fr, cx, ty + (90 if not V else 130), 380, 74, (120, 96, 66), 0.8); py = ty + (96 if not V else 140); k = ease(u / 0.35); dz = int((1 - k) * 260); bounce = int(16 * abs(math.sin(min(u, 1.2) * 9)) * math.exp(-u * 4)) if u > 0.3 else 0
+    fr = (fr.astype(np.float32) * 0.58).astype(np.uint8); cx += 0 if V else 330; fr = light(fr, cx, ty + (90 if not V else 130), 380, 74, (120, 96, 66), 0.8); py = ty + (96 if not V else 140); k = ease(u / 0.35); dz = int((1 - k) * 260); bounce = int(16 * abs(math.sin(min(u, 1.2) * 9)) * math.exp(-u * 4)) if u > 0.3 else 0
     if u > 0 and kind == 'pill':
         cv2.ellipse(fr, (cx, py + 26), (62, 15), 0, 0, 360, (24, 18, 14), -1, cv2.LINE_AA); y = py - dz - bounce; cv2.ellipse(fr, (cx, y + 14), (54, 26), 0, 0, 360, (190, 192, 198), -1, cv2.LINE_AA); cv2.ellipse(fr, (cx, y), (54, 26), 0, 0, 360, (250, 250, 252), -1, cv2.LINE_AA); cv2.line(fr, (cx - 44, y), (cx + 44, y), (196, 198, 206), 4, cv2.LINE_AA)
     if u > 0 and kind == 'boat':

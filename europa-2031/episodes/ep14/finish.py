@@ -5,13 +5,13 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 OUTD = 'out'
-EP = 13                     # episode number; TikTok parts continue the series numbering (E1 = 1-6, E2 = 7-12, ...)
+EP = 14                     # episode number; TikTok parts continue the series numbering (E1 = 1-6, E2 = 7-12, ...)
 OFS = 6 * (EP - 1)
-COLD = '00:00 Cold open: 24 January 2036, 04:17'
-THUMBS = [('thumb_a.png', 'ONLY ONE', 'TORPEDO', 'A_ONLY_ONE'),
-          ('thumb_b.png', '11 DAYS', None, 'B_11_DAYS'),
-          ('thumb_c.png', 'THE TESTS', 'ARE BACK', 'C_TESTS_ARE_BACK')]
-COVER = ('ONLY ONE', 'TORPEDO IN THE WATER')
+COLD = '00:00 Cold open: 15 June 2036, 23:58'
+THUMBS = [('thumb_a.png', 'THE FIRST EXIT', '3,412 VOTES', 'A_FIRST_EXIT'),
+          ('thumb_b.png', 'BOUGHT?', None, 'B_BOUGHT'),
+          ('thumb_c.png', '12 TRUCKS', '4 NUKES', 'C_12_TRUCKS')]
+COVER = ('WHAT IS INSIDE?', '40 ENVELOPES A NIGHT')
 os.makedirs(OUTD, exist_ok=True)
 TL = json.load(open('timeline.json'))
 LN = {x['id']: x for x in TL['lines']}
@@ -93,7 +93,7 @@ for base, l1, l2, tag in THUMBS:
 
 im = Image.open('cover_base.png').convert('RGB')
 d = ImageDraw.Draw(im)
-stroke_text(d, (540, 170), COVER[0], 170, (255, 255, 255), 'ma')
+stroke_text(d, (540, 170), COVER[0], 150, (255, 255, 255), 'ma')
 stroke_text(d, (540, 370), COVER[1], 84, (235, 64, 52), 'ma')
 stroke_text(d, (540, 1640), f'PART {OFS + 1}', 110, (255, 255, 255), 'ma')
 im.save(f'{OUTD}/cover_tiktok_1080x1920.jpg', quality=92)
