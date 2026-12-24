@@ -40,8 +40,8 @@ def RA(i, role, sub, orig, title, lang, gap=0.3):
 
 LINES = [
     RA("open", "IL", "Control room, sonar. Torpedo in the water.", "Control room, sonar. Torpedo in the water.", "SUBMARINE CALYPSO", "EN", 0.4),
-    N("c0a", "January 24th, 2036. The Barents Sea, two hundred metres down. Ilinca is twenty-four. She listens to the sea for a living. And she has just heard the worst sound there is.",
-      "January twenty-fourth, twenty thirty-six. The Barents Sea, two hundred metres down. Ileenka is twenty-four. She listens to the sea for a living. And she has just heard the worst sound there is."),
+    N("c0a", "January 24th, 2036. We are in the Barents Sea, two hundred metres down. Ilinca is twenty-four. She listens to the sea for a living. And she has just heard the worst sound there is.",
+      "January twenty-fourth, twenty thirty-six. We are in the Barrents Sea, two hundred metres down. Ileenka is twenty-four. She listens to the sea for a living. And she has just heard the worst sound there is."),
     N("c0b", "Her submarine is European. The torpedo is Russian. And the American fleet, which might have helped, is on the other side of the world."),
     N("c0d", "This is a simulation. None of it has happened. Yet.", gap=0.4),
     ("title", None, "card", "EUROPA 2031", None, None, dict(kind="title"), 3.2),
@@ -124,8 +124,8 @@ LINES = [
     N("n39", "The Americans do not know that it carries a nuclear torpedo. The captain thinks that the war has begun. Men who were there say that he called for the torpedo to be made ready."),
     N("n40", "Another officer talks to him, and calms him down. His name is Vasili Arkhipov. The submarine comes up. The world hears this story more than thirty years later.",
       "Another officer talks to him, and calms him down. His name is Vasily Arkheepov. The submarine comes up. The world hears this story more than thirty years later."),
-    N("n41", "Nobody has ever used a nuclear torpedo in a war. But they work. In 1957, in this same cold sea, a Soviet submarine fired one from ten kilometres away, and sank two of its own old submarines.",
-      "Nobody has ever used a nuclear torpedo in a war. But they work. In nineteen fifty-seven, in this same cold sea, a Soviet submarine fired one from ten kilometres away, and sank two of its own old submarines."),
+    N("n41", "No navy has ever used a nuclear torpedo in a war. But they work. In 1957, in this same cold sea, a Soviet submarine fired one from ten kilometres away, and sank two of its own old submarines.",
+      "No navy has ever used a nuclear torpedo in a war. But they work. In nineteen fifty-seven, in this same cold sea, a Soviet submarine fired one from ten kilometres away, and sank two of its own old submarines."),
     N("n42", "In our simulation, there is an officer on the Russian submarine too. He says no. This time, nobody listens.", gap=0.5),
 
     CH("ch9", 9, "TWO HUNDRED METRES DOWN", "24 JANUARY 2036 · 04:17 · BARENTS SEA"),

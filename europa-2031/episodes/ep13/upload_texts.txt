@@ -1,0 +1,64 @@
+EUROPA 2031 · EPISODE 13 · THE TAIWAN STRAIT — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 28 Feb
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) Taiwan Blockade, Nuclear Tests Return
+  B) Taiwan Has Gas for 11 Days. Then Europe Is Hit
+  C) One Torpedo. Only One. | EUROPA 2031
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: a European submarine in the deep, a small red torpedo behind it. Words: ONLY ONE TORPEDO. Colours: dark blue, red, white. Emotion: dread.
+  B) Image: a city that is losing its light, only the hospital is lit. Words: 11 DAYS. Colours: black, warm yellow, white. Emotion: urgency.
+  C) Image: a hill of white water in a black polar sea. Words: THE TESTS ARE BACK. Colours: black, white, red. Emotion: alarm.
+
+Description:
+China surrounds Taiwan with "customs inspections", the American fleet leaves the Atlantic, and a Russian nuclear torpedo hits a European submarine in the Barents Sea.
+Taiwan blockade, nuclear test, Barents Sea, Lop Nur, Novaya Zemlya, 1958 Taiwan Strait crisis: Episode 13 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed after 2026. Mei, Mihai, Ilinca, Rūta, Lena, the submarine Calypso, the blockade, the tests of 2036 and all events after 2026 are invented.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+Should Europe have answered? Comment one number: 1 yes, with the same bomb · 2 yes, but without it · 3 no.
+Next episode: THE FIRST EXIT.
+
+Real facts used (everything else is simulation):
+- Taiwan makes almost half of its electricity from gas (42 to 48 percent, depending on the source) and imported 95% of its energy in 2025. Gas in storage: about 11 days (Global Taiwan Institute, November 2025: https://globaltaiwan.org/2025/11/less-diverse-energy-mix-taiwans-security/; Atlantic Council, March 2026: https://www.atlanticcouncil.org/blogs/energysource/the-iran-war-tests-taiwans-energy-resilience/).
+- 23 August 1958: China starts to shell Kinmen, a few kilometres from its coast. Almost half a million shells in 44 days. Blacksmiths on Kinmen still make kitchen knives from old shells, mostly from the propaganda shells fired until the 1970s; Wu Tseng-dong estimates 400,000 knives (Hong Kong Free Press / AFP: https://hongkongfp.com/2020/11/01/taiwan-blacksmith-turns-chinese-artillery-shells-into-knives/; RFA: https://www.rfa.org/english/news/china/taiwans-kinmen-08242022053348.html).
+- 1958: American generals plan nuclear strikes on Chinese air bases and, if needed, as far north as Shanghai. President Eisenhower decides to use conventional weapons first (AFP / CBS News: https://www.cbsnews.com/news/us-china-nuclear-strike-taiwan-1958-documents-daniel-ellsberg). A 1966 study, published in 2021, says the US came "fairly close" to using tactical nuclear weapons (National Security Archive: https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2021-05-28/nuclear-war-china-tensions-over-taiwan-raise-profile-1958-crisis).
+- February 2023: the two internet cables of the Matsu islands are cut on 2 and 8 February. Taiwan blames two Chinese ships and does not call it a deliberate act (AP / PBS: https://www.pbs.org/newshour/world/taiwan-blames-chinese-ships-for-cut-internet-cables). About 50 days of very limited internet for 13,000 to 14,000 people; a text could take 15 to 20 minutes (The Diplomat: https://thediplomat.com/2023/04/after-chinese-vessels-cut-matsu-internet-cables-taiwan-shows-its-communications-resilience).
+- October and November 2026: more than 100 Chinese navy and coast guard ships at sea in the western Pacific in an exercise without a name; Beijing speaks of routine training, Taipei of "area denial" drills, analysts of a rehearsal for isolating Taiwan (Taiwan Security Monitor: https://taiwansecuritymonitor.substack.com/p/taiwan-security-monitor-weekly-october-a58; Maritime Executive: https://maritime-executive.com/article/analysis-china-s-naval-drills-suggest-preparation-to-isolate-taiwan; AEI / ISW: https://www.aei.org/commentary/china-taiwan-update-november-13-2026/).
+- About 90% of the world's most advanced chips are made in Taiwan (US Congressional Research Service, November 2026: https://www.everycrsreport.com/files/2026-11-19_IF10256_b3280421289380ae865b9a0759d09953dc1d763f.html).
+- Nuclear tests since 1945: 2,056 in total. US 1,030, USSR 715, France 210, UK 45, China 45, North Korea 6, India 3, Pakistan 2. Last tests: USSR 24 October 1990, US 23 September 1992, China 29 July 1996, North Korea 3 September 2017 (Arms Control Association: https://www.armscontrol.org/factsheets/nucleartesttally).
+- February 2026: the United States accuses China of a very small secret test at Lop Nur on 22 June 2020. China calls it groundless, and the test-ban organisation says that it cannot tell what caused the signal (Arms Control Today: https://www.armscontrol.org/act/2026-03/news/us-accuses-china-nuclear-test-preparations).
+- November 2025: Russia's defence minister says it is advisable to start preparing full-scale nuclear tests at Novaya Zemlya at once (Barents Observer: https://www.thebarentsobserver.com/security/belousov-appropriate-to-begin-immediate-preparations-for-fullscale-nuclear-tests-at-novaya-zemlya/440170).
+- 27 October 1962: the Soviet submarine B-59 carries a nuclear torpedo while American ships force it to the surface. Witnesses say that the captain called for the torpedo to be made ready and that Vasili Arkhipov calmed him down; they do not agree on every detail. The story was first published in 1995 (National Security Archive: https://nsarchive.gwu.edu/node/4005).
+- 10 October 1957: the Soviet submarine S-144 fires a live nuclear torpedo from about 10 km at old ships off Novaya Zemlya; two target submarines sink (US Naval Institute: https://www.usni.org/magazines/naval-history/2006/august/atomic-fish).
+- British nuclear-missile submarines: families may send 60 words twice a week or 120 words once a week, the crew cannot reply, and bad news is held back until the end of the patrol (Forces News: https://www.forcesnews.com/services/navy/sublife-brief-and-brutal-way-submariners-can-message-loved-ones-while-deployed).
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, statements and characters are fictional. The submarines, ships, city and rooms are drawn by code and are not real images. Ship positions on the maps are schematic.
+
+#EUROPA2031 #Taiwan #Geopolitics
+
+Tags (15): EUROPA 2031, Taiwan blockade, Taiwan Strait, China Taiwan, nuclear test, Lop Nur, Novaya Zemlya, Barents Sea, nuclear torpedo, Vasili Arkhipov, 1958 Taiwan Strait crisis, Kinmen, European submarine, WW3 simulation, geopolitics simulation
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 3.
+Pinned comment: "Three keys, one day to think. Would you have turned yours: 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 73–78, 9:16, one a day at 19:30, right after part 72)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"When was the last nuclear test?"
+1. Hook: "The world has tested more than 2,000 nuclear bombs. Then, one after the other, countries stopped."
+2. The numbers: United States 1,030. Soviet Union 715. France 210. Britain 45. China 45.
+3. The last ones: Soviet Union 1990, United States 1992, China 1996. In this century, only North Korea, for the last time on 3 September 2017.
+4. The doubt: in 2026, Washington accused China of a tiny secret test in 2020. China denied it. The sensors saw something very small, and nobody can prove what it was.
+5. Now: in November 2025, Russia's defence minister asked for preparations at Novaya Zemlya to start at once.
+6. End: "In EUROPA 2031, somebody goes first. Episode 13 is on my channel."

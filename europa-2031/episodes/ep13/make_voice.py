@@ -102,7 +102,7 @@ def main():
             timeline.append(dict(id=lid, role=None, kind=kind, text=sub, start=round(t, 3), dur=gap, meta=meta))
             track.append(np.zeros(int(gap * SR))); t += gap
             continue
-        a = trim(synth(role, spoken, lid)); a = compress_pauses(a)
+        a = trim(synth(role, spoken, lid), 0.012 if role == 'N' else 0.008); a = compress_pauses(a)
         if kind == 'radio':
             a = radio(a)
         elif kind in ('tv', 'statement'):
