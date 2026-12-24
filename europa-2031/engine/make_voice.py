@@ -98,7 +98,7 @@ def main():
             timeline.append(dict(id=lid, role=None, kind=kind, text=sub, start=round(t, 3), dur=gap, meta=meta))
             track.append(np.zeros(int(gap * SR))); t += gap
             continue
-        a = compress_pauses(trim(synth(role, spoken, lid)))
+        a = trim(synth(role, spoken, lid)); a = a if lid == 'n54' else compress_pauses(a)      # the countdown keeps its pauses
         if kind == 'radio':
             a = radio(a)
         elif kind in ('tv', 'statement'):

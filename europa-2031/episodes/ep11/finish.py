@@ -23,7 +23,7 @@ def run(*a):
 
 # long video
 run('ffmpeg', '-y', '-loglevel', 'error', '-i', 'video_h.mp4', '-i', 'audio/mix.wav', '-c:v', 'copy', '-c:a', 'aac',
-    '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', f'{OUTD}/europa2031_ep{EP:02d}_16x9.mp4')
+    '-b:a', '128k', '-af', 'loudnorm=I=-14:TP=-1.5', '-shortest', f'{OUTD}/europa2031_ep{EP:02d}_16x9.mp4')
 
 # parts: same ranges as the renderer
 import importlib.util, sys
@@ -93,8 +93,8 @@ for base, l1, l2, tag in THUMBS:
 
 im = Image.open('cover_base.png').convert('RGB')
 d = ImageDraw.Draw(im)
-stroke_text(d, (540, 300), COVER[0], 170, (255, 255, 255), 'ma')
-stroke_text(d, (540, 490), COVER[1], 84, (235, 64, 52), 'ma')
+stroke_text(d, (540, 170), COVER[0], 170, (255, 255, 255), 'ma')
+stroke_text(d, (540, 370), COVER[1], 84, (235, 64, 52), 'ma')
 stroke_text(d, (540, 1640), f'PART {OFS + 1}', 110, (255, 255, 255), 'ma')
 im.save(f'{OUTD}/cover_tiktok_1080x1920.jpg', quality=92)
 

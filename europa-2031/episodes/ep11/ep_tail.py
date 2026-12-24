@@ -1295,6 +1295,7 @@ def render_card(t, sc):
         rect(fr, W // 2 - 60, H // 2 + 170, W // 2 + 60, H // 2 + 174, (235, 64, 52), a)
     glitch(fr, t, sc['t0'], 0.3)
     draw_hud(fr, t) if V else None
+    part_overlay(fr, t)      # a part may end on a chapter card
     return fr
 
 
@@ -1304,7 +1305,7 @@ def render_card(t, sc):
 PART_OFS = 60
 PARTS = {
     1: (0.0, S('ch2') - 0.3, 'TWO KEYS ARE TURNED. ONE IS LEFT'),
-    2: (S('n12') - 0.2, S('ch4') - 0.3, 'THE SECRET EUROPEAN BOMB OF 1957'),
+    2: (S('n12') - 0.2, S('ch4') + 2.1, 'THE SECRET NUCLEAR DEAL OF 1957'),
     3: (S('n26') - 0.2, S('ch6') - 0.3, 'WHO SHOULD HOLD EUROPE\'S NUCLEAR KEY?'),
     4: (S('n33') - 0.2, S('ch7') - 0.3, 'THE WALL THAT LISTENS'),
     5: (S('n46') - 0.2, S('ch9') - 0.3, 'FORTY MISSILES. FOUR MINUTES. ONE KEY'),
