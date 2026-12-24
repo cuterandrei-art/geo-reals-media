@@ -35,8 +35,8 @@ sub("a = imp[..., 3] > 0; del imp\n", "a = imp[..., 3] > 0\n        if has_arc: 
 sub("        landf = cv2.GaussianBlur(land, (0, 0), 0.8).astype(np.float32)[..., None] / 255\n        r = cv2.cvtColor(rel, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255.0\n", """        r = cv2.cvtColor(rel, cv2.COLOR_BGR2GRAY); ice = np.zeros((hm, wm), np.uint8); edge = None
         if has_arc:
             for p in _ice_polys(): cv2.fillPoly(ice, [np.round(np.c_[p[:, 0] * fz - ox, p[:, 1] * fz - oy]).astype(np.int32)], 255, cv2.LINE_AA)
-            if zf >= 8:                                     # real coast: the sea is one flat grey value in the relief
-                m_ = cv2.medianBlur((np.abs(r.astype(np.int16) - SEA_GREY) > 4).astype(np.uint8) * 255, 5); m_ = cv2.max(m_, ice); land = np.where(arc, m_, land).astype(np.uint8)
+            if zf >= 9:                                     # real coast: the sea is one flat grey value in the relief
+                m_ = cv2.medianBlur((np.abs(r.astype(np.int16) - SEA_GREY) > 4).astype(np.uint8) * 255, 5); nc, lb, st_, _ = cv2.connectedComponentsWithStats((m_ > 127).astype(np.uint8), connectivity=8); m_ = np.where((st_[:, 4] > 260)[lb] & (lb > 0), 255, 0).astype(np.uint8); del lb; m_ = cv2.max(m_, ice); land = np.where(arc, m_, land).astype(np.uint8)
                 edge = cv2.morphologyEx(land, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)).astype(np.float32)[..., None] / 255 * arc[..., None]
         landf = cv2.GaussianBlur(land, (0, 0), 0.8).astype(np.float32)[..., None] / 255
         r = r.astype(np.float32) / 255.0

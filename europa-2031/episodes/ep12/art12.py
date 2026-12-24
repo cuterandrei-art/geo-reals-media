@@ -225,7 +225,7 @@ def kitchen(t, left=1.0, right=1.0, coat=1.0, push=0.0, paper_=1.0):
     for s in (-1, 1): cv2.ellipse(fr, (cx + s * (tw - 120), ty - 12), (40, 9), 0, 0, 360, (225, 225, 220), -1, cv2.LINE_AA); cv2.rectangle(fr, (cx + s * (tw - 190) - 13, ty - 44), (cx + s * (tw - 190) + 13, ty - 12), (200, 70, 60) if s < 0 else (70, 130, 170), -1)
     if paper_ > 0:
         q = np.array([(cx - 74, ty - 12), (cx + 60, ty - 12), (cx + 80, ty - 34), (cx - 46, ty - 34)], np.int32); cv2.fillPoly(fr, [q], (240, 236, 226), cv2.LINE_AA); cv2.polylines(fr, [q], True, (150, 146, 136), 2, cv2.LINE_AA)
-    ly = int(H * (0.265 if V else 0.17)); m = np.zeros((H // 4, W // 4), np.float32); cv2.fillPoly(m, [np.array([(cx - 60, ly), (cx + 60, ly), (cx + (560 if V else 760), H), (cx - (560 if V else 760), H)]) // 4], 1.0); m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 16), (W, H))[..., None]
+    ly = int(H * (0.287 if V else 0.17)); m = np.zeros((H // 4, W // 4), np.float32); cv2.fillPoly(m, [np.array([(cx - 60, ly), (cx + 60, ly), (cx + (560 if V else 760), H), (cx - (560 if V else 760), H)]) // 4], 1.0); m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 16), (W, H))[..., None]
     fl = 1 + 0.02 * math.sin(t * 7.1) * math.sin(t * 3.3); f = fr.astype(np.float32) * (0.42 + 0.72 * m * fl) + np.array([26, 17, 6], np.float32) * m; f[y0:y1, x0:x1] = fr[y0:y1, x0:x1].astype(np.float32) * 0.95; fr = f.clip(0, 255).astype(np.uint8)
     cv2.line(fr, (cx, 0), (cx, ly - 40), (20, 20, 22), 5); cv2.fillPoly(fr, [np.array([(cx - 28, ly - 44), (cx + 28, ly - 44), (cx + 78, ly), (cx - 78, ly)])], (196, 74, 54), cv2.LINE_AA); g = np.zeros_like(fr); cv2.ellipse(g, (cx, ly + 4), (56, 14), 0, 0, 360, (255, 220, 150), -1); fr = cv2.add(cv2.add(fr, g), cv2.GaussianBlur(g, (0, 0), 24))
     z = 1 + 0.05 * push; return cv2.warpAffine(fr, cv2.getRotationMatrix2D((W / 2, H * 0.55), 0, z), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -233,14 +233,14 @@ def kitchen(t, left=1.0, right=1.0, coat=1.0, push=0.0, paper_=1.0):
 
 # ---- the town under the ice (schematic cross-section)
 def iceworm(t, u_in, crush, push=0.0):
-    sy = int(H * (0.33 if V else 0.375)); fr = np.zeros((H, W, 3), np.float32); g = np.linspace(0, 1, H - sy, dtype=np.float32)[:, None, None]
+    sy = int(H * (0.43 if V else 0.375)); fr = np.zeros((H, W, 3), np.float32); g = np.linspace(0, 1, H - sy, dtype=np.float32)[:, None, None]
     fr[:sy] = np.array([10, 16, 32], np.float32); fr[sy:] = np.array([150, 186, 212], np.float32) * (1 - g) + np.array([26, 58, 96], np.float32) * g
     fr = fr.astype(np.uint8); r = np.random.default_rng(3)
     for i in range(16): y = sy + 26 + i * (H - sy) // 15; q = [(x, int(y + 7 * math.sin(x * 0.006 + i * 1.7) + 4 * crush * math.sin(x * 0.02 + i))) for x in range(0, W + 40, 40)]; cv2.polylines(fr, [np.array(q, np.int32)], False, tuple(int(v) for v in fr[min(H - 1, y), 5].astype(int) * 0.88), 2, cv2.LINE_AA)
     q = [(x, int(sy + 6 * math.sin(x * 0.01) + 3 * math.sin(x * 0.037))) for x in range(0, W + 30, 30)]; cv2.polylines(fr, [np.array(q, np.int32)], False, (240, 246, 252), 12, cv2.LINE_AA)
-    for x, s_ in ((0.24, 1.0), (0.31, 0.8), (0.70, 1.0)): X = int(W * x); cv2.rectangle(fr, (X, sy - int(34 * s_)), (X + int(80 * s_), sy), (130, 50, 44), -1); cv2.fillPoly(fr, [np.array([(X - 6, sy - int(34 * s_)), (X + int(40 * s_), sy - int(66 * s_)), (X + int(80 * s_) + 6, sy - int(34 * s_))])], (225, 232, 240), cv2.LINE_AA)
-    X = int(W * 0.52); cv2.line(fr, (X, sy), (X, sy - 120), (170, 180, 195), 5, cv2.LINE_AA); cv2.circle(fr, (X, sy - 124), 6, (255, 80, 60) if int(t * 2) % 2 else (90, 30, 24), -1, cv2.LINE_AA)
-    rows = [0.525, 0.645, 0.765] if not V else [0.415, 0.505, 0.595]; hh = 58 if V else 62; glow = np.zeros_like(fr)
+    for x, s_ in ((0.62, 1.0), (0.69, 0.8), (0.84, 1.0)): X = int(W * x); cv2.rectangle(fr, (X, sy - int(34 * s_)), (X + int(80 * s_), sy), (130, 50, 44), -1); cv2.fillPoly(fr, [np.array([(X - 6, sy - int(34 * s_)), (X + int(40 * s_), sy - int(66 * s_)), (X + int(80 * s_) + 6, sy - int(34 * s_))])], (225, 232, 240), cv2.LINE_AA)
+    X = int(W * 0.57); cv2.line(fr, (X, sy), (X, sy - 120), (170, 180, 195), 5, cv2.LINE_AA); cv2.circle(fr, (X, sy - 124), 6, (255, 80, 60) if int(t * 2) % 2 else (90, 30, 24), -1, cv2.LINE_AA)
+    rows = [0.525, 0.645, 0.765] if not V else [0.488, 0.558, 0.628]; hh = 58 if V else 62; glow = np.zeros_like(fr)
     for j, ry in enumerate(rows):
         y = int(H * ry); k = ease((u_in - j * 0.22) / 0.45); xe = int(W * k)
         if k <= 0: continue

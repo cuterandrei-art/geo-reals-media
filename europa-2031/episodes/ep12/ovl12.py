@@ -82,13 +82,13 @@ def overlays(fr, t, sid, c):
         if not V: ns(NOTE_68, S('n15') - 0.2)
     if sid == 'white': bt('REMEMBER', 'THE ICE', S('n15') + 0.15, S('ch4') - 0.05)
     if sid == 'jan26': bt('JANUARY 2026', 'THIS IS REAL', S('n16') + 0.4, S('n17') - 0.05); ns(NOTE_26 if not V else NOTE_26[1:], S('n18') - 0.2)
-    if sid == 'runways': bt('EXPLOSIVES', 'AND BLOOD', W_('n18', 'Explosives', 0.45), S('n19') - 0.05); bt('ALLY', 'AGAINST ALLY', S('n19') + 0.5, S('n20') - 0.05); (not V) and ns(NOTE_DR, S('n20') - 0.2)
+    if sid == 'runways': bt('EXPLOSIVES', 'AND BLOOD', W_('n18', 'Explosives', 0.45), S('n19') - 0.05, 880 if V else None); bt('ALLY', 'AGAINST ALLY', S('n19') + 0.5, S('n20') - 0.05, 880 if V else None); (not V) and ns(NOTE_DR, S('n20') - 0.2)
     if sid == 'deal26':
         bt('21 JANUARY', 'NO FORCE', S('n20') + 0.4, W_('n20', 'September', 0.4) - 0.05); bt('A DEAL', 'NO END DATE', W_('n20', 'September', 0.4) + 0.1, S('n21') - 0.05); (not V) and ns(NOTE_DEAL, S('n21') - 0.2)
     if sid == 'poll26': polldots(fr, t, _win(t, S('n21') + 0.8, S('n22') - 0.02)); bt('THIS CHAPTER', 'IS NOT INVENTED', S('n22') + 0.4, S('ch5') - 0.05)
     if sid == 'stadium': stadium(fr, t, _win(t, W_('n23', 'Fifty-seven', 0.5) - 0.3, S('n24') - 0.02), ease((t - W_('n23', 'Fifty-seven', 0.5) + 0.3) / 3.0)); bt('1 DECEMBER 2035', 'GREENLAND VOTES', S('n23') + 0.8, W_('n23', 'Fifty-seven', 0.5) - 0.4)
     if sid == 'vote':
-        bt('1982', '53% LEFT EUROPE', W_('n24', 'nineteen' if False else '1982', 0.35), S('n25') - 0.05); bt('2 DAYS LATE', 'STORM. POLAR BEAR.', W_('n25', 'late', 0.6), S('n26') - 0.05)
+        bt('1982', '53% VOTE TO LEAVE' if not V else '53%: LEAVE', W_('n24', 'nineteen' if False else '1982', 0.35), S('n25') - 0.05); bt('2 DAYS LATE', 'STORM. POLAR BEAR.', W_('n25', 'late', 0.6), S('n26') - 0.05)
         counter(fr, t, _win(t, S('n26') - 0.05, S('tv1a') - 0.4), 'INDEPENDENCE · YES', int(61 * ease((t - S('n26') + 0.2) / 1.8)), 100, 'PERCENT OF THE VOTE', (225, 70, 62))
     if sid == 'party':
         k = _win(t, S('n28') - 0.05, S('ch6') - 0.05); bt('ONE NIGHT', 'OF AGREEMENT', S('n28') + 0.1, S('ch6') - 0.05, None if not V else 600)
@@ -109,10 +109,10 @@ def overlays(fr, t, sid, c):
     if sid == 'count4': dist_tag(fr, t, _win(t, S('n47') - 0.1, S('ch9') - 0.05), dist(t))
     if sid == 'voice': dist_tag(fr, t, _win(t, S('n48') + 0.1, S('n49') + 1.0), dist(t)); bt('ONE LANGUAGE', 'TWO WARSHIPS', W_('n49', 'Greenlandic', 0.35), S('av2') - 0.3)
     if sid == 'lie':
-        dist_tag(fr, t, _win(t, S('n50') - 0.1, T_ICE - 0.05) + _win(t, S('n53') - 0.1, S('n54') - 0.05), dist(t)); bt('"BIG ICE"', '"STOP THE ENGINES"', T_ICE, S('n52') - 0.05); bt('RADAR: NOTHING', 'BUT WHO TAKES THE RISK?' if not V else 'WHO TAKES THE RISK?', S('n52') + 0.3, S('n53') - 0.1)
+        dist_tag(fr, t, _win(t, S('n50') - 0.1, T_ICE - 0.05) + _win(t, S('n53') - 0.1, S('n54') - 0.05), dist(t)); bt('"BIG ICE"', '"STOP THE ENGINES"', T_ICE, S('n52') - 0.05, None if V else 170); bt('RADAR: NOTHING', 'BUT WHO TAKES THE RISK?' if not V else 'WHO TAKES THE RISK?', S('n52') + 0.3, S('n53') - 0.1, None if V else 170)
     if sid == 'berg': bt('ONE LIE', 'STOPPED A WAR', W_('n54', 'stopped', 0.7), S('ch10') - 0.05)
     if sid == 'xmas': bt('CHRISTMAS EVE', 'STILL FACE TO FACE', W_('n55', 'Christmas', 0.35), S('n56') - 0.05, ya); bt('FISH FOR BOTH', 'NOTHING IS SIGNED', W_('n56', 'fish', 0.2), S('n57') - 0.05, ya)
-    if sid == 'moscow2': bt('400 METRES', 'FROM THE END', W_('n57', 'Four', 0.4), S('n58') - 0.05)
+    if sid == 'moscow2': bt('400 METRES', 'FROM THE END', W_('n57', 'Four', 0.4), S('n58') - 0.05, None if V else 560)
     if sid == 'order': msgcard(fr, t, _win(t, S('n58') + 1.2, S('n60') - 0.05))
     if sid == 'last': bt('NOBODY', 'HAS WON', W_('n61', 'Nobody', 0.35), W_('n61', 'Taiwan', 0.96) - 0.6); bt('TAIWAN', 'EVERY SHIP', W_('n61', 'Taiwan', 0.96) - 0.1, S('n62') - 0.02)
     if sid == 'poll':

@@ -54,7 +54,7 @@ FACTOR = {'ring': 0.7, 'wash': 0.65, 'occ41': 0.35, 'sledge': 0.5, 'gold': 0.6, 
           'result': 0.6, 'party': 1.0, 'offer': 0.6, 'south': 0.8, 'call3': 0.65, 'council': 0.7, 'three': 0.6, 'flowers': 0.6, 'dusk': 0.9, 'block': 0.9, 'west': 0.26, 'berg': 0.9, 'moscow2': 0.6, 'last': 0.65, 'poll': 0.6}
 FEDS = ('ring', 'wash', 'result', 'call3', 'council', 'three', 'flowers', 'west', 'moscow2', 'last', 'poll', 'offer')
 REALS = ('occ41', 'sledge', 'gold', 'century', 'bomber', 'white', 'iceworm')
-NKS = ('poll26', 'stadium', 'party', 'dusk', 'block', 'berg', 'bomber', 'runways')      # close-ups: coast taken from the relief, not from the country polygons
+NKS = ('poll26', 'stadium', 'party', 'dusk', 'block', 'berg', 'bomber')      # close-ups: coast taken from the relief, not from the country polygons
 
 
 def fills_for(t, sid):
@@ -175,7 +175,7 @@ def scene_fx(fr, glow, sid, t, c):
         track(fr, glow, c, NUUK, WASH, ease((t - W_('n4', 'dials', 0.35)) / 1.6), GREEN, 0.16); a = pt(WASH, 'WASHINGTON', 'l' if not V else 'b', USC, P, fade_in(t, k, 0.3))
         if t > k: pulse(fr, *a, t, USC, 130, 3)
     if sid == 'occ41':
-        pt(COPEN, 'COPENHAGEN · OCCUPIED', 'b' if V else 'r', RD, P - 4, fade_in(t, W_('n6', 'Denmark', 0.2), 0.3)); k = fade_in(t, W_('n6', 'envoy', 0.42), 0.3); a = pt(WASH, 'THE ENVOY SIGNS', 'l' if not V else 'b', USC, P - 2, k)
+        pt(COPEN, 'COPENHAGEN · OCCUPIED', 'b', RD, P - 4, fade_in(t, W_('n6', 'Denmark', 0.2), 0.3)); k = fade_in(t, W_('n6', 'envoy', 0.42), 0.3); a = pt(WASH, 'THE ENVOY SIGNS', 'l' if not V else 'b', USC, P - 2, k)
         track(fr, glow, c, WASH, (-45.4, 61.2), ease((t - W_('n6', 'bases', 0.75)) / 1.4), USC, -0.12)
         for i, p in enumerate((NARSAR, KANGER, THULE)): q = fade_in(t, W_('n6', 'bases', 0.75) + 0.4 + 0.25 * i, 0.3); x, y = scr(*p, c); q > 0 and dot(fr, glow, x, y, 8, tuple(int(v * q) for v in GOLD), q)
         if t > W_('n7', 'orders', 0.7): u = ease((t - W_('n7', 'orders', 0.7)) / 1.0); track(fr, glow, c, COPEN, WASH, u, RD, -0.2, 3, 0); u >= 1 and x_mark(fr, *a, 30, RD, 8)
@@ -273,6 +273,6 @@ def scene_fx(fr, glow, sid, t, c):
         u = ease((t - S('n61') - 0.4) / max(4, E('n61') - S('n61')))
         for i, (a, b, cv_) in enumerate((((-52.6, 63.9), (-73, 14), .10), ((-20, 58), (-60, 12), .08), ((-10, 45), (-55, 12), .06), ((2, 57), (-50, 10), .10), ((-60, 38), (-74, 14), .06), ((-30, 40), (-65, 11), .05), ((-9, 36), (-45, 9), .04))):
             h_ = track(fr, glow, c, a, b, u * (0.8 + 0.03 * i), USC, cv_, 2, 0); on_screen(*h_) and shipicon(fr, *h_, 20 if V else 18, (255, 220, 195), -1)
-        pt(BRUX, 'BRUSSELS: "WE WON"', 'b' if V else 'r', BL, P - 4, fade_in(t, W_('n61', 'won', 0.2), 0.3) * (1 - fade_in(t, W_('n61', 'Nobody', 0.35), 0.3)))
+        pt(BRUX, 'BRUSSELS: "WE WON"', 'b', BL, P - 4, fade_in(t, W_('n61', 'won', 0.2), 0.3) * (1 - fade_in(t, W_('n61', 'Nobody', 0.35), 0.3)))
     if sid == 'poll':
         x, y = scr(*NUUK, c); pt(NUUK, 'NUUK', 'l' if not V else 'b', AMBER, P)

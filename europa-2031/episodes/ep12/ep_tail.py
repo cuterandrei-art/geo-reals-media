@@ -131,9 +131,9 @@ def kmv(h, v): return v if V else h
 
 
 EU_A, EU_B = cam(kmv(18.0, 14.5), 50.5, kmv(3500, 3300)), cam(kmv(16.5, 13.5), 50.2, kmv(3250, 3100))
-GR_A, GR_B = cam(kmv(-34.0, -42.0), kmv(71.0, 71.5), kmv(3000, 2100)), cam(kmv(-36.0, -42.0), kmv(71.3, 71.8), kmv(2700, 1900))
-ATL_A, ATL_B = cam(kmv(-22.0, -24.0), kmv(58.5, 58.0), kmv(4300, 3700)), cam(kmv(-24.0, -25.0), kmv(59.2, 58.5), kmv(3900, 3450))
-WA_A, WA_B = cam(kmv(-42.0, -48.0), kmv(56.0, 55.0), kmv(5200, 4200)), cam(kmv(-44.0, -50.0), kmv(56.5, 55.5), kmv(4700, 3900))
+GR_A, GR_B = cam(kmv(-34.0, -42.0), kmv(69.7, 71.5), kmv(3150, 2100)), cam(kmv(-36.0, -42.0), kmv(70.0, 71.8), kmv(2850, 1900))
+ATL_A, ATL_B = cam(kmv(-22.0, -21.0), kmv(58.5, 58.0), kmv(4300, 4500)), cam(kmv(-24.0, -21.5), kmv(59.2, 58.3), kmv(3900, 4250))
+WA_A, WA_B = cam(kmv(-42.0, -60.0), kmv(56.0, 54.0), kmv(5200, 3900)), cam(kmv(-44.0, -62.0), kmv(56.5, 53.8), kmv(4700, 3600))
 NK_A, NK_B = cam(kmv(-51.62, -51.75), kmv(64.21, 64.17), kmv(70, 56)), cam(kmv(-51.66, -51.75), kmv(64.20, 64.17), kmv(56, 46))
 LUX_A, LUX_B = cam(kmv(6.9, 6.17), kmv(49.66, 49.55), kmv(230, 190)), cam(kmv(6.7, 6.17), kmv(49.65, 49.57), kmv(180, 150))
 FLAT = cam(0, 0, 2000)
@@ -142,17 +142,17 @@ SCENES = [
     dict(id='open', t0=0.0, t1=S('title'), a=FLAT, b=FLAT),
     dict(id='title', t0=S('title'), t1=S('ch1'), card=True),
 ]
-_CH = [('ch1', [('ring', 'n1', cam(kmv(8.0, 2.0), kmv(56.0, 56.0), kmv(4300, 4100)), ATL_A),
+_CH = [('ch1', [('ring', 'n1', cam(kmv(8.0, -3.0), kmv(56.0, 54.5), kmv(4300, 5300)), kmv(cam(-22.0, 58.5, 4300), cam(-23.0, 57.5, 4700))),
                 ('wash', 'n4', WA_A, WA_B)]),
-       ('ch2', [('occ41', 'n6', cam(kmv(-34.0, -34.0), kmv(58.0, 57.0), kmv(5000, 4900)), cam(kmv(-36.0, -36.0), kmv(58.5, 57.5), kmv(4600, 4500))),
+       ('ch2', [('occ41', 'n6', cam(kmv(-34.0, -32.0), kmv(58.0, 56.0), kmv(5000, 6200)), cam(kmv(-36.0, -32.5), kmv(58.5, 56.3), kmv(4600, 5900))),
                 ('sledge', 'n8', cam(kmv(-15.0, -20.5), kmv(74.2, 74.2), kmv(900, 720)), cam(kmv(-16.0, -20.5), kmv(74.4, 74.4), kmv(780, 620))),
                 ('gold', 'n10', GR_A, GR_B)]),
-       ('ch3', [('century', 'n11', cam(kmv(-61.0, -64.5), 76.8, kmv(620, 480)), cam(kmv(-61.5, -64.0), 76.9, kmv(520, 400))),
+       ('ch3', [('century', 'n11', cam(kmv(-69.0, -64.5), 76.8, kmv(620, 480)), cam(kmv(-68.0, -64.0), 76.9, kmv(540, 400))),
                 ('iceworm', 'n12', FLAT, FLAT),
-                ('bomber', 'n14', cam(kmv(-68.4, -69.4), 76.52, kmv(110, 90)), cam(kmv(-68.7, -69.4), 76.52, kmv(90, 75))),
+                ('bomber', 'n14', cam(kmv(-70.6, -69.4), 76.52, kmv(110, 90)), cam(kmv(-70.2, -69.4), 76.52, kmv(95, 75))),
                 ('white', 'n15', GR_A, GR_B)]),
        ('ch4', [('jan26', 'n16', ATL_A, ATL_B),
-                ('runways', 'n18', cam(kmv(-49.5, -51.2), kmv(65.6, 65.6), kmv(760, 560)), cam(kmv(-49.8, -51.2), kmv(65.6, 65.6), kmv(680, 500))),
+                ('runways', 'n18', cam(kmv(-49.5, -51.2), kmv(65.6, 65.05), kmv(760, 780)), cam(kmv(-49.8, -51.2), kmv(65.6, 65.05), kmv(680, 730))),
                 ('deal26', 'n20', GR_A, GR_B),
                 ('poll26', 'n21', NK_A, NK_B)]),
        ('ch5', [('stadium', 'n23', NK_B, cam(kmv(-51.66, -51.73), kmv(64.19, 64.17), kmv(44, 36))),
@@ -164,8 +164,8 @@ _CH = [('ch1', [('ring', 'n1', cam(kmv(8.0, 2.0), kmv(56.0, 56.0), kmv(4300, 410
                 ('south', 'n33', cam(kmv(-50.0, -57.5), kmv(70.6, 70.6), kmv(2100, 1500)), cam(kmv(-49.0, -56.5), kmv(69.8, 69.8), kmv(1850, 1300)))]),
        ('ch7', [('call3', 'n34', ATL_B, ATL_A),
                 ('council', 'n35', EU_A, EU_B),
-                ('three', 'n37', cam(kmv(-10.0, -12.0), kmv(56.0, 55.5), kmv(4700, 4500)), cam(kmv(-14.0, -16.0), kmv(57.0, 56.5), kmv(4300, 4100))),
-                ('flowers', 'n39', cam(kmv(14.0, 8.0), kmv(56.0, 56.0), kmv(5200, 4900)), cam(kmv(10.0, 4.0), kmv(56.5, 56.5), kmv(4800, 4600)))]),
+                ('three', 'n37', cam(kmv(-10.0, -13.0), kmv(56.0, 55.5), kmv(4700, 5200)), cam(kmv(-14.0, -17.0), kmv(57.0, 56.5), kmv(4300, 4800))),
+                ('flowers', 'n39', cam(kmv(14.0, -6.0), kmv(56.0, 56.0), kmv(5200, 6300)), cam(kmv(10.0, -7.0), kmv(56.5, 56.5), kmv(4800, 6000)))]),
        ('ch8', [('dusk', 'n41', NK_A, NK_B),
                 ('block', 'n42', NK_B, cam(kmv(-51.78, -51.86), kmv(64.15, 64.13), kmv(40, 32))),
                 ('closing', 'n43', FLAT, FLAT),
@@ -175,10 +175,10 @@ _CH = [('ch1', [('ring', 'n1', cam(kmv(8.0, 2.0), kmv(56.0, 56.0), kmv(4300, 410
                 ('lie', 'n50', FLAT, FLAT),
                 ('berg', 'n54', cam(kmv(-51.78, -51.86), kmv(64.15, 64.13), kmv(38, 30)), cam(kmv(-51.74, -51.80), kmv(64.16, 64.14), kmv(58, 46)))]),
        ('ch10', [('xmas', 'n55', FLAT, FLAT),
-                 ('moscow2', 'n57', cam(kmv(4.0, 0.0), kmv(58.0, 57.5), kmv(5600, 5300)), cam(kmv(2.0, -2.0), kmv(58.5, 58.0), kmv(5200, 5000))),
+                 ('moscow2', 'n57', cam(kmv(4.0, -14.0), kmv(58.0, 56.5), kmv(5600, 7700)), cam(kmv(2.0, -14.5), kmv(58.5, 57.0), kmv(5200, 7500))),
                  ('order', 'n58', FLAT, FLAT),
                  ('kitchen2', 'n60', FLAT, FLAT),
-                 ('last', 'n61', WA_B, cam(kmv(-46.0, -52.0), kmv(53.0, 52.0), kmv(6200, 5200))),
+                 ('last', 'n61', kmv(WA_B, cam(-44.0, 51.0, 5400)), cam(kmv(-46.0, -48.0), kmv(53.0, 50.0), kmv(6200, 6000))),
                  ('poll', 'n62', GR_B, GR_A)])]
 for k, (ch, subs) in enumerate(_CH):
     nxt = _CH[k + 1][0] if k + 1 < len(_CH) else None
@@ -720,7 +720,7 @@ def dist_tag(fr, t, a, d, y=None, note=None):
     if a <= 0: return
     y = y or (600 if V else 250); s = f'{int(round(d / 10) * 10):,} m' if d > 110 else f'{int(round(d))} m'
     blit(fr, text_spr(s, 'osw', 150 if V else 140, (255, 255, 255) if d > 450 else (255, 110, 90), 700, stroke=5), W // 2, y, a, 'ct')
-    if note: blit(fr, text_spr(note, 'mono', 26 if V else 24, (215, 222, 234), 500), W // 2, y + (178 if V else 168), a, 'ct')
+    if note: blit(fr, text_spr(note, 'mono', 26 if V else 24, (215, 222, 234), 500), W // 2, y + (212 if V else 200), a, 'ct')
 
 
 # ---- the kitchen in Nuuk
@@ -776,7 +776,7 @@ def kitchen(t, left=1.0, right=1.0, coat=1.0, push=0.0, paper_=1.0):
     for s in (-1, 1): cv2.ellipse(fr, (cx + s * (tw - 120), ty - 12), (40, 9), 0, 0, 360, (225, 225, 220), -1, cv2.LINE_AA); cv2.rectangle(fr, (cx + s * (tw - 190) - 13, ty - 44), (cx + s * (tw - 190) + 13, ty - 12), (200, 70, 60) if s < 0 else (70, 130, 170), -1)
     if paper_ > 0:
         q = np.array([(cx - 74, ty - 12), (cx + 60, ty - 12), (cx + 80, ty - 34), (cx - 46, ty - 34)], np.int32); cv2.fillPoly(fr, [q], (240, 236, 226), cv2.LINE_AA); cv2.polylines(fr, [q], True, (150, 146, 136), 2, cv2.LINE_AA)
-    ly = int(H * (0.265 if V else 0.17)); m = np.zeros((H // 4, W // 4), np.float32); cv2.fillPoly(m, [np.array([(cx - 60, ly), (cx + 60, ly), (cx + (560 if V else 760), H), (cx - (560 if V else 760), H)]) // 4], 1.0); m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 16), (W, H))[..., None]
+    ly = int(H * (0.287 if V else 0.17)); m = np.zeros((H // 4, W // 4), np.float32); cv2.fillPoly(m, [np.array([(cx - 60, ly), (cx + 60, ly), (cx + (560 if V else 760), H), (cx - (560 if V else 760), H)]) // 4], 1.0); m = cv2.resize(cv2.GaussianBlur(m, (0, 0), 16), (W, H))[..., None]
     fl = 1 + 0.02 * math.sin(t * 7.1) * math.sin(t * 3.3); f = fr.astype(np.float32) * (0.42 + 0.72 * m * fl) + np.array([26, 17, 6], np.float32) * m; f[y0:y1, x0:x1] = fr[y0:y1, x0:x1].astype(np.float32) * 0.95; fr = f.clip(0, 255).astype(np.uint8)
     cv2.line(fr, (cx, 0), (cx, ly - 40), (20, 20, 22), 5); cv2.fillPoly(fr, [np.array([(cx - 28, ly - 44), (cx + 28, ly - 44), (cx + 78, ly), (cx - 78, ly)])], (196, 74, 54), cv2.LINE_AA); g = np.zeros_like(fr); cv2.ellipse(g, (cx, ly + 4), (56, 14), 0, 0, 360, (255, 220, 150), -1); fr = cv2.add(cv2.add(fr, g), cv2.GaussianBlur(g, (0, 0), 24))
     z = 1 + 0.05 * push; return cv2.warpAffine(fr, cv2.getRotationMatrix2D((W / 2, H * 0.55), 0, z), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
@@ -784,14 +784,14 @@ def kitchen(t, left=1.0, right=1.0, coat=1.0, push=0.0, paper_=1.0):
 
 # ---- the town under the ice (schematic cross-section)
 def iceworm(t, u_in, crush, push=0.0):
-    sy = int(H * (0.33 if V else 0.30)); fr = np.zeros((H, W, 3), np.float32); g = np.linspace(0, 1, H - sy, dtype=np.float32)[:, None, None]
+    sy = int(H * (0.43 if V else 0.375)); fr = np.zeros((H, W, 3), np.float32); g = np.linspace(0, 1, H - sy, dtype=np.float32)[:, None, None]
     fr[:sy] = np.array([10, 16, 32], np.float32); fr[sy:] = np.array([150, 186, 212], np.float32) * (1 - g) + np.array([26, 58, 96], np.float32) * g
     fr = fr.astype(np.uint8); r = np.random.default_rng(3)
     for i in range(16): y = sy + 26 + i * (H - sy) // 15; q = [(x, int(y + 7 * math.sin(x * 0.006 + i * 1.7) + 4 * crush * math.sin(x * 0.02 + i))) for x in range(0, W + 40, 40)]; cv2.polylines(fr, [np.array(q, np.int32)], False, tuple(int(v) for v in fr[min(H - 1, y), 5].astype(int) * 0.88), 2, cv2.LINE_AA)
     q = [(x, int(sy + 6 * math.sin(x * 0.01) + 3 * math.sin(x * 0.037))) for x in range(0, W + 30, 30)]; cv2.polylines(fr, [np.array(q, np.int32)], False, (240, 246, 252), 12, cv2.LINE_AA)
-    for x, s_ in ((0.24, 1.0), (0.31, 0.8), (0.70, 1.0)): X = int(W * x); cv2.rectangle(fr, (X, sy - int(34 * s_)), (X + int(80 * s_), sy), (130, 50, 44), -1); cv2.fillPoly(fr, [np.array([(X - 6, sy - int(34 * s_)), (X + int(40 * s_), sy - int(66 * s_)), (X + int(80 * s_) + 6, sy - int(34 * s_))])], (225, 232, 240), cv2.LINE_AA)
-    X = int(W * 0.52); cv2.line(fr, (X, sy), (X, sy - 120), (170, 180, 195), 5, cv2.LINE_AA); cv2.circle(fr, (X, sy - 124), 6, (255, 80, 60) if int(t * 2) % 2 else (90, 30, 24), -1, cv2.LINE_AA)
-    rows = [0.47, 0.60, 0.73] if not V else [0.415, 0.505, 0.595]; hh = 58 if V else 62; glow = np.zeros_like(fr)
+    for x, s_ in ((0.62, 1.0), (0.69, 0.8), (0.84, 1.0)): X = int(W * x); cv2.rectangle(fr, (X, sy - int(34 * s_)), (X + int(80 * s_), sy), (130, 50, 44), -1); cv2.fillPoly(fr, [np.array([(X - 6, sy - int(34 * s_)), (X + int(40 * s_), sy - int(66 * s_)), (X + int(80 * s_) + 6, sy - int(34 * s_))])], (225, 232, 240), cv2.LINE_AA)
+    X = int(W * 0.57); cv2.line(fr, (X, sy), (X, sy - 120), (170, 180, 195), 5, cv2.LINE_AA); cv2.circle(fr, (X, sy - 124), 6, (255, 80, 60) if int(t * 2) % 2 else (90, 30, 24), -1, cv2.LINE_AA)
+    rows = [0.525, 0.645, 0.765] if not V else [0.488, 0.558, 0.628]; hh = 58 if V else 62; glow = np.zeros_like(fr)
     for j, ry in enumerate(rows):
         y = int(H * ry); k = ease((u_in - j * 0.22) / 0.45); xe = int(W * k)
         if k <= 0: continue
@@ -869,7 +869,7 @@ FACTOR = {'ring': 0.7, 'wash': 0.65, 'occ41': 0.35, 'sledge': 0.5, 'gold': 0.6, 
           'result': 0.6, 'party': 1.0, 'offer': 0.6, 'south': 0.8, 'call3': 0.65, 'council': 0.7, 'three': 0.6, 'flowers': 0.6, 'dusk': 0.9, 'block': 0.9, 'west': 0.26, 'berg': 0.9, 'moscow2': 0.6, 'last': 0.65, 'poll': 0.6}
 FEDS = ('ring', 'wash', 'result', 'call3', 'council', 'three', 'flowers', 'west', 'moscow2', 'last', 'poll', 'offer')
 REALS = ('occ41', 'sledge', 'gold', 'century', 'bomber', 'white', 'iceworm')
-NKS = ('poll26', 'stadium', 'party', 'dusk', 'block', 'berg', 'bomber', 'runways')      # close-ups: coast taken from the relief, not from the country polygons
+NKS = ('poll26', 'stadium', 'party', 'dusk', 'block', 'berg', 'bomber')      # close-ups: coast taken from the relief, not from the country polygons
 
 
 def fills_for(t, sid):
@@ -990,13 +990,13 @@ def scene_fx(fr, glow, sid, t, c):
         track(fr, glow, c, NUUK, WASH, ease((t - W_('n4', 'dials', 0.35)) / 1.6), GREEN, 0.16); a = pt(WASH, 'WASHINGTON', 'l' if not V else 'b', USC, P, fade_in(t, k, 0.3))
         if t > k: pulse(fr, *a, t, USC, 130, 3)
     if sid == 'occ41':
-        pt(COPEN, 'COPENHAGEN · OCCUPIED', 'b' if V else 'r', RD, P - 4, fade_in(t, W_('n6', 'Denmark', 0.2), 0.3)); k = fade_in(t, W_('n6', 'envoy', 0.42), 0.3); a = pt(WASH, 'THE ENVOY SIGNS', 'l' if not V else 'b', USC, P - 2, k)
+        pt(COPEN, 'COPENHAGEN · OCCUPIED', 'b', RD, P - 4, fade_in(t, W_('n6', 'Denmark', 0.2), 0.3)); k = fade_in(t, W_('n6', 'envoy', 0.42), 0.3); a = pt(WASH, 'THE ENVOY SIGNS', 'l' if not V else 'b', USC, P - 2, k)
         track(fr, glow, c, WASH, (-45.4, 61.2), ease((t - W_('n6', 'bases', 0.75)) / 1.4), USC, -0.12)
         for i, p in enumerate((NARSAR, KANGER, THULE)): q = fade_in(t, W_('n6', 'bases', 0.75) + 0.4 + 0.25 * i, 0.3); x, y = scr(*p, c); q > 0 and dot(fr, glow, x, y, 8, tuple(int(v * q) for v in GOLD), q)
         if t > W_('n7', 'orders', 0.7): u = ease((t - W_('n7', 'orders', 0.7)) / 1.0); track(fr, glow, c, COPEN, WASH, u, RD, -0.2, 3, 0); u >= 1 and x_mark(fr, *a, 30, RD, 8)
     if sid == 'sledge':
         cst = [(-22.0, 70.6), (-22.6, 72.2), (-20.6, 73.4), (-20.0, 74.4), (-19.3, 75.2), (-18.6, 76.4), (-19.0, 77.2)]; q = [scr(*path_pt(cst, i / 60), c) for i in range(61)]; dashed(fr, q, (170, 200, 225), 2, 8)
-        for i in range(4 if not V else 3): u = 0.10 + 0.24 * i + 0.022 * (t - S('n8')); x, y = scr(*path_pt(cst, min(0.98, u)), c); sled(fr, x, y, 17 if not V else 20, (245, 235, 205), 1 if i % 2 else -1)
+        for i in range(4 if not V else 3): u = 0.10 + 0.24 * i + 0.022 * (t - S('n8')); x, y = scr(*path_pt(cst, min(0.98, u)), c); sled(fr, x + (40 if i % 2 else -40), y, 30 if not V else 30, (255, 240, 205), 1 if i % 2 else -1)
         k = fade_in(t, W_('n8', 'secret', 0.88), 0.3); x, y = pt((-18.9, 74.55), 'GERMAN WEATHER STATION', 'r' if not V else 't', RD, P - 2, k)
         if k > 0: pulse(fr, x, y, t, RD, 120, 3)
     if sid == 'gold':
@@ -1039,7 +1039,7 @@ def scene_fx(fr, glow, sid, t, c):
                 ts = W_('n25', 'helicopter' if kd == 'heli' else 'boat', 0.3 if kd == 'heli' else 0.4) - 0.3 + 0.1 * i; u = ease((t - ts) / 5.0)
                 if t > ts: h_ = track(fr, glow, c, SETTL[a], SETTL[b], u, EUC if kd == 'heli' else (150, 235, 190), 0.12, 2, 5, 7)
             ts = W_('n25', 'dog', 0.5); u = 0.62 * ease((t - ts) / 5.0); 
-            if t > ts: x, y = scr(-38.0 - 11 * u, 72.5 - 3.0 * u, c); sled(fr, x, y, 19 if not V else 21, (40, 46, 60), -1)
+            if t > ts: x, y = scr(-38.0 - 11 * u, 72.5 - 3.0 * u, c); sled(fr, x, y, 30, (30, 36, 50), -1)
         if t > S('n26'): x, y = scr(*NUUK, c); pulse(fr, x, y, t, (255, 255, 255), 130, 3); pt(NUUK, 'NUUK', 'l' if not V else 'b', RD, P)
     if sid == 'party':
         x, y = scr(*NUUK, c); rng = np.random.default_rng(57); k = 1.0
@@ -1088,7 +1088,7 @@ def scene_fx(fr, glow, sid, t, c):
         u = ease((t - S('n61') - 0.4) / max(4, E('n61') - S('n61')))
         for i, (a, b, cv_) in enumerate((((-52.6, 63.9), (-73, 14), .10), ((-20, 58), (-60, 12), .08), ((-10, 45), (-55, 12), .06), ((2, 57), (-50, 10), .10), ((-60, 38), (-74, 14), .06), ((-30, 40), (-65, 11), .05), ((-9, 36), (-45, 9), .04))):
             h_ = track(fr, glow, c, a, b, u * (0.8 + 0.03 * i), USC, cv_, 2, 0); on_screen(*h_) and shipicon(fr, *h_, 20 if V else 18, (255, 220, 195), -1)
-        pt(BRUX, 'BRUSSELS: "WE WON"', 'b' if V else 'r', BL, P - 4, fade_in(t, W_('n61', 'won', 0.2), 0.3) * (1 - fade_in(t, W_('n61', 'Nobody', 0.35), 0.3)))
+        pt(BRUX, 'BRUSSELS: "WE WON"', 'b', BL, P - 4, fade_in(t, W_('n61', 'won', 0.2), 0.3) * (1 - fade_in(t, W_('n61', 'Nobody', 0.35), 0.3)))
     if sid == 'poll':
         x, y = scr(*NUUK, c); pt(NUUK, 'NUUK', 'l' if not V else 'b', AMBER, P)
 
@@ -1269,13 +1269,13 @@ def overlays(fr, t, sid, c):
         if not V: ns(NOTE_68, S('n15') - 0.2)
     if sid == 'white': bt('REMEMBER', 'THE ICE', S('n15') + 0.15, S('ch4') - 0.05)
     if sid == 'jan26': bt('JANUARY 2026', 'THIS IS REAL', S('n16') + 0.4, S('n17') - 0.05); ns(NOTE_26 if not V else NOTE_26[1:], S('n18') - 0.2)
-    if sid == 'runways': bt('EXPLOSIVES', 'AND BLOOD', W_('n18', 'Explosives', 0.45), S('n19') - 0.05); bt('ALLY', 'AGAINST ALLY', S('n19') + 0.5, S('n20') - 0.05); (not V) and ns(NOTE_DR, S('n20') - 0.2)
+    if sid == 'runways': bt('EXPLOSIVES', 'AND BLOOD', W_('n18', 'Explosives', 0.45), S('n19') - 0.05, 880 if V else None); bt('ALLY', 'AGAINST ALLY', S('n19') + 0.5, S('n20') - 0.05, 880 if V else None); (not V) and ns(NOTE_DR, S('n20') - 0.2)
     if sid == 'deal26':
         bt('21 JANUARY', 'NO FORCE', S('n20') + 0.4, W_('n20', 'September', 0.4) - 0.05); bt('A DEAL', 'NO END DATE', W_('n20', 'September', 0.4) + 0.1, S('n21') - 0.05); (not V) and ns(NOTE_DEAL, S('n21') - 0.2)
     if sid == 'poll26': polldots(fr, t, _win(t, S('n21') + 0.8, S('n22') - 0.02)); bt('THIS CHAPTER', 'IS NOT INVENTED', S('n22') + 0.4, S('ch5') - 0.05)
     if sid == 'stadium': stadium(fr, t, _win(t, W_('n23', 'Fifty-seven', 0.5) - 0.3, S('n24') - 0.02), ease((t - W_('n23', 'Fifty-seven', 0.5) + 0.3) / 3.0)); bt('1 DECEMBER 2035', 'GREENLAND VOTES', S('n23') + 0.8, W_('n23', 'Fifty-seven', 0.5) - 0.4)
     if sid == 'vote':
-        bt('1982', '53% LEFT EUROPE', W_('n24', 'nineteen' if False else '1982', 0.35), S('n25') - 0.05); bt('2 DAYS LATE', 'STORM. POLAR BEAR.', W_('n25', 'late', 0.6), S('n26') - 0.05)
+        bt('1982', '53% VOTE TO LEAVE' if not V else '53%: LEAVE', W_('n24', 'nineteen' if False else '1982', 0.35), S('n25') - 0.05); bt('2 DAYS LATE', 'STORM. POLAR BEAR.', W_('n25', 'late', 0.6), S('n26') - 0.05)
         counter(fr, t, _win(t, S('n26') - 0.05, S('tv1a') - 0.4), 'INDEPENDENCE · YES', int(61 * ease((t - S('n26') + 0.2) / 1.8)), 100, 'PERCENT OF THE VOTE', (225, 70, 62))
     if sid == 'party':
         k = _win(t, S('n28') - 0.05, S('ch6') - 0.05); bt('ONE NIGHT', 'OF AGREEMENT', S('n28') + 0.1, S('ch6') - 0.05, None if not V else 600)
@@ -1296,10 +1296,10 @@ def overlays(fr, t, sid, c):
     if sid == 'count4': dist_tag(fr, t, _win(t, S('n47') - 0.1, S('ch9') - 0.05), dist(t))
     if sid == 'voice': dist_tag(fr, t, _win(t, S('n48') + 0.1, S('n49') + 1.0), dist(t)); bt('ONE LANGUAGE', 'TWO WARSHIPS', W_('n49', 'Greenlandic', 0.35), S('av2') - 0.3)
     if sid == 'lie':
-        dist_tag(fr, t, _win(t, S('n50') - 0.1, T_ICE - 0.05) + _win(t, S('n53') - 0.1, S('n54') - 0.05), dist(t)); bt('"BIG ICE"', '"STOP THE ENGINES"', T_ICE, S('n52') - 0.05); bt('RADAR: NOTHING', 'BUT WHO TAKES THE RISK?' if not V else 'WHO TAKES THE RISK?', S('n52') + 0.3, S('n53') - 0.1)
+        dist_tag(fr, t, _win(t, S('n50') - 0.1, T_ICE - 0.05) + _win(t, S('n53') - 0.1, S('n54') - 0.05), dist(t)); bt('"BIG ICE"', '"STOP THE ENGINES"', T_ICE, S('n52') - 0.05, None if V else 170); bt('RADAR: NOTHING', 'BUT WHO TAKES THE RISK?' if not V else 'WHO TAKES THE RISK?', S('n52') + 0.3, S('n53') - 0.1, None if V else 170)
     if sid == 'berg': bt('ONE LIE', 'STOPPED A WAR', W_('n54', 'stopped', 0.7), S('ch10') - 0.05)
     if sid == 'xmas': bt('CHRISTMAS EVE', 'STILL FACE TO FACE', W_('n55', 'Christmas', 0.35), S('n56') - 0.05, ya); bt('FISH FOR BOTH', 'NOTHING IS SIGNED', W_('n56', 'fish', 0.2), S('n57') - 0.05, ya)
-    if sid == 'moscow2': bt('400 METRES', 'FROM THE END', W_('n57', 'Four', 0.4), S('n58') - 0.05)
+    if sid == 'moscow2': bt('400 METRES', 'FROM THE END', W_('n57', 'Four', 0.4), S('n58') - 0.05, None if V else 560)
     if sid == 'order': msgcard(fr, t, _win(t, S('n58') + 1.2, S('n60') - 0.05))
     if sid == 'last': bt('NOBODY', 'HAS WON', W_('n61', 'Nobody', 0.35), W_('n61', 'Taiwan', 0.96) - 0.6); bt('TAIWAN', 'EVERY SHIP', W_('n61', 'Taiwan', 0.96) - 0.1, S('n62') - 0.02)
     if sid == 'poll':
@@ -1405,8 +1405,8 @@ PARTS = {
     2: (S('n10') - 0.2, S('ch4') - 0.3, 'AMERICA TRIED TO BUY GREENLAND. WITH GOLD'),
     3: (S('n16') - 0.2, S('ch5') - 0.3, 'THE WAR BETWEEN ALLIES THAT ALMOST HAPPENED'),
     4: (S('n29') - 0.2, S('ch7') - 0.3, 'ONE MILLION DOLLARS FOR EVERY PERSON'),
-    5: (S('n41') - 0.2, S('ch9') - 0.3, 'EUROPE AND AMERICA AIM AT EACH OTHER'),
-    6: (S('n48') - 0.2, TOTAL, 'THE LIE THAT STOPPED A WAR'),
+    5: (S('n47') - 0.3, S('ch10') - 0.3, 'THE LIE THAT STOPPED A WAR'),
+    6: (S('n55') - 0.2, TOTAL, 'CHRISTMAS EVE, 90 METRES APART'),
 }
 
 
