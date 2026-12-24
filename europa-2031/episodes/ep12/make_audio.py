@@ -295,7 +295,7 @@ add(alarm(2.6), S('n45') + 0.1, 0.04); add(boom(2.2, 72, 27, 0.4), word_at('n45'
 k = S('n46') + 0.3
 while k < S('lt1'): add(tick(), k, 0.25); k += 0.5
 for w_, f in (('Eight', .05), ('Six', .45), ('Four', .75)): add(boom(2.0, 80, 27, 0.5), word_at('n47', w_, f), 0.6)
-add(engine(T_STOP - S('n47') + 0.6), S('n47'), 0.30); add(wind(S('n54') - S('n48'), 420), S('n48'), 0.22); add(static(0.25), S('n48') + 0.1, 0.2)
+add(engine(T_STOP - S("n47") + 0.6), S("n47"), 0.20); add(wind(S('n54') - S('n48'), 420), S('n48'), 0.22); add(static(0.25), S('n48') + 0.1, 0.2)
 for q in range(4): add(tick(), S('n50') + 1.2 + 1.0 * q, 0.5)
 add(boom(2.6, 65, 25, 0.6), T_ICE, 0.6); add(horn(87, 2.6), S('n52') - 0.2, 0.12)
 k = S('n52') + 0.3
@@ -331,7 +331,7 @@ v = np.zeros(N); v[:min(len(voice), N)] = voice[:N]
 venv = np.convolve(np.abs(v), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
 duck = 1 - 0.5 * np.clip(venv / 0.08, 0, 1)
 music = bed * duck
-mix = v * 1.0 + music * 0.9 + sfx * 0.55
+mix = v * 1.0 + music * 0.9 + sfx * 0.55 * (1 - 0.42 * np.clip(venv / 0.08, 0, 1))      # effects step back under a voice
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)
 mix = mix / np.max(np.abs(mix)) * 0.95
 fade = np.minimum(1, (N - np.arange(N)) / (0.8 * SR))
