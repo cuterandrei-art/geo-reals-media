@@ -65,7 +65,7 @@ def undersea(t, kind='eu', y=0.52, x=0.5, ang=0.0, size=0.62, ping_=0.0, torp=No
     """a submarine seen from the side. torp = 0..1: a torpedo comes from the left behind; far = 0..1: a second boat in the dark; white = 0..1: the flash"""
     fr = art('deep', _deep).copy()
     if dark != 1.0: fr = (fr.astype(np.float32) * dark).clip(0, 255).astype(np.uint8)
-    glow = np.zeros_like(fr); _motes(fr, t, 190 if V else 240); k = size * W / 1300 * (1.42 if V else 1.0); cx, cy = W * x, H * y + 5 * math.sin(t * 0.8)
+    glow = np.zeros_like(fr); _motes(fr, t, 190 if V else 240); k = size * W / 1300 * (1.25 if V else 1.0); cx, cy = W * x, H * y + 5 * math.sin(t * 0.8)
     if far is not None and far > 0:
         s = _rot_spr(art('sub_ru', lambda: _sub('ru')), 0, k * 0.42); blit(fr, s, int(W * (0.17 if not V else 0.20)), int(H * (0.70 if not V else 0.655)), 0.62 * far, 'cm')
     if antenna > 0:                                          # surface line and mast
@@ -155,7 +155,7 @@ def whitesea(t, u, snow=0.6, ship=0.0, push=0.0):
     if u is not None and u > 0:
         cx = W // 2; R = (400 if V else 520); f = max(0.0, 1 - u / 0.9); up = ease(u / 1.3); dn = ease((u - 2.6) / 3.2); hh = (430 if V else 400) * up * (1 - 0.94 * dn); rng = np.random.default_rng(3); wd = R * (0.55 + 0.45 * up + 0.35 * dn)
         m = np.zeros((H // 2, W // 2), np.float32); xs = np.linspace(-1, 1, 60); q = [(cx + wd * a, NHY + 26 - hh * (1 - abs(a) ** 2.3) * (1 + 0.05 * math.sin(a * 23 + t * 3))) for a in xs] + [(cx + wd, NHY + 34), (cx - wd, NHY + 34)]; cv2.fillPoly(m, [(np.array(q) / 2).astype(np.int32)], 1.0, cv2.LINE_AA)
-        n_ = cv2.resize(art('spray', lambda: np.random.default_rng(6).random((26, 150)).astype(np.float32)), (W // 2, H // 2), interpolation=cv2.INTER_CUBIC); m = cv2.GaussianBlur(m, (0, 0), 5) * (0.70 + 0.30 * np.roll(n_, int(-t * 26), 0)); m = cv2.resize(m, (W, H))[..., None]; m[NHY + 40:] *= 0.6
+        n_ = cv2.resize(art('spray', lambda: (lambda q: np.concatenate([q, q[::-1]]))(np.random.default_rng(6).random((13, 150)).astype(np.float32))), (W // 2, H // 2), interpolation=cv2.INTER_CUBIC); m = cv2.GaussianBlur(m, (0, 0), 5) * (0.70 + 0.30 * np.roll(n_, int(-t * 26), 0)); m = cv2.resize(m, (W, H))[..., None]; m[NHY + 40:] *= 0.6
         fr = (fr.astype(np.float32) * (1 - 0.95 * m) + np.array([228, 238, 246], np.float32) * m).clip(0, 255).astype(np.uint8)
         for i in range(260): a = rng.normal() * 0.5; v = rng.random(); y = NHY - hh * (0.4 + 0.9 * v) + 60 * dn * v; x = cx + wd * a * (1 + 0.3 * v); cv2.circle(fr, (int(x), int(min(y, NHY + 20))), 1 + int(3 * rng.random()), tuple(int(c * (0.9 - 0.7 * dn)) for c in (215, 228, 238)), -1, cv2.LINE_AA)
         cv2.ellipse(fr, (cx, NHY + 34), (int(min(W, 120 + 230 * u)), int(8 + 13 * u)), 0, 0, 360, tuple(int(c * max(0.25, 1 - u / 9)) for c in (180, 200, 216)), 4, cv2.LINE_AA)

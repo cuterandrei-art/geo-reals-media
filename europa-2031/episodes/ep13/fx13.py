@@ -50,7 +50,7 @@ def track(fr, glow, c, a, b, u, col, curv=0.14, wd=3, head=7, seg=9):
     if head: dot(fr, glow, *pth[m - 1], head, col, 0.8)
     return pth[m - 1]
 # ------------------------------------------------------------------ frame
-FACTOR = {'strait': 0.55, 'kinmen': 0.45, 'plan58': 0.32, 'matsu': 0.5, 'silent': 0.45, 'chips': 0.4, 'fleetin': 0.42, 'nineteen': 0.45, 'lopnur': 0.6, 'tally': 0.3, 'sentence': 0.45, 'dark': 0.6, 'deal': 0.5, 'barents': 0.6,
+FACTOR = {'strait': 0.55, 'kinmen': 0.20, 'plan58': 0.32, 'matsu': 0.5, 'silent': 0.45, 'chips': 0.4, 'fleetin': 0.42, 'nineteen': 0.45, 'lopnur': 0.6, 'tally': 0.3, 'sentence': 0.45, 'dark': 0.6, 'deal': 0.5, 'barents': 0.6,
           'cuba62': 0.35, 'coral57': 0.3, 'trace': 0.6, 'room': 0.26, 'novaya': 0.5, 'seven': 0.5, 'poll': 0.55}
 FEDS = ('barents', 'trace', 'room', 'novaya', 'seven', 'poll')
 REALS = ('kinmen', 'plan58', 'knives', 'cuba62', 'b59', 'coral57')
@@ -90,13 +90,14 @@ def drawn(t, sid):
     if sid == 'valve': return city(t, 0.02 + 1.03 * ease((t - T_VALVE - 0.2) / 5.0), p)
     if sid == 'pier': return pier(t, ease((t - S('n32')) / max(5, S('ro1') - S('n32'))), 0.0, 0.5, p)
     if sid == 'antenna':
-        u = ease((t - W_('n37', 'up,', 0.4)) / 5.0); return undersea(t, y=(0.66 if not V else 0.60) - (0.245 if not V else 0.10) * u, ang=4.0 * math.sin(math.pi * u), antenna=max(0.001, ease((t - S('n37') - 9.0) / 2.0)) if u > 0.05 else 0.001, tx=fade_in(t, W_('n37', 'They', 0.93), 0.4), dark=0.9, push=p)
+        u = ease((t - W_('n37', 'up,', 0.4)) / 5.0); return undersea(t, y=(0.66 if not V else 0.60) - (0.245 if not V else 0.10) * u, ang=4.0 * math.sin(math.pi * u), antenna=max(0.001, ease((t - S('n37') - 7.0) / 2.0)) if u > 0.05 else 0.001, tx=fade_in(t, W_('n37', 'They', 0.93), 0.4), dark=0.9, push=p)
     if sid == 'b59':
         u = ease((t - W_('n40', 'comes', 0.55)) / 3.5); return undersea(t, '62', y=(0.62 if not V else 0.56) - 0.14 * u, ang=5.0 * math.sin(math.pi * u), charges=1 if t < W_('n40', 'calms', 0.3) else 0, dark=0.8 + 0.3 * u, push=p)
     if sid == 'nobody': return undersea(t, 'ru', x=0.5, y=0.54, dark=0.55, push=p)
     if sid == 'hunt':
         u = ease((t - W_('n43', 'going', 0.6)) / 3.0); w_ = max(0.0, (t - T_FLASH) / 1.0); run = (t - S('il2') + 0.6) / max(6, T_FLASH - S('il2') + 0.6)
-        return undersea(t, x=0.60 if not V else 0.57, y=0.46 + 0.05 * u, ang=-3.5 * math.sin(math.pi * u), far=fade_in(t, T_TUBE - 0.3, 1.2), torp=min(1, 0.02 + 0.97 * run) if t > S('il2') - 0.6 else None, ping_=0.0, dark=0.72, white=min(1.2, w_), push=p)
+        im = undersea(t, x=0.60 if not V else 0.57, y=0.46 + 0.05 * u, ang=-3.5 * math.sin(math.pi * u), far=fade_in(t, T_TUBE - 0.3, 1.2), torp=min(1, 0.02 + 0.97 * run) if t > S('il2') - 0.6 else None, ping_=0.0, dark=0.72, white=min(1.2, w_), push=p); z = ease((t - T_FLASH - 0.75) / 0.8)
+        return (im.astype(np.float32) * (1 - z) + np.array([6, 9, 16], np.float32) * z).astype(np.uint8) if z > 0 else im
     if sid == 'surface': return whitesea(t, t - T_DOME, 0.6, push=p)
     if sid == 'answer': return whitesea(t, t - T_ANSW, 0.25, push=p)
     if sid == 'pier2': return pier(t, ease((t - W_('n55', 'writes', 0.88)) / 2.5), 1.0 if t < W_('n55', 'sits', 0.78) else 0.0, 1.0, p)
@@ -204,7 +205,7 @@ def scene_fx(fr, glow, sid, t, c):
         for i, p in enumerate(PLA[:n]): x, y = scr(p[0] + 0.12 * math.sin(t * 0.4 + i), p[1] + 0.10 * math.cos(t * 0.5 + i * 2), c); shipicon(fr, x, y, 12 if not V else 13, WHT if i % 3 == 0 else (255, 130, 110), 1 if i % 2 else -1)
         k = fade_in(t, W_('n14', 'closing', 0.7), 0.8)
         if k > 0: x, y = scr(121.0, 23.7, c); r = km_px(23.7, c) * 330; cv2.circle(fr, (int(x), int(y)), int(r), tuple(int(v * k) for v in RD), 4, cv2.LINE_AA); cv2.circle(glow, (int(x), int(y)), int(r), tuple(int(v * k * .5) for v in RD), 7, cv2.LINE_AA)
-    if sid == 'chips': pt((121.0, 24.78), 'CHIP FACTORIES', 'l' if not V else 'b', TWC, P - 2)
+    if sid == 'chips' and not V: pt((120.95, 24.78), 'TAIWAN', 'b', TWC, P - 2)
     if sid == 'fleetin':
         pt((121.0, 23.7), 'TAIWAN', 'l' if not V else 'b', TWC, P - 2); u0 = S('n18')
         for i, p in enumerate(PLA[:46]): x, y = scr(*p, c); cv2.circle(fr, (int(x), int(y)), 4, (255, 130, 110), -1, cv2.LINE_AA)
@@ -248,7 +249,7 @@ def scene_fx(fr, glow, sid, t, c):
             x, y = pt(CALY, 'CALYPSO', 't', EUC, P); subicon(fr, x, y, 22, (205, 225, 255)); pulse(fr, x, y, t, (90, 210, 230), 150, 3); k = fade_in(t, W_('n36', 'Eleven', 0.45), 0.5)
             if t > W_('n36', 'engines', 0.2):
                 for p, i in ROUTES[:11]:
-                    ta = W_('n36', 'engines', 0.2) if i == 0 else W_('n36', 'Eleven', 0.45) + 0.12 * i; u = ease((t - ta) / 9.0) * (0.72 + 0.03 * (i % 4))
+                    ta = W_('n36', 'engines', 0.2) if i == 0 else W_('n36', 'Eleven', 0.45) + 0.12 * i; u = ease((t - ta) / 5.5) * (0.72 + 0.03 * (i % 4))
                     if t > ta: h_ = track(fr, glow, c, (KOLA[0] + 0.3 * (i % 3), KOLA[1] + 0.3), p, u + 0.04, RD, 0.10 + 0.018 * i, 2, 0, 8); subicon(fr, *h_, 15, (255, 140, 120)); cv2.circle(glow, tuple(map(int, h_)), 14, (130, 30, 20), -1, cv2.LINE_AA)
             q = scr(4.0, 70.0, c); k = fade_in(t, W_('n36', 'empty', 0.93), 0.3); k > 0 and on_screen(*q) and blit(fr, text_spr('EMPTY OCEAN', 'osw', 44, (160, 180, 210), 600, track=6), int(q[0]), int(q[1]), k, 'cm')
         else:

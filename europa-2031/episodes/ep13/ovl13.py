@@ -17,7 +17,7 @@ def tally(fr, t, a):
     for i, (fl, nm, v, _) in enumerate(TESTS):
         k = fade_in(t, T[i] - 0.2, 0.3) * a; yy = y + 84 + i * rh; col = GOLD if i < 6 else RED_
         if k <= 0: continue
-        if fl: blit(fr, flag(fl, 34), x + 22, yy + 4, k)
+        if fl: blit(fr, flag(fl, 30), x + 20, yy + 6, k)
         blit(fr, text_spr(nm, 'mono', 22, (215, 220, 228), 500), x + 90, yy + 4, k); u = ease((t - T[i]) / 1.2); bw = (w - 250) * v / 1030 * u; rect(fr, x + 90, yy + 38, x + 90 + max(4, bw), yy + 56, col, k); blit(fr, text_spr(fmt(v * u), 'osw', 42, (255, 255, 255), 700), x + w - 24, yy + 6, k, 'rt')
     blit(fr, text_spr('SOURCE: ARMS CONTROL ASSOCIATION', 'mono', 16, (150, 158, 172), 500), x + 24, y + h - 30, a)
 
@@ -25,7 +25,7 @@ def tally(fr, t, a):
 def chip(fr, t, a, u):
     """a wafer of 100 chips: 90 are made in Taiwan"""
     if a <= 0: return
-    w, h = (820, 860) if V else (720, 760); x, y = panel(fr, w, h, a, TWC, "WORLD'S MOST ADVANCED CHIPS", None); s = (w - 60) / 10; n = 90 * u
+    w, h = (690, 730) if V else (720, 760); x, y = panel(fr, w, h, a, TWC, "WORLD'S MOST ADVANCED CHIPS", None); s = (w - 60) / 10; n = 90 * u
     for i in range(100):
         r, q = divmod(i, 10); X, Y = x + 30 + q * s, y + 84 + r * s * 0.86; on = i < n; col = (60, 190, 140) if on else (52, 58, 74); rect(fr, X, Y, X + s - 8, Y + s * 0.86 - 8, col, a * (0.9 if on else 0.8)); on and rect(fr, X + s * .28, Y + s * .22, X + s * .60, Y + s * .52, (190, 250, 225), a * (0.5 + 0.4 * math.sin(t * 3 + i)))
     blit(fr, text_spr(f'~{int(n)}%', 'osw', 72, (255, 255, 255), 700), x + 30, y + h - 104, a, 'lt'); blit(fr, text_spr('MADE IN TAIWAN · REAL', 'mono', 24, (190, 240, 215), 500), x + 230, y + h - 62, a)
@@ -42,21 +42,21 @@ def waterfall(fr, t, a, n):
     """sonar picture: every bright line is an engine"""
     if a <= 0: return
     w, h = (1000, 420) if V else (640, 470); x, y = panel(fr, w, h, a, (90, 210, 230), 'SONAR · CALYPSO', 'SIMULATED'); gh, gw = (h - 100) // 4, (w - 40) // 4; r = np.random.default_rng(int(t * 12)); base = art('wf%d' % gw, lambda: np.random.default_rng(1).random((400, gw)).astype(np.float32)); o = int(t * 14) % 300; im = np.roll(base, o, 0)[:gh] * 0.34; xs = np.arange(gw)
-    for i in range(int(math.ceil(n))): k = min(1, n - i); c0 = gw * ((0.10 + 0.083 * i * 1.0) % 1.0); yy = np.arange(gh); cen = c0 + 5 * np.sin((yy + t * 14) * 0.03 + i); im += k * 0.9 * np.exp(-((xs[None] - cen[:, None]) / 1.3) ** 2)
-    im = im.clip(0, 1)[..., None] * np.array([90, 235, 190], np.float32); im = cv2.resize(im.astype(np.uint8), (w - 40, h - 100), interpolation=cv2.INTER_LINEAR); blit(fr, np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]), x + 20, y + 70, a); blit(fr, text_spr(f'ENGINES: {int(math.ceil(n))}', 'mono', 24, (255, 255, 255), 500), x + 24, y + h - 66 + 34 - 6, a)
+    for i in range(min(11, int(math.ceil(n)))): k = min(1, n - i); c0 = gw * ((0.10 + 0.083 * i * 1.0) % 1.0); yy = np.arange(gh); cen = c0 + 5 * np.sin((yy + t * 14) * 0.03 + i); im += k * 0.9 * np.exp(-((xs[None] - cen[:, None]) / 1.3) ** 2)
+    im = im.clip(0, 1)[..., None] * np.array([90, 235, 190], np.float32); im = cv2.resize(im.astype(np.uint8), (w - 40, h - 100), interpolation=cv2.INTER_LINEAR); blit(fr, np.dstack([im, np.full(im.shape[:2], 255, np.uint8)]), x + 20, y + 70, a); blit(fr, text_spr(f'ENGINES: {min(11, int(math.ceil(n)))}', 'mono', 24, (255, 255, 255), 500), x + 24, y + h - 66 + 34 - 6, a)
 
 
 def letter(fr, t, a, words, T0, dt, n_=60, y=None, foot='CANNOT BE ANSWERED'):
     if a <= 0: return
-    w, h = (900, 400) if V else (700, 380); x, y = (W - w) // 2 if V else W - w - 60, y or (500 if V else 215); rect(fr, x + 12, y + 12, x + w + 12, y + h + 12, (0, 0, 0), 0.5 * a); rect(fr, x, y, x + w, y + h, (240, 236, 226), a); k = int(np.clip((t - T0) / dt, 0, 1) * len(words.split()) + 0.001); s = ' '.join(words.split()[:k])
-    blit(fr, text_spr('FAMILY MESSAGE · MAX 60 WORDS', 'mono', 22, (110, 110, 116), 500), x + 34, y + 24, a)
-    for i, l_ in enumerate(wrap(s, 'mont', 46, w - 80)[:4]): blit(fr, text_spr(l_, 'mont', 46, (30, 32, 44), 700), x + 34, y + 76 + i * 60, a)
+    w, h = (900, 320) if V else (440, 440); x, y = (W - w) // 2 if V else W - w - 26, y or (492 if V else 215); fz = 46 if V else 36; rect(fr, x + 12, y + 12, x + w + 12, y + h + 12, (0, 0, 0), 0.5 * a); rect(fr, x, y, x + w, y + h, (240, 236, 226), a); k = int(np.clip((t - T0) / dt, 0, 1) * len(words.split()) + 0.001); s = ' '.join(words.split()[:k])
+    blit(fr, text_spr('FAMILY MESSAGE · MAX 60 WORDS', 'mono', 22 if V else 19, (110, 110, 116), 500), x + 34, y + 24, a)
+    for i, l_ in enumerate(wrap(s, 'mont', fz, w - 80)[:5]): blit(fr, text_spr(l_, 'mont', fz, (30, 32, 44), 700), x + 34, y + 76 + i * int(fz * 1.3), a)
     blit(fr, text_spr(f'{k} / {n_}', 'osw', 40, (200, 40, 36), 700), x + w - 34, y + h - 66, a, 'rt'); blit(fr, text_spr(foot, 'mono', 20, (110, 110, 116), 500), x + 34, y + h - 48, a)
 
 
 def vote2(fr, t, a, yes, no, ty):
     if a <= 0: return
-    w, h = (1000, 330) if V else (760, 300); x, y = panel(fr, w, h, a, VBLUE, 'ONE BOMB FOR ONE SUBMARINE?', '21 VOTES · SIMULATED'); y_, n_ = (int(sum(t >= ty + d + 0.07 * i for i in range(m))) for d, m in ((0, yes), (0.5, no)))
+    w, h = (1000, 330) if V else (760, 300); x, y = panel(fr, w, h, a, VBLUE, 'ONE BOMB FOR ONE SUBMARINE?', '21 VOTES'); y_, n_ = (int(sum(t >= ty + d + 0.07 * i for i in range(m))) for d, m in ((0, yes), (0.5, no)))
     for j, (v, l_, c_) in enumerate(((y_, 'YES', (110, 225, 145)), (n_, 'NO', (255, 96, 76)))): X = x + w * (0.27 + 0.46 * j); blit(fr, text_spr(str(v), 'osw', 150, c_, 700), X, y + 62, a, 'ct'); blit(fr, text_spr(l_, 'osw', 38, (255, 255, 255), 600), X, y + h - 62, a, 'ct')
 
 
@@ -93,10 +93,10 @@ def overlays(fr, t, sid, c):
     if sid == 'knives': bt('400,000', 'KITCHEN KNIVES', W_('n10', 'four', 0.6), S('ch3') - 0.05, ya)
     if sid == 'matsu': bt('FEBRUARY 2023', 'TWO CABLES ARE CUT', W_('n11', 'cables', 0.25), W_('n11', 'Taiwan', 0.65)); bt('50 DAYS', '20 MINUTES PER TEXT', S('n12') + 0.2, S('n13') - 0.05); (not V) and ns(NOTE_MT, S('n13') - 0.2)
     if sid == 'silent':
-        bt('100+ SHIPS', 'NO NAME', W_('n13', 'hundred', 0.35), S('n14') - 0.05); bt('A REHEARSAL?', 'CLOSE THE ISLAND', W_('n14', 'rehearsal', 0.35), S('n15') - 0.05); (not V) and ns(NOTE_SI, S('n15') - 0.2)
+        bt('100+ SHIPS', 'NO NAME', W_('n13', 'hundred', 0.35), S('n14') - 0.05, None if V else 640); bt('A REHEARSAL?', 'CLOSE THE ISLAND', W_('n14', 'rehearsal', 0.35), S('n15') - 0.05, None if V else 640); (not V) and ns(NOTE_SI, S('n15') - 0.2)
     if sid == 'chips': chip(fr, t, _win(t, W_('n15', 'Because', 0.15), S('ch4') - 0.05), ease((t - W_('n15', 'ninety', 0.3) + 0.3) / 1.8)); (not V) and bt('YOUR PHONE', 'AND THIS VOICE', W_('n15', 'phone', 0.75), S('ch4') - 0.05)
     if sid == 'night7': gasdays(fr, t, _win(t, W_('n16', 'number', 0.55), S('n17') - 0.05), 11 - int(7 * ease((t - W_('n16', 'number', 0.55)) / 1.6)), None if V else 150); bt('2 HOURS OF POWER', 'A DAY', W_('n17', 'two', 0.5), W_('n17', 'Germany', 0.75) - 0.1, ya); bt('GERMANY', '3 CAR FACTORIES STOP' if not V else 'FACTORIES STOP', W_('n17', 'Germany', 0.75), S('tv1a') - 0.4, ya)
-    if sid == 'fleetin' and not wall: bt('THE FLEET', 'IS COMING', S('n18') + 0.2, W_('n18', 'gas', 0.72) - 0.1); bt('ONE GAS SHIP', 'TWO WARSHIPS', W_('n18', 'gas', 0.72), S('n19') - 0.05)
+    if sid == 'fleetin' and not wall: bt('THE FLEET', 'IS COMING', S('n18') + 0.2, W_('n18', 'gas', 0.72) - 0.1, None if V else 640); bt('ONE GAS SHIP', 'TWO WARSHIPS', W_('n18', 'gas', 0.72), S('n19') - 0.05, None if V else 640)
     if sid == 'nineteen': bt('ONE CARD', 'NOT PLAYED SINCE 1996', W_('n19', 'card', 0.5), S('ch5') - 0.05)
     if sid == 'lopnur':
         seismo(fr, t, _win(t, S('n20') + 0.2, S('n21') - 0.05), T_TEST, 'SEISMIC STATION', 'SIMULATED'); bt('NUCLEAR TEST', 'CHINA', W_('n21', 'nuclear', 0.25), W_('n21', 'last', 0.45) + 0.2); bt('THE LAST ONE', '29 JULY 1996', W_('n21', 'last', 0.45) + 0.3, S('n22') - 0.05); (not V) and ns(NOTE_LN, S('n22') - 0.2)
@@ -117,7 +117,7 @@ def overlays(fr, t, sid, c):
     if sid == 'nobody': bt('HE SAYS NO', 'NOBODY LISTENS', W_('n42', 'He', 0.6), S('ch9') - 0.05, ya)
     if sid == 'hunt':
         bt('11 POSITIONS', 'SENT', W_('n43', 'Eleven', 0.3), W_('n43', 'going', 0.6), ya); bt('ONE TORPEDO', 'NOT TWO', S('n44') + 0.3, W_('n44', 'You', 0.6), ya); bt('ONE', 'IS ENOUGH', W_('n44', 'enough', 0.93) - 0.5, S('n45') + 0.6, ya)
-        letter(fr, t, _win(t, W_('n45', 'paper', 0.62), T_FLASH + 0.1), 'The crane is fixed. The cat is fat. Come home.', -5, 1, y=1000 - 460 if V else 640)
+        letter(fr, t, _win(t, W_('n45', 'paper', 0.62), T_FLASH + 0.1), 'The crane is fixed. The cat is fat. Come home.', -5, 1, y=540 if V else 600)
     if sid == 'surface': bt('61 PEOPLE', '04:19', W_('n46', 'Sixty-one', 0.88), S('ru1') - 0.3, ya)
     if sid == 'trace': bt('WATER HAS', 'A MEMORY', S('n47') + 0.2, W_('n47', 'Swedish', 0.3)); bt('NOT AN ACCIDENT', 'A NUCLEAR BOMB', W_('n47', 'small', 0.7), S('ch10') - 0.05)
     if sid == 'room':
@@ -126,7 +126,7 @@ def overlays(fr, t, sid, c):
             nm = _win(t, W_('n50', 'reads', 0.18), T_KEY2 - 0.2); keyroom(fr, t, _win(t, S('n50') - 0.05, S('n52') - 0.05) * (1 - (nm if V else 0)), (T_KEY1, T_KEY2, T_KEY3), (DONE,) * 3, None, locks=True, focus=True); names(fr, t, nm, W_('n50', 'reads', 0.18)) if V else names13(fr, t, nm, W_('n50', 'reads', 0.18))
     if sid == 'answer': bt('25 JANUARY', '14:00', S('n52') + 0.3, T_ANSW + 0.2, ya); bt('73 PEOPLE', 'ONE HOUR FROM HOME', W_('n52', 'seventy-three', 0.6), W_('n52', 'Somebody', 0.75), ya); bt('SOMEBODY WROTE', 'TO THEM, TOO', W_('n52', 'Somebody', 0.75) + 0.1, S('n53') - 0.05, ya)
     if sid == 'novaya': seismo(fr, t, _win(t, S('n53') + 0.1, W_('n53', '1990', 0.55)), T_NZ, 'SEISMIC STATION', 'SIMULATED', 1.25); bt('100 TIMES', 'BIGGER', W_('n53', 'hundred', 0.6), W_('n53', 'America', 0.85) - 0.1); bt('AMERICA', 'WILL TEST AGAIN', W_('n53', 'America', 0.85), S('n54') - 0.05)
-    if sid == 'seven': bt('3', 'THREE WEEKS AGO', S('n54') + 0.3, W_('n54', 'Now,', 0.45) - 0.05, None if not V else 520); bt('7', 'NOW', W_('n54', 'seven', 0.55), S('n55') - 0.05, None if not V else 520)
+    if sid == 'seven': bt('3', 'THREE WEEKS AGO', S('n54') + 0.3, W_('n54', 'Now,', 0.45) - 0.05, None if not V else 860); bt('7', 'NOW', W_('n54', 'seven', 0.55), S('n55') - 0.05, None if not V else 860)
     if sid == 'pier2': letter(fr, t, _win(t, W_('n55', 'writes', 0.88), S('n56') - 0.02), 'Ilinca, it is Dad. Can anybody hear me?', S('ro2'), max(1.5, LN['ro2']['dur']), foot='NOT DELIVERED')
     if sid == 'poll':
         act = max([i for i, w in enumerate(['One:', 'Two:', 'Three:']) if t >= W_('n56', w, 0.50 + 0.15 * i)], default=-1)
