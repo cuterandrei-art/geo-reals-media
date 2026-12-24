@@ -12,7 +12,7 @@ EU_A, EU_B = cam(kmv(18.0, 14.5), 50.5, kmv(3500, 3300)), cam(kmv(16.5, 13.5), 5
 IN_A, IN_B = cam(kmv(24.0, 23.0), 52.3, kmv(3000, 2700)), cam(kmv(22.5, 22.0), 52.0, kmv(2650, 2400))
 EAST_A, EAST_B = cam(kmv(26.5, 26.0), 55.2, kmv(1700, 1400)), cam(kmv(26.0, 25.6), 55.1, kmv(1500, 1250))
 LUX_A, LUX_B = cam(kmv(6.9, 6.17), kmv(49.66, 49.55), kmv(230, 190)), cam(kmv(6.7, 6.17), kmv(49.65, 49.57), kmv(180, 150))
-SEA_A, SEA_B = cam(kmv(30.4, 29.9), 43.95, kmv(420, 330)), cam(kmv(30.1, 29.85), 43.95, kmv(350, 280))
+SEA_A, SEA_B = cam(kmv(30.4, 29.65), 43.95, kmv(420, 330)), cam(kmv(30.1, 29.62), 43.95, kmv(350, 285))
 SCENES = [
     dict(id='open', t0=0.0, t1=S('c0a'), a=cam(kmv(7.0, 6.17), 49.7, kmv(420, 330)), b=cam(kmv(6.8, 6.17), 49.68, kmv(360, 290))),
     dict(id='incoming', t0=S('c0a'), t1=S('title'), a=IN_A, b=IN_B),
@@ -54,9 +54,9 @@ _CH = [('ch1', [('andoya', 'n1', cam(kmv(19.0, 16.5), kmv(68.6, 68.5), kmv(1500,
                 ('ghost', 'n58', IN_A, IN_B),
                 ('answer', 'le1', cam(kmv(24.0, 23.0), 53.5, kmv(3400, 3000)), cam(kmv(26.0, 25.0), 54.0, kmv(3100, 2700)))]),
        ('ch10', [('shield', 'n61', SEA_A, SEA_B),
-                 ('subs', 'n63', SEA_B, cam(kmv(30.0, 29.85), 43.95, kmv(300, 240))),
+                 ('subs', 'n63', SEA_B, cam(kmv(30.0, 29.62), 43.95, kmv(300, 255))),
                  ('vil2', 'n66', cam(kmv(25.6, 25.28), 54.68, kmv(150, 125)), cam(kmv(25.5, 25.28), 54.685, kmv(125, 105))),
-                 ('phone', 'n67', cam(kmv(-12.0, -18.0), kmv(57.0, 58.5), kmv(5600, 4600)), cam(kmv(-16.0, -21.0), kmv(58.0, 59.5), kmv(5100, 4200))),
+                 ('phone', 'n67', cam(kmv(-12.0, -22.0), kmv(57.0, 55.5), kmv(5600, 5300)), cam(kmv(-16.0, -24.0), kmv(58.0, 56.5), kmv(5100, 5000))),
                  ('poll', 'n68', EU_B, EU_A)])]
 for k, (ch, subs) in enumerate(_CH):
     nxt = _CH[k + 1][0] if k + 1 < len(_CH) else None

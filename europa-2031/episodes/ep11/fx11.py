@@ -268,7 +268,7 @@ def scene_fx(fr, glow, sid, t, c):
         k = W_('n3', 'ten', 0.85); u = 0.35 + 0.5 * ease((t - S('n3')) / 9); pth = bez(a, b, -0.25, 90); m = max(2, int(89 * u))
         dashed(fr, [tuple(w) for w in pth[::3]], (150, 70, 60), 2, 8); cv2.polylines(fr, [np.round(pth[:m]).astype(np.int32)], False, (255, 120, 100), 3, cv2.LINE_AA); dot(fr, glow, *pth[m - 1], 8, (255, 220, 200))
     if sid == 'wait95':
-        a, b = scr(*ANDOYA, c), scr(17.0, 77.4, c); pth = bez(a, b, 0.12, 90); u = 0.25 + 0.75 * ease((t - S('n5')) / max(1, W_('n5', 'falls', 0.85) - S('n5') + 0.5)); m = max(2, int(89 * u))
+        a, b = scr(*ANDOYA, c), scr(17.0, 75.3 if not V else 76.0, c); pth = bez(a, b, 0.12, 90); u = 0.25 + 0.75 * ease((t - S('n5')) / max(1, W_('n5', 'falls', 0.85) - S('n5') + 0.5)); m = max(2, int(89 * u))
         dashed(fr, [tuple(w) for w in pth[:m:3]], (255, 220, 150), 3, 8); dot(fr, glow, *pth[m - 1], 8, (255, 240, 210)); pt(ANDOYA, 'ANDØYA', 'b', BL, P - 4)
         k = W_('n5', 'sea', 0.95)
         if t > k: pulse(fr, b[0], b[1], t, (150, 200, 255), 120, 3); pin(fr, b[0], b[1], 'IT FALLS INTO THE SEA', P - 4, 'r' if not V else 'b', color=BL, alpha=fade_in(t, k, 0.3))
@@ -295,7 +295,7 @@ def scene_fx(fr, glow, sid, t, c):
             for i in range(3): dashed(fr, [tuple(w) for w in bez(tri[i], tri[(i + 1) % 3], 0.12, 40)], tuple(int(v * k * (1 - 0.7 * q)) for v in AMBER), 3, 9)
         if q > 0: x_mark(fr, tri[0][0], tri[0][1], 34, RED_, 9)
     if sid == 'ship64':
-        rt_ = [(-30.0, 38.0), (-9.8, 36.0), (-5.6, 35.95), (3.0, 38.2), (9.5, 38.0), (14.0, 39.6)]; u = 0.25 + 0.7 * ease((t - S('n13')) / (S('n15') - S('n13'))); q = [scr(*path_pt(rt_, u * s / 50), c) for s in range(51)]
+        rt_ = [(-13.5, 38.0), (-9.8, 36.0), (-5.6, 35.95), (3.0, 38.2), (9.5, 38.0), (14.0, 39.6)]; u = 0.10 + 0.85 * ease((t - S('n13')) / (S('n15') - S('n13'))); q = [scr(*path_pt(rt_, u * s / 50), c) for s in range(51)]
         dashed(fr, [tuple(w) for w in q], (150, 190, 255), 2, 9); x, y = q[-1]; shipicon(fr, x, y, 30 if V else 26, (235, 240, 250)); pulse(fr, x, y, t, BL, 120); pin(fr, x, y + 20, 'USS CLAUDE V. RICKETTS' if not V else 'ONE SHIP, 7 NATIONS', P - 4, 'b', color=BL)
     if sid == 'door68': x, y = pt((-20.0, 46.0) if not V else (-4.0, 46.5), 'WASHINGTON SAYS', 'b', (225, 230, 240), P - 4, 0)
     if sid == 'paris':
@@ -396,7 +396,7 @@ def scene_fx(fr, glow, sid, t, c):
         b = scr(*BRUX, c); k = fade_in(t, W_('n67', 'Greenland', 0.95) - 0.1, 0.3); x, y = scr(*NUUK, c); pulse(fr, b[0], b[1], t, AMBER, 110, 3); pt(BRUX, 'BRUSSELS', 'b', BL, P - 2)
         t0 = W_('n67', 'phone', 0.45); u = ease((t - t0) / 3.0); pth = bez((x, y), b, -0.14, 90); m = int(89 * u)
         if m > 1: dashed(fr, [tuple(w) for w in pth[:m:2]], (255, 214, 120), 3, 10)
-        if k > 0: pin(fr, x, y, 'NUUK · GREENLAND', P, 'b' if V else 'r', color=AMBER, alpha=k); pulse(fr, x, y, t, AMBER, 150, 3)
+        if k > 0: pin(fr, x, y, 'NUUK · GREENLAND', P, 'r', color=AMBER, alpha=k); pulse(fr, x, y, t, AMBER, 150, 3)
 
 
 _XG = {f['properties']['ADM0_A3']: shape(f['geometry']) for f in json.load(open(os.path.join(A, 'ne_10m_admin_0_countries.geojson')))['features'] if f['properties']['ADM0_A3'] in ('UKR', 'GRL', 'USA', 'CAN', 'MEX')}
@@ -443,15 +443,15 @@ def keyglyph(fr, x, y, s, ang, col, a=1.0):
 KEYS3 = [('KEY 1', 'LENA', 'A SOLDIER'), ('KEY 2', 'THE JUDGE', 'NAPLES'), ('KEY 3', 'RŪTA', 'A CIVILIAN')]
 
 
-def keyroom(fr, t, a, turn, shown=(0, 0, 0), timer=None, focus=False):
+def keyroom(fr, t, a, turn, shown=(0, 0, 0), timer=None, focus=False, locks=False):
     """three locks; a key turns by 90 degrees and its lamp becomes green"""
     if a <= 0: return
-    w, h = (1000, 560) if V else (840, 520); x, y = panel(fr, w, h, a, RED_ if timer is not None else VBLUE, 'THREE KEYS' if timer is None else 'KEY ROOM', 'ALL 3 MUST TURN' if timer is None else None)
+    w, h = (1000, 590) if V else (840, 545); x, y = panel(fr, w, h, a, RED_ if timer is not None else VBLUE, 'THREE KEYS' if timer is None else 'KEY ROOM', 'ALL 3 MUST TURN' if timer is None else None)
     if timer is not None:
         s = int(math.ceil(timer)); blit(fr, text_spr(f'{s // 60}:{s % 60:02d}', 'osw', 84, RED_ if s <= 60 else (255, 255, 255), 700), x + w - 26, y + 4, a, 'rt'); blit(fr, text_spr('IMPACT IN', 'mono', 20, (190, 196, 206), 500), x + w - (225 if s < 600 else 260), y + 46, a, 'rt')
     r = 92 if V else 82
     for i, (n, who, wt) in enumerate(KEYS3):
-        k = fade_in(t, shown[i], 0.35) * a; cx_, cy_ = int(x + w * (i + 0.5) / 3), y + (258 if V else 240)
+        kn = fade_in(t, shown[i], 0.35) * a; k = a if locks else kn; cx_, cy_ = int(x + w * (i + 0.5) / 3), y + (290 if V else 268)
         if k <= 0: continue
         u = ease((t - turn[i]) / 0.55); on = u > 0.9; third = timer is not None and not on; bl = 0.55 + 0.45 * math.sin(t * 7)
         lamp = (90, 225, 130) if on else (tuple(int(v * bl) for v in (255, 70, 56)) if third else (92, 100, 116))
@@ -460,8 +460,9 @@ def keyroom(fr, t, a, turn, shown=(0, 0, 0), timer=None, focus=False):
         cv2.addWeighted(ov, k, fr, 1 - k, 0, fr)
         sh = 2.5 * math.sin(t * 31) if (third and focus and i == 2) else 0
         keyglyph(fr, cx_ + sh, cy_, r * 0.88, math.pi / 2 * u, (255, 214, 110) if not on else (150, 240, 175), k)
-        blit(fr, text_spr(n, 'mono', 22, lamp if on or third else (170, 178, 192), 500), cx_, y + (92 if V else 82), k, 'ct')
-        blit(fr, text_spr(who, 'osw', 44 if V else 40, (255, 255, 255), 700), cx_, y + h - 150, k, 'ct'); blit(fr, text_spr(wt, 'mono', 22, (180, 188, 200), 500), cx_, y + h - 84, k, 'ct')
+        blit(fr, text_spr(n, 'mono', 22, lamp if on or third else (170, 178, 192), 500), cx_, y + (128 if V else 116), k, 'ct')
+        blit(fr, text_spr(who, 'osw', 44 if V else 40, (255, 255, 255), 700), cx_, y + h - 150, kn, 'ct'); blit(fr, text_spr(wt, 'mono', 22, (180, 188, 200), 500), cx_, y + h - 84, kn, 'ct')
+        if locks and kn < a: blit(fr, text_spr('?', 'osw', 60, (150, 158, 172), 700), cx_, y + h - 160, a - kn, 'ct')
 
 
 def scope(fr, t, a):
@@ -581,8 +582,8 @@ def overlays(fr, t, sid, c):
         if V: ns(NOTE_95, S('n5') - 0.15)
         else: bt('10 MINUTES', 'TO RUSSIA', W_('n3', 'ten', 0.85), S('n4') + 0.3); big_title(fr, 'THE BRIEFCASE', 'OPENED', _win(t, W_('n4', 'briefcase', 0.7), S('n5') - 0.05), yb)
     if sid == 'wait95':
-        bt('4 MINUTES', 'NO ORDER COMES', S('n5') + 0.3, S('n6') - 0.05)
-        bt('A MACHINE', 'CAN SHOW A FAKE WAR', W_('n6', 'machine', 0.5), S('ch2') - 0.05)
+        bt('4 MINUTES', 'NO ORDER COMES', S('n5') + 0.3, S('n6') - 0.05, 900 if V else None)
+        bt('A MACHINE', 'CAN SHOW A FAKE WAR', W_('n6', 'machine', 0.5), S('ch2') - 0.05, 900 if V else None)
     if sid == 'trains': bt('3 TRAINS', '4 MINUTES AWAY', S('n7') + 2.2, S('n8') - 0.05)
     if sid == 'call':
         videocall(fr, t, S('n8') + 0.2, W_('n10', 'missiles', 0.5) if V else S('n11') - 0.05)
@@ -591,16 +592,17 @@ def overlays(fr, t, sid, c):
         bt('ONE PRESIDENT?', 'ALONE?', W_('n11', 'president', 0.2), W_('n11', 'machine', 0.35) - 0.1)
         bt('A MACHINE?', 'NOBODY AGREES', W_('n11', 'machine', 0.35), W_('n11', 'strange', 0.65))
         bt('SOMEBODY TRIED', 'BEFORE', W_('n11', 'strange', 0.65) + 0.1, S('ch3') - 0.05)
-    if sid == 'fig': bt('A SECRET DEAL', 'PARIS · BONN · ROME', W_('n12', 'secretly', 0.62), W_('n12', 'few', 0.8)); bt('STOPPED', 'AFTER A FEW MONTHS', W_('n12', 'few', 0.8) + 0.1, S('n13') - 0.05)
+    if sid == 'fig': bt('1957', '12 YEARS AFTER THE WAR' if not V else 'AFTER THE WAR', S('n12') + 1.6, W_('n12', 'France', 0.45) - 0.05); bt('A SECRET DEAL', 'PARIS · BONN · ROME', W_('n12', 'secretly', 0.62), W_('n12', 'few', 0.8)); bt('STOPPED', 'AFTER A FEW MONTHS', W_('n12', 'few', 0.8) + 0.1, S('n13') - 0.05)
     if sid == 'ship64':
+        bt('1964', 'ONE WARSHIP', S('n13') + 0.5, W_('n13', 'sailors', 0.45) - 0.05)
         flagrow(fr, t, _win(t, W_('n13', 'sailors', 0.45), S('n15') - 0.05), 'ONE CREW, 7 COUNTRIES', 'REAL · 1964', ['us', 'de', 'it', 'gr', 'gb', 'nl', 'tr'], lambda i: W_('n13', 'seven', 0.5) + 0.12 * i)
         if not V: bt('IT WORKED', 'NEVER BUILT', W_('n14', 'success', 0.75), S('n15') - 0.05)
     if sid == 'door68':
         paper(fr, t, '1968', 'US ANSWER TO ITS ALLIES · REAL', ['The treaty "would not bar succession by a new federated European state"', '"to the nuclear status of one of its former components"'], [S('n16') + 0.4, W_('n16', 'inherit', 0.6)], S('n16') - 0.1, S('n17') - 0.4, 'ONE CONDITION', W_('n16', 'condition', 0.8))
-        bt('A SMALL DOOR', 'LEFT OPEN', W_('n15', 'small', 0.8), S('n16') - 0.05)
+        bt('1968', 'THE NUCLEAR TREATY', S('n15') + 0.5, W_('n15', 'small', 0.8) - 0.6); bt('A SMALL DOOR', 'LEFT OPEN', W_('n15', 'small', 0.8) - 0.5, S('n16') - 0.05)
     if sid == 'now':
         k = ease((t - W_('n17', 'Now', 0.85)) / 1.1); doorway(fr, t, _win(t, S('n17') + 0.1, S('ch4') - 0.05), k)
-        if not V: bt('65 YEARS', 'NOBODY FITS', S('n17') + 0.4, W_('n17', 'Now', 0.85)); bt('NOW', 'THERE IS A COUNTRY', W_('n17', 'Now', 0.85) + 0.1, S('ch4') - 0.05)
+        if not V: bt('65 YEARS', 'NOBODY COULD USE IT', S('n17') + 0.4, W_('n17', 'Now', 0.85)); bt('NOW', 'THERE IS A COUNTRY', W_('n17', 'Now', 0.85) + 0.1, S('ch4') - 0.05)
     if sid == 'paris': bt('300,000 PEOPLE', '"THE BOMB IS FRENCH"', S('n19') + 0.2, S('cl1') - 0.3); bt('ONE CONDITION', 'NOBODY ALONE', S('cl1') + 0.2, S('tv1a') - 0.4)
     if sid == 'warsaw': bt('THE POLISH CLOCK', 'DEAD', S('n21') + 0.3, W_('n21', 'engineers', 0.5)); bt('BRITAIN', 'A CHAIR IN THE ROOM', S('n22') + 0.3, S('n23') - 0.05)
     if sid == 'share':
@@ -609,7 +611,7 @@ def overlays(fr, t, sid, c):
         if t >= S('n24'): flagrow(fr, t, _win(t, S('n24') + 0.3, W_('n24', 'first', 0.72)), 'EUROPEAN PLANES', 'SIMULATED', ['de', 'pl', 'se'], lambda i: W_('n24', ('German', 'Polish', 'Swedish')[i], 0.25 + 0.1 * i))
     if sid == 'train1': bt('ONE TRAIN', 'GOES HOME', W_('n25', 'leaves', 0.4), W_('n25', 'Two', 0.8)); bt('TWO', 'STAY', W_('n25', 'Two', 0.8) + 0.05, S('ch6') if False else S('ch5') - 0.05)
     if sid == 'lux':
-        keyroom(fr, t, _win(t, S('n27') + 0.2, S('n30') - 0.05), (NEVER,) * 3, (S('n28') + 0.2, W_('n28', 'second', 0.7), S('n29') + 0.2) if t >= S('n28') - 0.2 else (NEVER,) * 3)
+        keyroom(fr, t, _win(t, S('n27') + 0.2, S('n30') - 0.05), (NEVER,) * 3, (S('n28') + 0.2, W_('n28', 'second', 0.7), S('n29') + 0.2) if t >= S('n28') - 0.2 else (NEVER,) * 3, locks=True)
         if not V: bt('3 KEYS', '4 MINUTES', W_('n27', 'Three', 0.5, 1), S('n28') - 0.05); bt('1 KEY MISSING', 'NOTHING FLIES', S('n28') + 0.1, S('n28') + 2.4); bt('11,000', 'VOLUNTEERS', W_('n29', 'Eleven', 0.75), S('n30') - 0.05)
     if sid == 'ruta': bt('RŪTA', 'DID NOT VOLUNTEER', S('n30') + 0.4, S('n31') - 0.05); bt('ONE QUESTION', 'WHY YOU?', S('n31') + 0.3, S('lt1') - 0.3); bt('A BOMB', 'WITH A CONSCIENCE', W_('n32', 'conscience', 0.65) - 0.6, S('ch6') - 0.05)
     if sid == 'poland25': ns(NOTE_POL, S('n34') - 0.2); bt('CHEAP DRONES', 'EXPENSIVE MISSILES', W_('n33', 'missiles', 0.75), S('n34') - 0.05)
@@ -622,7 +624,7 @@ def overlays(fr, t, sid, c):
     if sid == 'swarm':
         k0 = W_('n39', 'stops', 0.6) - 1.0; counter(fr, t, _win(t, W_('n39', 'three', 0.15), S('ch7') - 0.05), 'DRONES STOPPED', int(296 * ease((t - k0) / 2.8)), 300, 'INTERCEPTORS: SMALL, CHEAP, REUSED EVERY NIGHT' if False else 'COST: ABOUT 3 BIG MISSILES', GREEN)
     if sid == 'game25':
-        ns(NOTE_GAME[:1] if t < S('n42') - 0.3 else NOTE_GAME[1:], S('n41') - 0.1 if t < S('n42') - 0.3 else S('n43') - 0.2); bt('A FEW DAYS', 'NOBODY DECIDES', W_('n41', 'few', 0.4), S('n42') - 0.05)
+        ns(NOTE_GAME[:1] if t < S('n42') - 0.3 else NOTE_GAME[1:], S('n41') - 0.1 if t < S('n42') - 0.3 else S('n43') - 0.2); bt('16 EXPERTS', 'ONE WAR GAME', S('n40') + 1.0, S('n40') + 4.9); bt('A FEW DAYS', 'NOBODY DECIDES', W_('n41', 'few', 0.4), S('n42') - 0.05)
     if sid == 'game35':
         runs(fr, t, S('n43') + 0.3, W_('n45', 'Not', 0.75) if V else S('ch8') - 0.05)
         bt('NOT WITH TANKS', 'WITH A MISTAKE', W_('n45', 'Not', 0.75) + (0.1 if V else 0), S('ch8') - 0.05)
@@ -637,12 +639,12 @@ def overlays(fr, t, sid, c):
     if sid == 'norad': ns(NOTE_NORAD, W_('n57', 'six', 0.8) - 0.2); bt('ALMOST 6 MINUTES', 'TO BE SURE', W_('n57', 'six', 0.8), S('n58') - 0.05)
     if sid == 'ghost': bt('A GHOST', 'ALMOST STARTED A WAR' if not V else 'ALMOST A WAR', W_('n58', 'almost', 0.3), S('n59') - 0.05); bt('MEDAL', 'OR PUNISHMENT?', S('n59') + 0.3, S('tv2a') - 0.4)
     if sid == 'answer': bt('MOSCOW LEARNS', 'WITHOUT A SPY', S('n60') + 0.4, S('ru1') - 0.3); keyroom(fr, t, _win(t, S('ru1') + 0.2, S('ch10') - 0.05) if not V else 0, (DONE, DONE, NEVER), (DONE,) * 3, None)
-    if sid == 'shield': bt('60 SHIPS', 'ONE FLAG', W_('n61', 'Sixty', 0.45), W_('n61', 'Moldova', 0.6)); bt('SILENCE', 'THEY LISTEN', W_('n62', 'stop', 0.6), S('n63') - 0.05)
+    if sid == 'shield': bt('BLACK SEA SHIELD' if not V else 'BLACK SEA', 'AN EXERCISE', S('n61') + 0.8, W_('n61', 'Sixty', 0.45) - 0.05); bt('60 SHIPS', 'ONE FLAG', W_('n61', 'Sixty', 0.45), W_('n61', 'Moldova', 0.6)); bt('SILENCE', 'THEY LISTEN', W_('n62', 'stop', 0.6), S('n63') - 0.05)
     if sid == 'subs':
         bt('4 SUBMARINES', 'NOT HIDING', W_('n63', 'Four', 0.4), S('n64') - 0.05)
         for kt in KNOCK:
-            if 0 <= t - kt < 0.5: blit(fr, text_spr('KNOCK', 'osw', 190 if V else 170, (255, 255, 255), 700, stroke=5), W // 2 if V else 420, 560 if V else 330, 1 - (t - kt) / 0.5, 'ct')
-        bt('3 KNOCKS', '3 KEYS', S('n65') + 0.2, S('n66') - 0.05)
+            if 0 <= t - kt < 0.5: blit(fr, text_spr('KNOCK', 'osw', 190 if V else 170, (255, 255, 255), 700, stroke=5), W // 2 if V else 1480, 560 if V else 330, 1 - (t - kt) / 0.5, 'ct')
+        bt('3 KNOCKS', '3 KEYS', S('n65') + 0.2, S('n66') - 0.05, None if V else 640)
     if sid == 'vil2': bt('SHE STILL HAS', 'THE KEY', W_('n66', 'still', 0.5), S('n67') - 0.05)
     if sid == 'phone':
         calllog(fr, t, W_('n67', 'phone', 0.45), S('n68') - 0.05, [(W_('n67', 'phone', 0.45) + 0.2, '23:41', 'UNKNOWN NUMBER' if t < W_('n67', 'Greenland', 0.95) - 0.1 else 'GREENLAND', 'NOBODY PICKS UP', AMBER)])
