@@ -100,7 +100,7 @@ LINES = [
     N("n31", "In the first row, with her bicycle, stands Eszter. She wants the bombs to go. She is only angry that nobody told her.",
       "In the first row, with her bicycle, stands Ester. She wants the bombs to go. She is only angry that nobody told her."),
     ST("es1", "HU2", "What is in the truck?", "Mi van a kocsiban?", "ESZTER · 02:31", "hu", "HU", 0.5),
-    N("n32", "Lena is not allowed to answer. Forty minutes. A baby is crying. A young soldier has his finger on his rifle, and the whole world is watching, live."),
+    N("n32", "Lena is not allowed to answer. For forty minutes, nothing moves. A baby is crying. A young soldier has his finger on his rifle, and the whole world is watching, live."),
     N("n33", "Then Lena does something that is not in the order. She climbs down, and opens the first truck.", gap=0.9),
     ST("le1", "LE", "Nothing. They are all empty.", "Nichts. Sie sind alle leer.", "MAJOR LENA VOGT · 03:11", "de", "DE", 0.5),
     N("n34", "The bombs left on Monday, in the van of a bakery. So they lied to us, says Eszter. It is quiet on the bridge. And by breakfast, leave has gained four points.",

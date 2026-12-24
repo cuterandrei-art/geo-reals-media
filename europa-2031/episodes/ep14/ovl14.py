@@ -73,7 +73,7 @@ def overlays(fr, t, sid, c):
     if sid == 'quebec':
         a = _win(t, S('n36') + 0.1, S('n37') - 0.05); split(fr, t, a, 'LEAVE CANADA?', 'REAL · COUNT SCHEMATIC', 'YES', _qc(t), LEAV, 'NO', EUC, '54,288 VOTES' if t > W_('n36', 'fifty-four', 0.68) else None); bt('30 OCT 1995', '93.5% COME TO VOTE', W_('n35', 'ninety-three', 0.68) - 0.2, S('n36') - 0.05); numbox(fr, t, _win(t, W_('n37', 'eighty-six', 0.06), S('n38') - 0.05), 'REJECTED BALLOTS', 'REAL', '86,501', '54,288 WAS THE DIFFERENCE', AMBER)
     if sid == 'clear': bt('A CLEAR QUESTION', 'A CLEAR MAJORITY', W_('n38', 'clear', 0.45), W_('n38', 'How', 0.70) - 0.05); bt('HOW MUCH', 'IS CLEAR?', W_('n38', 'How', 0.70), S('n39') - 0.05)
-    if sid == 'alberta': split(fr, t, _win(t, W_('n39', 'Start', 0.38), S('ch8') - 0.05), 'STAY IN CANADA?', 'REAL · 19 OCTOBER 2026', 'STAY', 50 + 25 * ease((t - W_('n39', 'Seventy-five', 0.65) + 0.2) / 1.0), EUC, 'START TO LEAVE', LEAV, dec=0)
+    if sid == 'alberta': split(fr, t, _win(t, W_('n39', 'Start', 0.38), S('ch8') - 0.05), 'STAY IN CANADA?', 'REAL · 19 OCTOBER 2026', 'STAY', 50 + 25 * ease((t - W_('n39', 'Seventy-five', 0.65) + 0.2) / 1.0), EUC, 'LEAVE?', LEAV, dec=0)
     if sid == 'day': bt('15 JUNE 2036', '34 DEGREES', W_('n40', 'June', 0.35), S('n41') - 0.05, ya if V else None); bt('ONE LEAVES', 'ONE STAYS', W_('n41', 'One', 0.38) + 0.2, S('n42') - 0.05, ya if V else 640)
     if sid == 'count' and not wall:
         v = leave_pct(t); split(fr, t, _win(t, S('n42') + 0.2, S('tv1a') - 0.4), 'SHOULD HUNGARY LEAVE?', 'SIMULATED', 'LEAVE', v, LEAV, 'STAY', STAY, 'DIFFERENCE: 3,412 VOTES' if t > W_('n43', 'Three', 0.62) else None, 500 if V else 660)
@@ -84,7 +84,7 @@ def overlays(fr, t, sid, c):
     if sid == 'photos': bt('00:00', 'EVERY NEWSPAPER', T_MID + 0.2, W_('n49', 'Thousands', 0.75), 700 if V else 400); bt('HE WANTED', 'TO BE FOUND', W_('n50', 'found', 0.25) - 0.4, W_('n50', 'did', 0.55), 700 if V else 400); bt('NOT THE RESULT', 'THE DOUBT', W_('n50', 'doubt', 0.75) - 0.2, S('ru1') - 0.3, 700 if V else 400)
     if sid == 'boat': bt('STOP', 'SAYS THE COURT', W_('n51', 'stops', 0.38), T_BOAT - 0.6, ya if V else None); bt('WE VOTED', 'WE ARE OUT', W_('n51', 'voted', 0.86) - 0.2, S('n52') - 0.05, 700 if V else None)
     if sid == 'river2': cn('200,000', 'ON EACH SIDE', W_('n52', 'hundred', 0.80), S('n53') - 0.05); cn('A THIEF', 'OR A WITNESS', W_('n53', 'thief', 0.35), T_GM - 0.1)
-    if sid == 'swans': bt('MOSCOW', 'IS SILENT', W_('n54', 'stops', 0.2), T_BALLET - 0.5, 980 if V else 800); bt('EVERY CHANNEL', 'WHITE SWANS', W_('n54', 'White', 0.92), S('n55') - 0.05, 980 if V else 800); (not V) and ns(NOTE_SW, S('n56') - 0.3); bt('EACH TIME', 'HE WAS DEAD', W_('n55', 'Each', 0.78), S('n56') - 0.05, 980 if V else 800)
+    if sid == 'swans': bt('MOSCOW', 'IS SILENT', W_('n54', 'stops', 0.2), T_BALLET - 0.5, 980 if V else 690); bt('EVERY CHANNEL', 'WHITE SWANS', W_('n54', 'White', 0.92), S('n55') - 0.05, 980 if V else 690); (not V) and ns(NOTE_SW, S('n56') - 0.3); bt('EACH TIME', 'HE WAS DEAD', W_('n55', 'Each', 0.78), S('n56') - 0.05, 980 if V else 690)
     if sid == 'poll':
         act = max([i for i, w in enumerate(['One:', 'Two:', 'Three:']) if t >= W_('n56', w, 0.42 + 0.2 * i)], default=-1); board(fr, t, 'IS HUNGARY OUT?', POLL, S('n56') + 0.4, S('end') + (1.4 if PART else 0.1), act=act, accent=AMBER)
     if in_line(t, 'open'): RADIO_TAG = 'ON AIR'; lower_third(fr, t, 'open', 'BUDAPEST MA', 'HU')

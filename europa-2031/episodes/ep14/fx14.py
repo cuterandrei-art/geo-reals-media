@@ -6,6 +6,10 @@ for _f in json.load(open(os.path.join(A, 'ne_10m_admin_0_countries.geojson')))['
     if _g.is_empty: continue
     COUNTRIES[_k] = transform(lambda x, y, z=None: merc(x, y), _g.simplify(0.004, preserve_topology=False))
     if _k not in COUNTRIES_RAW: COUNTRIES_RAW.append(_k)
+# Crimea: Natural Earth draws it with Russia; the internationally recognised border is the Ukrainian one
+from shapely.ops import unary_union as _uu
+_q = [merc(32.2, 46.35), merc(36.75, 44.2)]; _bx = box(min(float(p[0]) for p in _q), min(float(p[1]) for p in _q), max(float(p[0]) for p in _q), max(float(p[1]) for p in _q)); _ps = list(getattr(COUNTRIES['RUS'], 'geoms', [COUNTRIES['RUS']])); _cr = [p for p in _ps if _bx.contains(p.centroid) and _bx.buffer(2).contains(p)]
+if _cr: print('Crimea parts', len(_cr)); COUNTRIES['RUS'] = _uu([p for p in _ps if p not in _cr]); COUNTRIES['UKR'] = _uu([COUNTRIES['UKR'].buffer(0.02)] + [p.buffer(0.02) for p in _cr])
 polys.cache_clear()
 ALL = list(COUNTRIES.keys())
 
@@ -57,7 +61,7 @@ def _adm(fn, want):
     for f in json.load(open(os.path.join(A, fn)))['features']:
         n = f['properties']['name']
         if want(f['properties']):
-            g = shape(f['geometry']); o[n] = [np.c_[merc(np.asarray(p.exterior.coords)[:, 0], np.asarray(p.exterior.coords)[:, 1])] for p in getattr(g, 'geoms', [g]) if p.area > 0.002]
+            g = shape(f['geometry']); o[n] = o.get(n, []) + [np.c_[merc(np.asarray(p.exterior.coords)[:, 0], np.asarray(p.exterior.coords)[:, 1])] for p in getattr(g, 'geoms', [g]) if p.area > 0.002]
     return o
 
 
