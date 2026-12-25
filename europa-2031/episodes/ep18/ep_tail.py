@@ -85,7 +85,7 @@ T_FOUND = W_('n44', 'finds', .52) - .4
 T_OPEN = W_('n44', 'police', .70) - .3
 T_LAUGH2 = S('n45') + .1
 T_BACK = W_('n45', 'calls', .34) - .3
-T_ONEQ = W_('n45', 'one', .92) - .5
+T_ONEQ = W_('n45', 'forty', .78) - .6
 T_SCALE = W_('n46', 'scale', .62, 2) - .1
 T_WALL = W_('n47', 'wall', .40) - .7
 T_HUM = W_('n47', 'humming', .92) - .5
@@ -218,7 +218,7 @@ SCENES = [
     dict(id='title', t0=S('title'), t1=S('ch1'), card=True),
 ]
 F_ = lambda sid, first: (sid, first, FLAT, FLAT)
-_CH = [('ch1', [('moldova', 'n1', cam(kmv(33, 32), kmv(50.5, 50.8), kmv(1900, 1250)), cam(kmv(33, 32), kmv(50.3, 50.6), kmv(1750, 1150))), ('votes', 'n2', cam(kmv(20, 14), kmv(51.5, 51), kmv(4700, 3300)), cam(kmv(20, 14), kmv(51.5, 51), kmv(4400, 3100))), F_('minister', 'n3'), ('find', 'n4', cam(kmv(86, 58), kmv(63.5, 62.0), kmv(5900, 5400)), cam(kmv(84, 56), kmv(64.5, 63.5), kmv(5500, 5000))), ('fjl', 'n5', cam(kmv(50, 47.3), kmv(80.2, 80.2), kmv(1150, 760)), cam(kmv(50, 47.3), kmv(80.4, 80.5), kmv(900, 620))), F_('basew', T_BASE)]),
+_CH = [('ch1', [('moldova', 'n1', cam(kmv(33, 33.2), kmv(50.5, 50.9), kmv(1900, 1950)), cam(kmv(33, 33.2), kmv(50.3, 50.9), kmv(1750, 1850))), ('votes', 'n2', cam(kmv(20, 14), kmv(51.5, 51), kmv(4700, 3300)), cam(kmv(20, 14), kmv(51.5, 51), kmv(4400, 3100))), F_('minister', 'n3'), ('find', 'n4', cam(kmv(84, 58), kmv(69.5, 66.0), kmv(5200, 5200)), cam(kmv(80, 56), kmv(71.0, 68.5), kmv(4800, 4600))), ('fjl', 'n5', cam(kmv(50, 47.3), kmv(80.2, 80.2), kmv(1150, 760)), cam(kmv(50, 47.3), kmv(80.4, 80.5), kmv(900, 620))), F_('basew', T_BASE)]),
        ('ch2', [F_('hut', 'n6'), F_('eat', 'n7'), F_('plane', T_JULY), F_('empty', 'n9')]),
        ('ch3', [('keys', 'n10', LUX_A, LUX_B), F_('jan', 'n11'), F_('chess', T_CHESS), F_('cold', 'n12'), F_('jan2', 'n13'), F_('msgr', S('se1') - .3), F_('office', T_CMD)]),
        ('ch4', [('phones', 'n15', cam(kmv(20, 20), kmv(46, 47), kmv(11800, 11000)), cam(kmv(20, 20), kmv(46, 47), kmv(11200, 10500)))]),
@@ -1964,11 +1964,11 @@ def sat18(t, T0, T1, T2, push=0.0):
         if i >= 148 and t < T2: continue
         k = ease(k); x = bx + (ox + a - bx) * k; y = by + (oy + b - by) * k + 60 * math.sin(k * math.pi) * (q - .5) + 40 * math.sin(k * math.pi); c = (214, 40, 34) if i < 148 else (235, 140, 20); cv2.circle(fr, (int(x), int(y)), 5 if i < 148 else 9, c, -1, cv2.LINE_AA)
         if i >= 148: cv2.circle(fr, (int(x), int(y)), int(18 + 14 * ((t * 1.4) % 1)), c, 3, cv2.LINE_AA)
-    fr = _push(fr, push, .5); m = 60; c = (40, 52, 74); L = 70; q = [(m, H * .13 if V else m + 40), (W - m, H * .13 if V else m + 40), (m, H - (H * .30 if V else m + 40)), (W - m, H - (H * .30 if V else m + 40))]
+    fr = _push(fr, push, .5); m = 60; c = (40, 52, 74); L = 70; q = [(m, H * .13 if V else m + 40), (W - m, H * .13 if V else m + 40), (m, H - (H * .335 if V else m + 40)), (W - m, H - (H * .335 if V else m + 40))]
     [(cv2.line(fr, (int(a), int(b)), (int(a + dx * L), int(b)), c, 4), cv2.line(fr, (int(a), int(b)), (int(a), int(b + dy * L)), c, 4)) for (a, b), dx, dy in zip(q, (1, -1, 1, -1), (1, 1, -1, -1))]; return fr
 
 
-def satp(): return ((W * .24, H * .50), (W * .64, H * .74)) if not V else ((W * .30, H * .585), (W * .74, H * .43))
+def satp(): return ((W * .24, H * .50), (W * .64, H * .74)) if not V else ((W * .28, H * .565), (W * .74, H * .475))
 
 
 def _sat():
@@ -1995,7 +1995,7 @@ def old18(t, kind='look', push=0.0, T=0.0):
                 n = (22, 17, 12)[row] if not V else (13, 10, 7)[row]
                 for i in range(n): x = W * (.04 + .94 * (i + .5 * (row % 2)) / n) + 16 * r.normal(); q = r.random(); d = sw if q < .72 else -sw; p = PARK[(i * 3 + row) % 5]; (row == 0 and x < W * .42) or stander(fr, x, gy + H * yy, z, p, d, mul(p, .74), mul(p, .5), arm=(38, -268) if q > .86 else None)
         else:
-            for x, k, d in ((.42, 'komm', 1), (.80, 'semyon', -1)) if not V else ((.23, 'komm', 1), (.79, 'semyon', -1)): bust(fr, k, W * x, H * (.99 if not V else .665), H * (.78 if not V else .34), d)
+            for x, k, d in ((.42, 'komm', 1), (.80, 'semyon', -1)) if not V else ((.23, 'komm', 1), (.79, 'semyon', -1)): bust(fr, k, W * x, H * (.99 if not V else .665), H * (.78 if not V else .285), d)
     if kind in ('bears', 'run'):
         cv2.rectangle(fr, (0, gy - 4), (W, gy + 30), (92, 130, 168), -1); [cv2.ellipse(fr, (int((W * r.random())), int(gy + 14)), (int(30 + 90 * r.random()), 9), 0, 0, 360, (236, 242, 248), -1, cv2.LINE_AA) for _ in range(12)]
         k = fade_in(t, T, .4) if kind == 'bears' else 1; run = 1.0 if kind == 'run' else 0.0; X = W * (.42 if not V else .46) + (0 if not run else (t - T) * 150); y = gy + H * (.20 if not V else .115); z = 1.5 if not V else 1.02; ph = t * (3 if not run else 14); X += 14 * (t - T) if not run else 0; bear(fr, X, y, z, 1, ph, run=run, up=0 if run else .5 + .5 * math.sin(t * .8))
@@ -2029,7 +2029,7 @@ def old18(t, kind='look', push=0.0, T=0.0):
 
 # ---- rooms with a desk
 def _room(wall, floor, win, snow=False):
-    im = grad(H, W, wall, mul(wall, .72)); ty = gyo(.80, .635); x0, y0, x1, y1 = (int(W * .60), int(H * .20), int(W * .92), int(H * .58)) if not V else (int(W * .56), int(H * .355), int(W * .94), int(H * .515)); im[y0:y1, x0:x1] = grad(y1 - y0, x1 - x0, *win)
+    im = grad(H, W, wall, mul(wall, .72)); ty = gyo(.80, .635); x0, y0, x1, y1 = (int(W * .60), int(H * .20), int(W * .92), int(H * .58)) if not V else (int(W * .56), int(H * .39), int(W * .94), int(H * .52)); im[y0:y1, x0:x1] = grad(y1 - y0, x1 - x0, *win)
     if snow: cv2.rectangle(im, (x0, int(y1 - (y1 - y0) * .30)), (x1, y1), (236, 242, 248), -1)
     else: r = np.random.default_rng(5); [pg(im, [(-26, 0), (26, 0), (0, -90 - 60 * r.random())], mul((40, 74, 56), .8 + .4 * r.random()), x0 + (x1 - x0) * (i + .5) / 9, y1, .95 if not V else .8) for i in range(9)]
     cv2.rectangle(im, (x0, y0), (x1, y1), (222, 216, 204), 14); cv2.line(im, ((x0 + x1) // 2, y0), ((x0 + x1) // 2, y1), (222, 216, 204), 9); cv2.rectangle(im, (0, ty), (W, H), floor, -1); cv2.rectangle(im, (0, ty), (W, ty + 12), mul(floor, 1.4), -1); return im
@@ -2050,18 +2050,18 @@ def board3(fr, x, y, s, r_=5):
 
 def desk18(t, kind, push=0.0, T=0.0):
     """janis = Latvia, green window; mic / cold / msg / win = Semyon's weather room, white window; office = the commander"""
-    jan = kind.startswith('janis'); off = kind.startswith('office'); fr = (art('rmJ', lambda: _room((92, 104, 98), (96, 70, 52), ((150, 196, 226), (226, 226, 200)))) if jan else art('rmO', lambda: _room((128, 122, 108), (84, 58, 42), ((206, 222, 238), (236, 242, 248)), True)) if off else art('rmS', lambda: _room((92, 122, 144), (112, 92, 74), ((206, 222, 238), (236, 242, 248)), True))).copy(); glow = np.zeros_like(fr); ty = gyo(.80, .635); s = 1.0 if not V else .74; bh = H * (.70 if not V else .37)
+    jan = kind.startswith('janis'); off = kind.startswith('office'); fr = (art('rmJ', lambda: _room((92, 104, 98), (96, 70, 52), ((150, 196, 226), (226, 226, 200)))) if jan else art('rmO', lambda: _room((128, 122, 108), (84, 58, 42), ((206, 222, 238), (236, 242, 248)), True)) if off else art('rmS', lambda: _room((92, 122, 144), (112, 92, 74), ((206, 222, 238), (236, 242, 248)), True))).copy(); glow = np.zeros_like(fr); ty = gyo(.80, .635); s = 1.0 if not V else .74; bh = H * (.70 if not V else .30)
     if jan:
         bust(fr, 'janis', W * (.45 if not V else .32), ty + 6, bh); radio18(fr, glow, W * (.77 if not V else .71), ty + 34 * s, 1.35 * s, t, 1.0 if kind == 'janis' else fade_in(t, T, .3)); board3(fr, W * (.22 if not V else .46), ty + 120 * s, 1.5 * s)
     elif off:
-        x0, y0 = (W * .12, H * .17) if not V else (W * .10, H * .36); z = 1.0 if not V else .8; pg(fr, [(0, 0), (190, 0), (190, 240), (0, 240)], (150, 120, 70), x0, y0, z); pg(fr, [(12, 12), (178, 12), (178, 228), (12, 228)], (196, 190, 176), x0, y0, z)     # an empty frame: no portrait
+        x0, y0 = (W * .12, H * .17) if not V else (W * .10, H * .39); z = 1.0 if not V else .8; pg(fr, [(0, 0), (190, 0), (190, 240), (0, 240)], (150, 120, 70), x0, y0, z); pg(fr, [(12, 12), (178, 12), (178, 228), (12, 228)], (196, 190, 176), x0, y0, z)     # an empty frame: no portrait
         bust(fr, 'komm', W * (.44 if not V else .34), ty + 6, bh); X, Y = W * (.66 if not V else .66), ty + 44 * s; z = .62 * s; c = (196, 34, 30); lift = fade_in(t, T, .4) if kind == 'office' else 0; pg(fr, [(-170, 0), (170, 0), (118, -124), (-118, -124)], c, X, Y, z); ci(fr, 0, -56, 47, (236, 232, 222), X, Y, z); hy = Y - 130 * lift * z; pg(fr, [(-176, -138), (-126, -168), (126, -168), (176, -138), (170, -196), (-170, -196)], mul(c, 1.08), X, hy, z)
         if kind == 'office2': u = fade_in(t, T, .8); bust(fr, 'semyon', W * (.86 if not V else .88) + (1 - u) * W * .3, ty + 6, bh * .96, -1); pg(fr, [(-110, 30), (110, 24), (120, -2), (-100, 4)], (238, 236, 228), W * (.53 if not V else .47), ty + 60 * s, s); [li(fr, (-86, 18 - 7 * j), (60, 14 - 7 * j), (120, 120, 126), 3, W * (.53 if not V else .47), ty + 60 * s, s) for j in range(3)]
     else:
         X = W * (.44 if not V else .33); talk = 7 * abs(math.sin(t * 9)) if kind == 'mic' else 0; bust(fr, 'semyon', X, ty + 6 - talk, bh); mic18(fr, W * (.655 if not V else .60), ty + 34 * s, 1.35 * s); radio18(fr, glow, W * (.84 if not V else .82), ty + 44 * s, 1.0 * s, t, 1.0 if kind in ('msg', 'mic') else .2); board3(fr, W * (.17 if not V else .22), ty + 130 * s, 1.35 * s)
         if kind == 'mic': [cv2.ellipse(fr, (int(W * (.52 if not V else .54)), int(ty - 290 * s)), (int((60 + 44 * q) * s), int((60 + 44 * q) * s)), 0, 130, 230, mul((255, 236, 180), .4 + .6 * abs(math.sin(t * 7 - q))), 6, cv2.LINE_AA) for q in range(3)] if False else None
         if kind == 'cold':
-            x0, y0 = (W * .64, H * .24) if not V else (W * .60, H * .375); z = 1.0 if not V else .72; q = int((t - T) / .8) % 5
+            x0, y0 = (W * .64, H * .24) if not V else (W * .60, H * .395); z = 1.0 if not V else .72; q = int((t - T) / .8) % 5
             pg(fr, [(0, 0), (500, 0), (500, 330), (0, 330)], (36, 74, 60), x0, y0, z); blit(fr, text_spr('ПОГОДА · WEATHER', 'osw', int(38 * z), (236, 240, 230), 600), x0 + 250 * z, y0 + 14 * z, 1, 'ct')
             for i, d_ in enumerate(('MON', 'TUE', 'WED', 'THU', 'FRI')): i <= max(q, 0 if t - T < 4 else 5) and (blit(fr, text_spr(d_, 'mono', int(26 * z), (200, 220, 206), 500), x0 + 40 * z, y0 + (76 + 48 * i) * z), blit(fr, text_spr('COLD', 'hand', int(50 * z), (250, 252, 246), 700), x0 + 250 * z, y0 + (62 + 48 * i) * z))
     return _push(fin(fr, glow, 7), push, .55)
@@ -2069,7 +2069,7 @@ def desk18(t, kind, push=0.0, T=0.0):
 
 def chess18(t, T_MOVE, push=0.0, big=''):
     """the board from above: white opened with the pawn to d4; the black knight answers on f6"""
-    fr = grad(H, W, (62, 48, 40), (34, 26, 24)); n = 744 if not V else 860; q = n // 8; x0, y0 = (int(W * .55), 226) if not V else ((W - n) // 2, 690); glow = np.zeros_like(fr); cv2.rectangle(fr, (x0 - 26, y0 - 26), (x0 + n + 26, y0 + n + 26), (92, 62, 42), -1); [cv2.rectangle(fr, (x0 + i * q, y0 + j * q), (x0 + i * q + q, y0 + j * q + q), (226, 204, 168) if (i + j) % 2 == 0 else (150, 104, 70), -1) for i in range(8) for j in range(8)]
+    fr = grad(H, W, (62, 48, 40), (34, 26, 24)); n = 744 if not V else 536; q = n // 8; x0, y0 = (int(W * .55), 226) if not V else ((W - n) // 2, 744); glow = np.zeros_like(fr); cv2.rectangle(fr, (x0 - 26, y0 - 26), (x0 + n + 26, y0 + n + 26), (92, 62, 42), -1); [cv2.rectangle(fr, (x0 + i * q, y0 + j * q), (x0 + i * q + q, y0 + j * q + q), (226, 204, 168) if (i + j) % 2 == 0 else (150, 104, 70), -1) for i in range(8) for j in range(8)]
     gl = lambda ch, w: art(f'cg{ch}{w}{n}', lambda: _glyph(ch, q, w)); R = '♜♞♝♛♚♝♞♜'
     u = ease((t - T_MOVE) / .9); k = fade_in(t, T_MOVE, .2)
     for i in range(8):
@@ -2084,7 +2084,7 @@ def _glyph(ch, q, white):
 
 def minister18(t, push=0.0):
     """a meeting room: Moldova is on the big screen"""
-    fr = grad(H, W, (24, 32, 54), (14, 18, 32)); glow = np.zeros_like(fr); w, h = (1000, 600) if not V else (900, 590); X, Y = (W - w) // 2 + (260 if not V else 0), int(H * (.18 if not V else .365)); sc = grad(h, w, (92, 90, 92), (56, 54, 58)); r = np.random.default_rng(5)
+    fr = grad(H, W, (24, 32, 54), (14, 18, 32)); glow = np.zeros_like(fr); w, h = (1000, 600) if not V else (860, 520); X, Y = (W - w) // 2 + (260 if not V else 0), int(H * (.18 if not V else .39)); sc = grad(h, w, (92, 90, 92), (56, 54, 58)); r = np.random.default_rng(5)
     q_ = art('mnB', lambda: cv2.resize(art('Bminister', None), (int(h * .92 * .75), int(h * .92)), interpolation=cv2.INTER_AREA)); hh, ww = q_.shape[:2]; a = q_[..., 3:4].astype(np.float32) / 255; ox = w // 2 - int(ww * .47); reg = sc[h - hh:, ox:ox + ww]; sc[h - hh:, ox:ox + ww] = (reg * (1 - a) + q_[..., :3] * a).astype(np.uint8)
     for i in range(70): x = (w * r.random() + 20 * math.sin(t * .5 + i)) % w; y = (h * r.random() + t * (20 + 34 * r.random())) % h; cv2.circle(sc, (int(x), int(y)), 1 + int(3 * r.random()), (186, 182, 178), -1, cv2.LINE_AA)
     cv2.rectangle(sc, (0, h - 54), (w, h), (12, 16, 28), -1); blit_(sc, text_spr('CHIȘINĂU · LIVE', 'mono', 28, (230, 234, 240), 500), w // 2, h - 46); sc[::3] = (sc[::3] * .9).astype(np.uint8); fr[Y:Y + h, X:X + w] = sc; cv2.rectangle(fr, (X, Y), (X + w, Y + h), (90, 104, 136), 8); cv2.rectangle(glow, (X, Y), (X + w, Y + h), (40, 44, 60), 40); gy = gyo(.98, .775)
@@ -2119,7 +2119,7 @@ def st44(t, kind, push=0.0, T=0.0):
 def game83(t, kind, push=0.0, T=0.0):
     fr = grad(H, W, (44, 50, 54), (22, 26, 30)); glow = np.zeros_like(fr); s = 1.0 if not V else .72
     if kind == 'report':
-        x0, y0, w, h = (int(W * .55), 206, 660, 760) if not V else (int(W * .5) - 330, 700, 660, 620); fr[:] = grad(H, W, (74, 60, 48), (44, 36, 30)); cv2.rectangle(fr, (x0 + 14, y0 + 16), (x0 + w + 14, y0 + h + 16), (26, 20, 18), -1); cv2.rectangle(fr, (x0, y0), (x0 + w, y0 + h), (232, 224, 204), -1); blit(fr, text_spr('PROUD PROPHET', 'mono', 50, (40, 38, 40), 500), x0 + 40, y0 + 46); blit(fr, text_spr('JUNE 1983', 'mono', 30, (90, 84, 80), 500), x0 + 40, y0 + 116); r = np.random.default_rng(7)
+        x0, y0, w, h = (int(W * .55), 206, 660, 760) if not V else (int(W * .5) - 300, 744, 600, 540); fr[:] = grad(H, W, (74, 60, 48), (44, 36, 30)); cv2.rectangle(fr, (x0 + 14, y0 + 16), (x0 + w + 14, y0 + h + 16), (26, 20, 18), -1); cv2.rectangle(fr, (x0, y0), (x0 + w, y0 + h), (232, 224, 204), -1); blit(fr, text_spr('PROUD PROPHET', 'mono', 50, (40, 38, 40), 500), x0 + 40, y0 + 46); blit(fr, text_spr('JUNE 1983', 'mono', 30, (90, 84, 80), 500), x0 + 40, y0 + 116); r = np.random.default_rng(7)
         for j in range((h - 220) // 38): x = x0 + 40; [cv2.rectangle(fr, (int(x + a), y0 + 180 + 38 * j), (int(x + a + b), y0 + 204 + 38 * j), (24, 22, 24) if r.random() < .62 else (176, 168, 152), -1) for a, b in ((0, 150 + 100 * r.random()), (280, 90 + 60 * r.random()), (460, 100))]
         u = min(1, max(0, (t - T) / 2.2)); st = text_spr('SECRET', 'osw', 120, (200, 34, 30), 700); a = 1 - fade_in(t, T + 2.2, .3) * .75; blit(fr, st, x0 + w / 2, y0 + h * .52, a, 'cm'); return _push(fr, push, .5)
     ty = gyo(.60, .53); poly = [(int(W * .06), H), (int(W * .20), ty), (int(W * .80), ty), (int(W * .94), H)] if not V else [(0, int(H * .74)), (int(W * .10), ty), (int(W * .90), ty), (W, int(H * .74))]
@@ -2142,7 +2142,7 @@ def game83(t, kind, push=0.0, T=0.0):
 def quiet18(t, kind, push=0.0, T=0.0):
     s = 1.0 if not V else .78
     if kind == 'phone':
-        fr = grad(H, W, (58, 74, 104), (28, 34, 54)); w, h = (420, 720) if not V else (430, 760); X, Y = (int(W * .66), 246) if not V else (int(W / 2 - w / 2), 690); v = cv2.resize(art('arc', _arctic)[int(H * .25):int(H * .95), int(W * .30):int(W * .30) + int(H * .70 * w / h) if not V else int(W * .8)], (w, h), interpolation=cv2.INTER_AREA); yb = int(h * .70); b_ = (t % 6) * 9; bear(v, w * .56 + b_, yb, .78, 1, t * 3, up=.5 + .5 * math.sin(t)); [bear(v, w * (.20 - .02 * q) + b_ + 34 * q, yb + 50 + 44 * q - 12 * abs(math.sin(t * 5 + q)), .40, 1, t * 5 + q, up=.4) for q in range(3)]; cv2.rectangle(v, (0, h - 74), (w, h), (18, 22, 30), -1); blit_(v, text_spr('FRANZ JOSEF LAND', 'mono', 26, (230, 234, 240), 500), w // 2, h - 56)
+        fr = grad(H, W, (58, 74, 104), (28, 34, 54)); w, h = (420, 720) if not V else (330, 520); X, Y = (int(W * .66), 246) if not V else (int(W / 2 - w / 2), 760); v = cv2.resize(art('arc', _arctic)[int(H * .25):int(H * .95), int(W * .30):int(W * .30) + int(H * .70 * w / h) if not V else int(W * .8)], (w, h), interpolation=cv2.INTER_AREA); yb = int(h * .70); b_ = (t % 6) * 9; bear(v, w * .56 + b_, yb, .78, 1, t * 3, up=.5 + .5 * math.sin(t)); [bear(v, w * (.20 - .02 * q) + b_ + 34 * q, yb + 50 + 44 * q - 12 * abs(math.sin(t * 5 + q)), .40, 1, t * 5 + q, up=.4) for q in range(3)]; cv2.rectangle(v, (0, h - 74), (w, h), (18, 22, 30), -1); blit_(v, text_spr('FRANZ JOSEF LAND', 'mono', 26, (230, 234, 240), 500), w // 2, h - 56)
         cv2.rectangle(fr, (X - 20, Y - 40), (X + w + 20, Y + h + 40), (12, 14, 18), -1); fr[Y:Y + h, X:X + w] = v; li(fr, (X + w - 46, Y + h * .52), (X + w - 46, Y + h * .52 + 1), (255, 255, 255), 1); [cv2.circle(fr, (X + w - 44, int(Y + h * (.50 + .11 * q))), 25, (250, 250, 252), 4, cv2.LINE_AA) for q in range(3)]; pg(fr, [(-12, -4), (0, -14), (12, -4), (0, 14)], (240, 60, 70), X + w - 44, int(Y + h * .50), 1.3); r = np.random.default_rng(1)
         for i in range(9): u = (t * .5 + i / 9) % 1; ci(fr, 0, 0, 13 * (1 - u) + 2, mul((240, 70, 90), 1), X + w - 44 + 26 * math.sin(i * 2 + t * 2), Y + h * .50 - 330 * u)
         return _push(fr, push, .5)
@@ -2155,7 +2155,7 @@ def quiet18(t, kind, push=0.0, T=0.0):
             for d in (-1, 1): c_ = C[(i * 2 + (d > 0)) % 5]; X = x - d * 86 * z; b = 3 * math.sin(t * 2.4 + i + d); li(fr, (-6, -66), (44, -66), (70, 80, 110), 24, X, y, z, d); li(fr, (44, -66), (44, 0), (60, 70, 96), 20, X, y, z, d); pg(fr, [(-26, -58), (-30, -156), (-12, -178), (18, -178), (30, -152), (24, -58)], c_, X, y + b, z, d); li(fr, (8, -160), (52, -112 - 16 * abs(math.sin(t * 1.3 + i))), mul(c_, .8), 14, X, y + b, z, d); ci(fr, 4, -204, 25, SKIN, X, y + b, z, d); pg(fr, [(-24, -194), (-26, -224), (-4, -238), (24, -232), (30, -212), (0, -212), (-12, -186)], ((110, 74, 46), (50, 38, 34), (190, 150, 90))[(i + (d > 0)) % 3], X, y + b, z, d); li(fr, (-34, 0), (-34, -60), (60, 60, 66), 6, X, y, z, d)
             cv2.ellipse(fr, (int(x), int(y - 100 * z)), (int(58 * z), int(12 * z)), 0, 0, 360, (246, 244, 240), -1, cv2.LINE_AA); li(fr, (0, -94), (0, 0), (80, 84, 92), 8, x, y, z); [ci(fr, a, -112, 9, (250, 250, 250), x, y, z) for a in (-20, 22)]
         return _push(light(fr, W * .8, H * (.1 if not V else .3), W * .4, H * .3, (255, 220, 140), .25), push, .55)
-    fr = grad(H, W, (26, 34, 62), (14, 18, 34)); glow = np.zeros_like(fr); gy = gyo(.78, .62); x0, y0, x1, y1 = (int(W * .62), int(H * .16), int(W * .88), int(H * .50)) if not V else (int(W * .56), int(H * .355), int(W * .92), int(H * .48)); fr[y0:y1, x0:x1] = _stars(grad(y1 - y0, x1 - x0, (16, 26, 66), (60, 76, 124)).copy(), 1, 0); cv2.circle(fr, (int(x0 + (x1 - x0) * .7), int(y0 + (y1 - y0) * .3)), 26, (240, 240, 226), -1, cv2.LINE_AA); cv2.rectangle(fr, (x0, y0), (x1, y1), (86, 96, 124), 10); X = W * .42; b = 3 * math.sin(t * 1.4)       # Rūta asleep, the phone beside her
+    fr = grad(H, W, (26, 34, 62), (14, 18, 34)); glow = np.zeros_like(fr); gy = gyo(.78, .62); x0, y0, x1, y1 = (int(W * .62), int(H * .16), int(W * .88), int(H * .50)) if not V else (int(W * .56), int(H * .39), int(W * .92), int(H * .49)); fr[y0:y1, x0:x1] = _stars(grad(y1 - y0, x1 - x0, (16, 26, 66), (60, 76, 124)).copy(), 1, 0); cv2.circle(fr, (int(x0 + (x1 - x0) * .7), int(y0 + (y1 - y0) * .3)), 26, (240, 240, 226), -1, cv2.LINE_AA); cv2.rectangle(fr, (x0, y0), (x1, y1), (86, 96, 124), 10); X = W * .42; b = 3 * math.sin(t * 1.4)       # Rūta asleep, the phone beside her
     pg(fr, [(-420, 60), (420, 60), (420, -30), (-420, -30)], (112, 80, 60), X, gy, s); pg(fr, [(-440, 80), (-400, 80), (-400, -170), (-440, -170)], (134, 96, 70), X, gy, s); pg(fr, [(-390, -30), (-220, -30), (-230, -86), (-380, -86)], (226, 230, 240), X, gy, s); ci(fr, -290, -104, 36, SKIN, X, gy, s); pg(fr, [(-330, -96), (-332, -140), (-290, -152), (-250, -132), (-262, -118), (-306, -116), (-316, -74), (-350, -70)], (150, 96, 56), X, gy, s); pg(fr, [(-236, -30), (-230, -92 + b), (-120, -128 + b), (90, -112 + b), (400, -78), (420, -30)], (92, 116, 176), X, gy, s); X2 = X + 560 * s if not V else X + 470 * s; pg(fr, [(-90, 90), (90, 90), (90, -20), (-90, -20)], (112, 80, 60), X2, gy, s); c = (196, 34, 30); pg(fr, [(-60, -20), (60, -20), (42, -64), (-42, -64)], c, X2, gy, s); pg(fr, [(-66, -66), (-46, -84), (46, -84), (66, -66), (60, -94), (-60, -94)], mul(c, 1.1), X2, gy, s); cv2.rectangle(fr, (0, int(gy + 86 * s)), (W, H), (18, 20, 32), -1); cv2.circle(glow, (int(X2), int(gy - 60 * s)), int(110 * s), mul((120, 24, 18), .5 + .3 * math.sin(t * 2)), -1); return _push(fin(fr, glow, 9), push, .55)
 
 
@@ -2165,7 +2165,7 @@ def cat18(fr, x, y, s, t, d=1, c=(220, 150, 80)):
 
 def kitchen18(t, kind, push=0.0, T=0.0):
     """Mihai at breakfast: eat, stop (the bread stays in the air), count (on the phone)"""
-    fr = art('kt', _kitchen).copy(); glow = np.zeros_like(fr); ty = gyo(.80, .635); s = 1.0 if not V else .76; st = kind != 'eat'; bust(fr, 'mihai', W * (.47 if not V else .40), ty + 8 - (0 if st else 6 * abs(math.sin(t * 4))), H * (.72 if not V else .38)); hx, hy = (W * .47 + H * .72 * .75 * .50, ty - H * .72 * .19) if not V else (W * .40 + H * .38 * .75 * .50, ty - H * .38 * .19)
+    fr = art('kt', _kitchen).copy(); glow = np.zeros_like(fr); ty = gyo(.80, .635); s = 1.0 if not V else .76; st = kind != 'eat'; bust(fr, 'mihai', W * (.47 if not V else .40), ty + 8 - (0 if st else 6 * abs(math.sin(t * 4))), H * (.72 if not V else .31)); hx, hy = (W * .47 + H * .72 * .75 * .50, ty - H * .72 * .19) if not V else (W * .40 + H * .31 * .75 * .50, ty - H * .31 * .19)
     if kind == 'count': pg(fr, [(-24, 60), (24, 60), (24, -60), (-24, -60)], (24, 28, 38), hx, hy, 1.1 * s); pg(fr, [(-19, 46), (19, 46), (19, -46), (-19, -46)], (150, 200, 250), hx, hy, 1.1 * s); cv2.circle(glow, (int(hx), int(hy)), int(120 * s), (40, 60, 90), -1)
     else: pg(fr, [(-60, 10), (56, 10), (62, -22), (40, -46), (-44, -46), (-66, -20)], (206, 150, 86), hx, hy - 4, .9 * s); pg(fr, [(-52, 2), (48, 2), (52, -18), (-56, -18)], (246, 226, 180), hx, hy - 4, .9 * s)
     x = W * (.72 if not V else .68); pg(fr, [(-40, 0), (40, 0), (46, -76), (-46, -76)], (236, 236, 232), x, ty + 60 * s, s); cv2.ellipse(fr, (int(x), int(ty + 60 * s - 76 * s)), (int(46 * s), int(10 * s)), 0, 0, 360, (70, 46, 34), -1, cv2.LINE_AA); [cv2.polylines(fr, [np.array([(x + (a + 9 * math.sin(b * .06 + t * 3 + a)) * s, ty - (30 + b) * s) for b in range(0, 100, 8)]).astype(np.int32)], False, (150, 156, 160), 4, cv2.LINE_AA) for a in (-14, 14)]
@@ -2173,8 +2173,8 @@ def kitchen18(t, kind, push=0.0, T=0.0):
 
 
 def _kitchen():
-    im = grad(H, W, (222, 206, 170), (184, 164, 130)); ty = gyo(.80, .635); x0, y0, x1, y1 = (int(W * .60), int(H * .14), int(W * .92), int(H * .54)) if not V else (int(W * .56), int(H * .36), int(W * .94), int(H * .51)); im[y0:y1, x0:x1] = grad(y1 - y0, x1 - x0, (150, 200, 232), (250, 226, 190)); z = (y1 - y0) / 420; b = int(y1 - 90 * z); cv2.rectangle(im, (x0, b), (x1, y1), (96, 130, 164), -1); [(li(im, (q, 0), (q, -220), (90, 100, 120), 9, x0 + (x1 - x0) * a, b, z), li(im, (q - 70, -220), (q + 150, -220), (90, 100, 120), 11, x0 + (x1 - x0) * a, b, z)) for a in (.22, .62) for q in (0, 36)]; cv2.rectangle(im, (x0, y0), (x1, y1), (246, 244, 238), 16); cv2.line(im, ((x0 + x1) // 2, y0), ((x0 + x1) // 2, y1), (246, 244, 238), 10)
-    for i in range(3): x = W * (.06 + .09 * i) if not V else W * (.07 + .14 * i); y = H * (.24 if not V else .40); cv2.circle(im, (int(x + 40), int(y)), 44 if not V else 40, (240, 238, 230), -1, cv2.LINE_AA); cv2.circle(im, (int(x + 40), int(y)), 30 if not V else 27, (70, 110, 160), 4, cv2.LINE_AA)
+    im = grad(H, W, (222, 206, 170), (184, 164, 130)); ty = gyo(.80, .635); x0, y0, x1, y1 = (int(W * .60), int(H * .14), int(W * .92), int(H * .54)) if not V else (int(W * .56), int(H * .39), int(W * .94), int(H * .52)); im[y0:y1, x0:x1] = grad(y1 - y0, x1 - x0, (150, 200, 232), (250, 226, 190)); z = (y1 - y0) / 420; b = int(y1 - 90 * z); cv2.rectangle(im, (x0, b), (x1, y1), (96, 130, 164), -1); [(li(im, (q, 0), (q, -220), (90, 100, 120), 9, x0 + (x1 - x0) * a, b, z), li(im, (q - 70, -220), (q + 150, -220), (90, 100, 120), 11, x0 + (x1 - x0) * a, b, z)) for a in (.22, .62) for q in (0, 36)]; cv2.rectangle(im, (x0, y0), (x1, y1), (246, 244, 238), 16); cv2.line(im, ((x0 + x1) // 2, y0), ((x0 + x1) // 2, y1), (246, 244, 238), 10)
+    for i in range(3): x = W * (.06 + .09 * i) if not V else W * (.07 + .14 * i); y = H * (.24 if not V else .42); cv2.circle(im, (int(x + 40), int(y)), 44 if not V else 40, (240, 238, 230), -1, cv2.LINE_AA); cv2.circle(im, (int(x + 40), int(y)), 30 if not V else 27, (70, 110, 160), 4, cv2.LINE_AA)
     cv2.rectangle(im, (0, ty), (W, H), (150, 100, 66), -1); cv2.rectangle(im, (0, ty), (W, ty + 14), (190, 136, 94), -1); return im
 
 
@@ -2192,14 +2192,14 @@ def let39(t, kind, push=0.0, T=0.0):
     if kind == 'house':
         gy = gyo(.72, .59); fr = grad(H, W, (138, 190, 222), (248, 232, 200)); y0 = int(gy - H * (.10 if not V else .05)); _sea(fr, y0, t, (112, 160, 190), (80, 128, 164)); x = (W * .80 + 14 * t) % (W * 1.2) - W * .05 if not V else W * .80 + 6 * math.sin(t * .4); pg(fr, [(-70, 0), (70, 0), (46, 24), (-50, 24)], (240, 238, 230), x, y0 + 26, s); pg(fr, [(-4, -8), (-4, -190), (-76, -8)], (252, 250, 244), x, y0 + 26, s); pg(fr, [(4, -8), (4, -170), (60, -8)], (236, 232, 222), x, y0 + 26, s); cv2.rectangle(fr, (0, gy), (W, H), (176, 176, 120), -1); X = W * (.30 if not V else .30); z = 1.35 * s; pg(fr, [(-230, 40), (210, 40), (210, -170), (-230, -170)], (236, 232, 220), X, gy, z); [li(fr, (-230, 40 - 26 * q), (210, 40 - 26 * q), (208, 204, 192), 3, X, gy, z) for q in range(8)]; pg(fr, [(-262, -164), (-10, -290), (242, -164)], (112, 122, 128), X, gy, z); [pg(fr, [(a, -60), (a + 70, -60), (a + 70, -130), (a, -130)], (110, 150, 176), X, gy, z) for a in (-190, 90)]; pg(fr, [(-40, 40), (40, 40), (40, -120), (-40, -120)], (110, 82, 60), X, gy, z)
         X, y = W * (.63 if not V else .72), gy + 170 * s; li(fr, (-110, -70), (170, -70), (134, 96, 66), 15, X, y, 1.2 * s); [li(fr, (a, -66), (a, 10), (120, 86, 60), 11, X, y, 1.2 * s) for a in (-90, 150)]; pg(fr, [(20, -78), (110, -78), (124, -92), (34, -92)], (250, 248, 240), X, y, 1.2 * s); q = -150; c = (120, 116, 128); li(fr, (q, -46), (q + 60, -46), (90, 86, 90), 26, X, y, 1.2 * s); li(fr, (q + 60, -46), (q + 62, 10), (90, 86, 90), 20, X, y, 1.2 * s); pg(fr, [(q - 30, -36), (q - 34, -140), (q - 12, -164), (q + 22, -164), (q + 34, -136), (q + 26, -36)], c, X, y, 1.2 * s); li(fr, (q + 8, -146), (q + 110, -88), mul(c, .82), 15, X, y, 1.2 * s); li(fr, (q + 110, -88), (q + 128 + 6 * math.sin(t * 7), -112), (40, 40, 50), 5, X, y, 1.2 * s); ci(fr, q + 6, -192, 26, SKIN, X, y, 1.2 * s); [ci(fr, q + 6 - 26 * math.cos(a), -198 - 24 * math.sin(a), 15, (236, 236, 240), X, y, 1.2 * s) for a in np.arange(-.7, 2.0, .35)]; return _push(fr, push, .55)
-    fr = grad(H, W, (110, 80, 58), (66, 48, 38)); w, h = (900, 770) if not V else (960, 720); x0, y0 = (int(W * .47), 206) if not V else (60, 640); cv2.rectangle(fr, (x0 + 16, y0 + 18), (x0 + w + 16, y0 + h + 18), (36, 26, 22), -1); cv2.rectangle(fr, (x0, y0), (x0 + w, y0 + h), (238, 230, 208), -1); z = 1.0        # the letter, typed
+    fr = grad(H, W, (110, 80, 58), (66, 48, 38)); w, h = (900, 770) if not V else (960, 540); x0, y0 = (int(W * .47), 206) if not V else (60, 744); cv2.rectangle(fr, (x0 + 16, y0 + 18), (x0 + w + 16, y0 + h + 18), (36, 26, 22), -1); cv2.rectangle(fr, (x0, y0), (x0 + w, y0 + h), (238, 230, 208), -1); z = 1.0        # the letter, typed
     blit(fr, text_spr('Peconic, Long Island', 'mono', 28, (60, 56, 56), 500), x0 + w - 40, y0 + 36, 1, 'rt'); blit(fr, text_spr('August 2nd, 1939', 'mono', 28, (60, 56, 56), 500), x0 + w - 40, y0 + 76, 1, 'rt'); r = np.random.default_rng(3)
     if kind == 'page':
         blit(fr, text_spr('Sir:', 'mono', 32, (40, 38, 40), 500), x0 + 46, y0 + 150); nl = (h - 260) // 46; u = min(1, max(0, (t - T) / 6)) * nl
         for j in range(nl): k = min(1, max(0, u - j)); x = 0; [(cv2.rectangle(fr, (int(x0 + 46 + a), y0 + 216 + 46 * j), (int(x0 + 46 + a + b), y0 + 230 + 46 * j), (120, 112, 104), -1) if (a + b) < (w - 92) * k else None) for a, b in ((0, 120), (136, 60 + 90 * r.random()), (310, 170), (500, 60 + 60 * r.random()), (640, 200))]
     else:
         for j, (ln, tm) in enumerate(BOATL):
-            k = min(1, max(0, (t - T - tm) / .8)); m = int(len(ln) * k); m and blit(fr, text_spr(ln[:m], 'mono', 40 if not V else 42, (150, 26, 24) if j in (1, 2) else (36, 34, 38), 500), x0 + 46, y0 + 230 + 92 * j)
+            k = min(1, max(0, (t - T - tm) / .8)); m = int(len(ln) * k); m and blit(fr, text_spr(ln[:m], 'mono', 40 if not V else 42, (150, 26, 24) if j in (1, 2) else (36, 34, 38), 500), x0 + 46, y0 + (230 + 92 * j if not V else 150 + 74 * j))
     return _push(fr, push, .5)
 
 
@@ -2218,8 +2218,8 @@ def _rott():
 def port18(t, kind, push=0.0, T=0.0):
     fr = art('rot', _rott).copy(); glow = np.zeros_like(fr); gy = gyo(.80, .625); s = 1.2 if not V else .92; X = W * (.50 if not V else .54); y = gy + 60 * s; HV = (242, 120, 34)
     if kind == 'office':
-        ty = gyo(.80, .635); im = np.full_like(fr, 0); im[:] = grad(H, W, (66, 78, 96), (42, 50, 66)); a, b, c, d = (int(W * .08), int(H * .12), int(W * .95), int(H * .62)) if not V else (int(W * .04), int(H * .345), int(W * .96), int(H * .56)); src = cv2.resize(fr[:, :], (c - a, d - b)) if not V else fr[b:d, a:c]; im[b:d, a:c] = src; [cv2.line(im, (a + (c - a) * q // 4, b), (a + (c - a) * q // 4, d), (42, 50, 66), 16) for q in range(5)]; cv2.rectangle(im, (a, b), (c, d), (42, 50, 66), 16); al = T > 0 and t > T
-        bust(im, 'femke', W * (.46 if not V else .42), ty + 8, H * (.74 if not V else .39)); hx, hy = (W * .46 + H * .74 * .75 * .50, ty - H * .74 * .19) if not V else (W * .42 + H * .39 * .75 * .50, ty - H * .39 * .19); pg(im, [(-24, 60), (24, 60), (24, -60), (-24, -60)], (24, 28, 38), hx, hy, 1.0 * s); cv2.rectangle(im, (0, ty), (W, H), (96, 100, 110), -1); cv2.rectangle(im, (0, ty), (W, ty + 12), (140, 146, 158), -1)
+        ty = gyo(.80, .635); im = np.full_like(fr, 0); im[:] = grad(H, W, (66, 78, 96), (42, 50, 66)); a, b, c, d = (int(W * .08), int(H * .12), int(W * .95), int(H * .62)) if not V else (int(W * .04), int(H * .385), int(W * .96), int(H * .57)); src = cv2.resize(fr[:, :], (c - a, d - b)) if not V else fr[b:d, a:c]; im[b:d, a:c] = src; [cv2.line(im, (a + (c - a) * q // 4, b), (a + (c - a) * q // 4, d), (42, 50, 66), 16) for q in range(5)]; cv2.rectangle(im, (a, b), (c, d), (42, 50, 66), 16); al = T > 0 and t > T
+        bust(im, 'femke', W * (.46 if not V else .42), ty + 8, H * (.74 if not V else .315)); hx, hy = (W * .46 + H * .74 * .75 * .50, ty - H * .74 * .19) if not V else (W * .42 + H * .315 * .75 * .50, ty - H * .315 * .19); pg(im, [(-24, 60), (24, 60), (24, -60), (-24, -60)], (24, 28, 38), hx, hy, 1.0 * s); cv2.rectangle(im, (0, ty), (W, H), (96, 100, 110), -1); cv2.rectangle(im, (0, ty), (W, ty + 12), (140, 146, 158), -1)
         for i, a in enumerate((.76, .91) if not V else (.76,)): pg(im, [(-150, 0), (150, 0), (150, -190), (-150, -190)], (24, 28, 36), W * a, ty + 30, .9 * s); pg(im, [(-138, -12), (138, -12), (138, -178), (-138, -178)], (40, 90, 120), W * a, ty + 30, .9 * s); [li(im, (-120, -34 - 26 * j), (-120 + 190 * abs(math.sin(j * 1.7 + i)), -34 - 26 * j), (150, 220, 240), 8, W * a, ty + 30, .9 * s) for j in range(5)]
         if al: k = .5 + .5 * math.sin(t * 6); im = (im.astype(np.float32) * (1 - .30 * k) + np.array([230, 30, 20], np.float32) * .30 * k).astype(np.uint8)
         return _push(im, push, .55)
@@ -2232,7 +2232,7 @@ def port18(t, kind, push=0.0, T=0.0):
             [cone(fr, X - (262 + 17 * q) * 1.12 * s, y - (120 + 46 * (q % 3)) * s, .7 * s, ((250, 240, 214), (110, 66, 46), (214, 50, 70))[q % 3]) for q in range(4)]
             for i in range(4 if not V else 3): x = X + ((-470, -620, 410, 560)[i] if not V else (-400, 330, 440)[i]) * s; d = 1 if x < X else -1; k = fade_in(t, T, .3) if i == 0 else 0; c = (24, 40, 78) if i != 1 else HV; stander(fr, x, y + (24 + 10 * (i % 2)) * s - 6 * s * abs(math.sin(t * 7 + i)) * (t > T), 1.04 * s, c, d, (226, 190, 110) if i == 1 else (60, 46, 40), (28, 36, 62), arm=(56, -206) if k > 0 else None, cap=(246, 246, 244) if i == 1 else (24, 40, 78)); i != 1 and li(fr, (-30, -160), (30, -160), (230, 236, 90), 12, x, y + 24 * s, 1.04 * s); k > 0 and cone(fr, x + 58 * s * d, y - 196 * s, s, (214, 50, 70))
         if kind == 'scale':
-            u = ease((t - T) / 1.6); v = int(2410 * u) if t > T else 0; bx, by, bw, bh = (int(W * .70), int(H * .13), 480, 250) if not V else (int(W / 2 - 260), 730, 520, 230); by = by if not V else 715; cv2.rectangle(fr, (bx, by), (bx + bw, by + bh), (16, 18, 24), -1); cv2.rectangle(fr, (bx, by), (bx + bw, by + bh), (90, 98, 112), 8); ov = v > 2000; blit(fr, text_spr(f'{v:,}', 'mono', 124, (255, 70, 50) if ov else (120, 255, 150), 500), bx + bw - 30, by + 26, 1, 'rt'); blit(fr, text_spr('KG', 'mono', 32, (150, 156, 168), 500), bx + bw - 34, by + bh - 52, 1, 'rt'); blit(fr, text_spr('PAPERS: 2,000', 'mono', 32, (230, 234, 240), 500), bx + 26, by + bh - 52); li(fr, (0, 0), (0, 1), (90, 98, 112), 1, bx, by); not V and cv2.line(fr, (bx + bw // 2, by + bh), (bx + bw // 2, int(y)), (70, 76, 88), 16, cv2.LINE_AA); [stander(fr, X + a * s, y + 34 * s, .98 * s, c, d, (226, 190, 110) if a < 0 else (60, 46, 40), (50, 56, 74), cap=(246, 246, 244) if a < 0 else (24, 40, 78), arm=(60, -180) if a < 0 else None) for a, c, d in ((-440 if not V else -400, HV, 1), (430 if not V else 390, (24, 40, 78), -1))]
+            u = ease((t - T) / 1.6); v = int(2410 * u) if t > T else 0; bx, by, bw, bh = (int(W * .70), int(H * .205), 480, 250) if not V else (int(W / 2 - 260), 730, 520, 230); by = by if not V else 715; cv2.rectangle(fr, (bx, by), (bx + bw, by + bh), (16, 18, 24), -1); cv2.rectangle(fr, (bx, by), (bx + bw, by + bh), (90, 98, 112), 8); ov = v > 2000; blit(fr, text_spr(f'{v:,}', 'mono', 124, (255, 70, 50) if ov else (120, 255, 150), 500), bx + bw - 30, by + 26, 1, 'rt'); blit(fr, text_spr('KG', 'mono', 32, (150, 156, 168), 500), bx + bw - 34, by + bh - 52, 1, 'rt'); blit(fr, text_spr('PAPERS: 2,000', 'mono', 32, (230, 234, 240), 500), bx + 26, by + bh - 52); li(fr, (0, 0), (0, 1), (90, 98, 112), 1, bx, by); not V and cv2.line(fr, (bx + bw // 2, by + bh), (bx + bw // 2, int(y)), (70, 76, 88), 16, cv2.LINE_AA); [stander(fr, X + a * s, y + 34 * s, .98 * s, c, d, (226, 190, 110) if a < 0 else (60, 46, 40), (50, 56, 74), cap=(246, 246, 244) if a < 0 else (24, 40, 78), arm=(60, -180) if a < 0 else None) for a, c, d in ((-440 if not V else -400, HV, 1), (430 if not V else 390, (24, 40, 78), -1))]
     if kind == 'siren':
         r = np.random.default_rng(12); k = .5 + .5 * math.sin(t * 6)
         for i in range(3): x = W * (.18 + .32 * i); a = t * 4 + i; yy = gy - H * (.24 if not V else .13); li(fr, (0, 0), (0, 150), (60, 66, 78), 10, x, yy, s); ci(fr, 0, -6, 24, (255, 60, 40), x, yy, s); cv2.ellipse(glow, (int(x), int(yy)), (int(340 * s), int(40 * s)), math.degrees(a), 0, 360, (70, 14, 10), -1, cv2.LINE_AA)
@@ -2246,7 +2246,7 @@ def port18(t, kind, push=0.0, T=0.0):
 
 def wall18(t, T, push=0.0):
     """inside the truck: the ice cream slides away, and there is a wall"""
-    fr = grad(H, W, (196, 206, 216), (140, 152, 168)); glow = np.zeros_like(fr); x0, y0, x1, y1 = (int(W * .20), int(H * .10), int(W * .80), int(H * .86)) if not V else (int(W * .07), int(H * .345), int(W * .93), int(H * .70)); cv2.rectangle(fr, (0, 0), (W, H), (214, 220, 226), -1); cv2.rectangle(fr, (x0, y0), (x1, y1), (92, 104, 120), -1); a, b, c, d = x0 + 70, y0 + 50, x1 - 70, y1 - 60; [cv2.line(fr, p, q, (130, 142, 158), 4, cv2.LINE_AA) for p, q in (((x0, y0), (a, b)), ((x1, y0), (c, b)), ((x0, y1), (a, d)), ((x1, y1), (c, d)))]; cv2.rectangle(fr, (a, b), (c, d), (112, 118, 126), -1); [cv2.circle(fr, (int(a + 24 + (c - a - 48) * i / 9), y), 7, (70, 76, 84), -1, cv2.LINE_AA) for i in range(10) for y in (b + 22, d - 22)]; cx, cy = (a + c) // 2, (b + d) // 2; cv2.line(fr, (cx, b), (cx, d), (52, 56, 64), 7); k = .5 + .5 * math.sin(t * 5); v = fade_in(t, T + .8, .6)
+    fr = grad(H, W, (196, 206, 216), (140, 152, 168)); glow = np.zeros_like(fr); x0, y0, x1, y1 = (int(W * .20), int(H * .10), int(W * .80), int(H * .86)) if not V else (int(W * .07), int(H * .385), int(W * .93), int(H * .675)); cv2.rectangle(fr, (0, 0), (W, H), (214, 220, 226), -1); cv2.rectangle(fr, (x0, y0), (x1, y1), (92, 104, 120), -1); a, b, c, d = x0 + 70, y0 + 50, x1 - 70, y1 - 60; [cv2.line(fr, p, q, (130, 142, 158), 4, cv2.LINE_AA) for p, q in (((x0, y0), (a, b)), ((x1, y0), (c, b)), ((x0, y1), (a, d)), ((x1, y1), (c, d)))]; cv2.rectangle(fr, (a, b), (c, d), (112, 118, 126), -1); [cv2.circle(fr, (int(a + 24 + (c - a - 48) * i / 9), y), 7, (70, 76, 84), -1, cv2.LINE_AA) for i in range(10) for y in (b + 22, d - 22)]; cx, cy = (a + c) // 2, (b + d) // 2; cv2.line(fr, (cx, b), (cx, d), (52, 56, 64), 7); k = .5 + .5 * math.sin(t * 5); v = fade_in(t, T + .8, .6)
     cv2.line(fr, (cx, b + 10), (cx, d - 10), mul((255, 70, 40), .3 + .7 * k * v), 5); cv2.line(glow, (cx, b + 10), (cx, d - 10), mul((255, 40, 20), k * v), 60)
     [cv2.ellipse(fr, (cx, cy), (int(60 + 60 * q + 60 * (t * .8 % 1)), int((60 + 60 * q + 60 * (t * .8 % 1)) * .9)), 0, 0, 360, mul((255, 130, 100), max(0, .8 - .2 * q) * v), 4, cv2.LINE_AA) for q in range(3)] if v > .1 else None
     u = ease((t - T) / 1.1); C = ((250, 240, 214), (110, 66, 46), (214, 50, 70))
@@ -2348,7 +2348,7 @@ def fills_for(t, sid):
     if sid == 'moldova': return [({'RUS'}, REDC, 0.22), (FED - {'MDA'}, BLUE, 0.22), ({'MDA'}, REDC, 0.30 + .14 * math.sin(t * 3))]
     if sid == 'votes': return [(FED, BLUE, .10)] + [({k}, (70, 200, 120) if k in YESV else (226, 80, 60), .52 * fade_in(t, vote_t(k), .25)) for k in YESV + NOV] + [({'MDA'}, GOLD, (.30 + .25 * math.sin(t * 5)) * fade_in(t, T_SIL, .3))]
     if sid == 'find': return [({'RUS'}, REDC, 0.24)]
-    if sid == 'fjl': return [({'RUS'}, REDC, 0.14)]
+    if sid == 'fjl': return [({'RUS', 'NOR'}, (206, 220, 240), 0.62)]
     if sid in ('keys', 'keys2'): return [({'LUX'}, BLUE, 0.35)]
     if sid == 'phones': return [(FED, BLUE, 0.34), ({'RUS'}, REDC, 0.20), ({'USA', 'CHN'}, (110, 130, 160), 0.32)]
     if sid == 'route': return [(FED, BLUE, 0.24)]
@@ -2489,9 +2489,9 @@ def scene_fx(fr, glow, sid, t, c):
     def lab(p, txt, sz, col, a=.9):
         X, Y = scr(*p, c); on_screen(X, Y) and blit(fr, text_spr(txt, 'osw', sz, col, 700, stroke=3), X, Y, a, 'cm')
     if sid == 'moldova':
-        x, y = pt(FIELD, '03:12', 'b', RD, P + 8); pulse(fr, x, y, t, RD, 170, 3); q = pt(MOSCOW, 'THE GENERAL', 't' if not V else 'b', RD, P + 4); u = fade_in(t, W_('n1', 'ten', .55) - .3, .3); pth = bez(np.array(q), np.array((x, y)), .14, 60); dashed(fr, [tuple(v) for v in pth[::2]], RD, 5, 9)
-        for i in range(10): a = fade_in(t, W_('n1', 'ten', .55) - .3 + .08 * i, .15); X, Y = q[0] + (-190 + 42 * i) * (1 if not V else .92), q[1] + (74 if not V else -90); a > .3 and (pg(fr, [(-9, 0), (9, 0), (9, -44), (0, -66), (-9, -44)], (240, 90, 70), X, Y, 1.0), pg(fr, [(-9, 0), (-18, 10), (18, 10), (9, 0)], (240, 90, 70), X, Y, 1.0))
-        lab((28.3, 47.5) if not V else (28.0, 47.9), 'MOLDOVA', 46, (255, 240, 200))
+        x, y = pt(FIELD, '03:12', 'b' if not V else 'l', RD, P + 8); pulse(fr, x, y, t, RD, 170, 3); q = pt(MOSCOW, 'THE GENERAL', 't' if not V else 'b', RD, P + 4); u = fade_in(t, W_('n1', 'ten', .55) - .3, .3); pth = bez(np.array(q), np.array((x, y)), .14, 60); dashed(fr, [tuple(v) for v in pth[::2]], RD, 5, 9)
+        for i in range(10): a = fade_in(t, W_('n1', 'ten', .55) - .3 + .08 * i, .15); X, Y = q[0] + (-190 + 42 * i) * (1 if not V else .92), q[1] + (128 if not V else 160); a > .3 and (pg(fr, [(-9, 0), (9, 0), (9, -44), (0, -66), (-9, -44)], (240, 90, 70), X, Y, 1.0), pg(fr, [(-9, 0), (-18, 10), (18, 10), (9, 0)], (240, 90, 70), X, Y, 1.0))
+        lab((28.3, 47.5) if not V else (28.6, 48.5), 'MOLDOVA', 46, (255, 240, 200))
     if sid == 'votes':
         for k in YESV + NOV:
             a = fade_in(t, vote_t(k), .2); x, y = scr(*CAP[k], c); col = (150, 240, 175) if k in YESV else (255, 130, 110)
@@ -2519,14 +2519,14 @@ def scene_fx(fr, glow, sid, t, c):
     if sid == 'route':
         u = ease((t - S('n38') - .3) / max(2.5, T_SIX - S('n38'))); pth = way(c, ROUTE, u, 220); cv2.polylines(fr, [pth.astype(np.int32)], False, AMBER, 6, cv2.LINE_AA); cv2.polylines(glow, [pth.astype(np.int32)], False, (120, 70, 20), 9); h = pth[-1]; pt(CONS, 'CONSTANȚA', 't' if not V else 'l', BL, P + 4); shipicon(fr, h[0], h[1], 26, (250, 250, 252), -1); pulse(fr, h[0], h[1], t, RD, 150, 3); [(lambda q: pill(fr, f'DAY {d_}', q[0], q[1] + 44, P - 2, (20, 10, 0), (240, 170, 70), 1, 'cm'))(way(c, ROUTE, f, 40)[-1]) for d_, f in ((2, .24), (5, .55), (7, .78)) if u > f]
     if sid in ('rott', 'rott2'):
-        x, y = pt(ROTT, 'ROTTERDAM', 'b', BL, P + 8)
-        if sid == 'rott': X, Y = pt(MAAS, 'THE PORT', 'l' if not V else 't', AMBER, P + 4); pulse(fr, X, Y, t, AMBER, 170, 3); shipicon(fr, X - 60 - 60 * (1 - pushk(t, sid)), Y - 60, 30, (250, 250, 252), 1)
+        x, y = pt(ROTT, 'ROTTERDAM', 'b' if sid == 'rott' else 'r', BL, P + 8)
+        if sid == 'rott': X, Y = pt(MAAS, 'THE PORT', 'l' if not V else 't', AMBER, P + 4); pulse(fr, X, Y, t, AMBER, 170, 3); shipicon(fr, X - 60 - 60 * (1 - pushk(t, sid)), Y + (-60 if not V else 56), 30, (250, 250, 252), 1)
         else:
             X, Y = scr(*MAAS, c); k = t - T_BANG; r = 190 if not V else 165; rr = int(r * min(1, .3 + k * .25)); ov = fr.copy(); cv2.circle(ov, (int(X), int(Y)), rr, (255, 120, 50), -1, cv2.LINE_AA); cv2.circle(ov, (int(X), int(Y)), int(rr * .55), (255, 210, 130), -1, cv2.LINE_AA); cv2.addWeighted(ov, .42, fr, .58, 0, fr); cv2.circle(fr, (int(X), int(Y)), rr, (255, 150, 90), 5, cv2.LINE_AA); cv2.circle(glow, (int(X), int(Y)), rr, (110, 44, 16), -1); pulse(fr, X, Y, t, RD, 260, 3); pt(MAAS, 'THE PORT', 't', RD, P + 6); a = fade_in(t, T_KM, .3)
-            if a > 0: p0, p1 = np.array((X, Y)), np.array((x, y)); u = ease((t - T_KM) / 1.0); e = p0 + (p1 - p0) * u; cv2.line(fr, tuple(p0.astype(int)), tuple(e.astype(int)), WHT, 6, cv2.LINE_AA); m = (p0 + p1) / 2; pill(fr, 'ALMOST 40 KM', m[0], m[1] - 46, P + 8, (20, 10, 0), (240, 170, 70), a, 'cm')
+            if a > 0: p0, p1 = np.array((X, Y)), np.array((x, y)); u = ease((t - T_KM) / 1.0); e = p0 + (p1 - p0) * u; cv2.line(fr, tuple(p0.astype(int)), tuple(e.astype(int)), WHT, 6, cv2.LINE_AA); m = (p0 + p1) / 2; pill(fr, 'ALMOST 40 KM', m[0], m[1] + 50, P + 8, (20, 10, 0), (240, 170, 70), a, 'cm')
     if sid in ('nato', 'poll'):
         x, y = pt(ROTT, 'ROTTERDAM', 'r' if not V else 'b', RD, P + 4); pulse(fr, x, y, t, RD, 150, 3); a = fade_in(t, T_NATO + .2, .4) if sid == 'nato' else 1
-        if a > 0: q1 = scr(*WASH, c) if not V else (150, 1010); pth = bez(np.array((x, y)), np.array(q1), .20, 80); m = max(2, int(79 * ease((t - T_NATO - .2) / 1.4))) if sid == 'nato' else 79; dashed(fr, [tuple(v) for v in pth[:m:2]], GOLD, 5, 8); m > 70 and (pulse(fr, *q1, t, GOLD, 150, 3), pt(WASH, 'WASHINGTON', 'b', AMBER, P + 4) if not V else pill(fr, 'WASHINGTON', 190, 940, P, (20, 10, 0), (240, 170, 70), 1, 'cm'))
+        if a > 0: q1 = scr(*WASH, c) if not V else (150, 1010); pth = bez(np.array((x, y)), np.array(q1), .20, 80); m = max(2, int(79 * ease((t - T_NATO - .2) / 1.4))) if sid == 'nato' else 79; dashed(fr, [tuple(v) for v in pth[:m:2]], GOLD, 5, 8); m > 70 and (pulse(fr, *q1, t, GOLD, 150, 3), pt(WASH, 'WASHINGTON', 'b', AMBER, P + 4) if not V else pill(fr, 'WASHINGTON', 190, 1110, P, (20, 10, 0), (240, 170, 70), 1, 'cm'))
 
 
 def _fed_sprite(w=480, h=300):
@@ -2602,7 +2602,7 @@ POLL = [('1', 'FIGHT', 'An attack on one is an attack on all', (235, 110, 90)), 
 
 def votebox(fr, t, a, y=None):
     if a <= 0: return
-    ny, nn = sum(t >= vote_t(k) for k in YESV), sum(t >= vote_t(k) for k in NOV); w, h = (900, 270) if V else (640, 290); x, y = panel(fr, w, h, a, AMBER, 'A BOMB?', '21 COUNTRIES', y); blit(fr, text_spr(f'{ny} YES', 'osw', 124, GREEN, 700), x + 30, y + 62, a); blit(fr, text_spr(f'{nn} NO', 'osw', 124, (255, 120, 100), 700), x + w - 30, y + 62, a, 'rt')
+    ny, nn = sum(t >= vote_t(k) for k in YESV), sum(t >= vote_t(k) for k in NOV); w, h = (900, 270) if V else (800, 290); x, y = panel(fr, w, h, a, AMBER, 'A BOMB?', '21 COUNTRIES', y); blit(fr, text_spr(f'{ny} YES', 'osw', 124, GREEN, 700), x + 30, y + 62, a); blit(fr, text_spr(f'{nn} NO', 'osw', 124, (255, 120, 100), 700), x + w - 30, y + 62, a, 'rt')
 
 
 def cbox(fr, t, a, n, tot, title, note, y=None, col=None):
@@ -2670,14 +2670,14 @@ def overlays(fr, t, sid, c):
     if sid == 'eatm': bt('DAY 9', 'BREAKFAST', S('n36') + .2, T_NTV - .05, yt if V else 100)
     if sid == 'tvnelu' and V: bt('A SECOND', 'TRUCK?', T_SECOND, S('ne1') - .3, 485)
     if sid == 'flashb': bt('9 DAYS AGO', 'THE LAST SHIP', T_FLASHB + .3, W_('n37', 'thought', .8) - .2, yt); bt("NOT NELU'S", 'TRUCK', W_('n37', 'thought', .8), S('n38') - .05, yt)
-    if sid == 'route': bt('06:00', 'IT IS IN A PORT', T_SIX, S('ch9') - .05, 500 if V else 690)
+    if sid == 'route': bt('06:00', 'IN A PORT', T_SIX, S('ch9') - .05, 500 if V else 300)
     if sid == 'house': bt('2 AUGUST 1939', 'LONG ISLAND', W_('n39', 'August', .28), W_('n39', 'American', .72) - .2, y1); bt('ALBERT', 'EINSTEIN', W_('n39', 'Albert', .92) - .3, S('n40') - .05, y1)
     if sid == 'page': bt('TOO HEAVY', 'FOR A PLANE', W_('n40', 'heavy', .62) - .2, S('n41') - .05, yt)
     if sid == 'quote': bt('A REAL', 'LETTER', S('n41') + .2, S('n42') - .05, yt)
     if sid == 'boat': bt('THE FIRST IDEA', 'A BOAT, AND A PORT', W_('n42', 'first', .15), S('ch10') - .05, y1)
-    if sid == 'rott': bt('THE BIGGEST', 'PORT IN EUROPE', W_('n43', 'biggest', .12) - .1, W_('n43', 'Netherlands', .28), ym); bt('NOT IN THE FEDERATION', 'NOT IN THE WAR', W_('n43', 'not', .36), T_CALLS - .05, ym)
+    if sid == 'rott': bt('THE BIGGEST', 'PORT IN EUROPE', W_('n43', 'biggest', .12) - .1, W_('n43', 'Netherlands', .28), ym if V else 206); bt('NOT IN THE FEDERATION' if not V else 'NOT A MEMBER', 'NOT IN THE WAR', W_('n43', 'not', .36), T_CALLS - .05, ym if V else 206)
     if sid == 'pcall': bt('A CALL', 'ABOUT ICE CREAM', T_CALLS + .3, S('n44') - .05, yt if V else 100)
-    if sid == 'femke': bt('FEMKE, 51', 'THE MORNING SHIFT', W_('n44', 'fifty', .3) - .1, T_FOUND - .05, yt if V else 100)
+    if sid == 'femke': bt('FEMKE, 51', 'MORNING SHIFT', W_('n44', 'fifty', .3) - .1, T_FOUND - .05, yt if V else 100)
     if sid == 'truck': bt('6 MINUTES', 'SHE FINDS IT', T_FOUND + .3, T_OPEN - .05, y1)
     if sid == 'openb': bt('VANILLA, CHOCOLATE', 'AND CHERRY', W_('n44', 'Vanilla', .88) - .2, T_LAUGH2 + .2, y1); bt('EVERYBODY', 'LAUGHS', T_LAUGH2 + .3, T_BACK - .05, y1)
     if sid == 'femke2': bt('"ONLY', 'ICE CREAM"', T_BACK + .3, T_ONEQ - .05, yt if V else 100)
@@ -2687,7 +2687,7 @@ def overlays(fr, t, sid, c):
     if sid in ('siren', 'count', 'mcount'): cbox(fr, t, _win(t, S('n48') + .4, T_BLACK), fmt(people_out(t)), 0, 'OUT OF THE PORT', 'ON THE PHONE', 485 if V else 206, RED_)
     if sid == 'rott2' and not wall: bt('THE PORT', 'IS GONE', W_('n50', 'gone', .68) - .5, T_FOURK - .05, 485 if V else 690); bt('4,000', 'PEOPLE', T_FOURK, S('n51') - .05, 485 if V else 690)
     if sid == 'tvgen2' and V: bt('"IT WAS', 'NOT US"', S('n51') + .3, T_NBODY - .1, 485); bt('NOBODY', 'SAYS A WORD', T_NBODY + .1, S('n52') - .05, 485)
-    if sid == 'nato': bt('NO TO THE FEDERATION', 'BUT NOT TO NATO', W_('n52', 'never', .36) - .2, W_('n52', 'attack', .62) - .2, 500 if V else 690); bt('ATTACK ON ONE =', 'ATTACK ON ALL', W_('n52', 'attack', .62) - .1, T_RING - .05, 500 if V else 690)
+    if sid == 'nato': bt('NO TO THE FEDERATION' if not V else 'BUT STILL', 'BUT NOT TO NATO' if not V else 'IN NATO', W_('n52', 'never', .36) - .2, W_('n52', 'attack', .62) - .2, 500 if V else 300); bt('ATTACK ON ONE =', 'ATTACK ON ALL', W_('n52', 'attack', .62) - .1, T_RING - .05, 500 if V else 300)
     if sid == 'ringw': bt('WASHINGTON', 'A PHONE IS RINGING', T_RING + .2, S('n53') - .05, yt if V else 100)
     if sid == 'poll':
         act = max([i for i, w in enumerate(['One:', 'Two:', 'Three:']) if t >= W_('n53', w, 0.40 + 0.2 * i)], default=-1); board(fr, t, 'WHAT SHOULD AMERICA DO?', POLL, S('n53') + 0.4, S('end') + (1.4 if PART else 0.1), act=act, accent=AMBER)

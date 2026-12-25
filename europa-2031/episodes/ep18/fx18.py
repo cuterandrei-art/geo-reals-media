@@ -86,7 +86,7 @@ def fills_for(t, sid):
     if sid == 'moldova': return [({'RUS'}, REDC, 0.22), (FED - {'MDA'}, BLUE, 0.22), ({'MDA'}, REDC, 0.30 + .14 * math.sin(t * 3))]
     if sid == 'votes': return [(FED, BLUE, .10)] + [({k}, (70, 200, 120) if k in YESV else (226, 80, 60), .52 * fade_in(t, vote_t(k), .25)) for k in YESV + NOV] + [({'MDA'}, GOLD, (.30 + .25 * math.sin(t * 5)) * fade_in(t, T_SIL, .3))]
     if sid == 'find': return [({'RUS'}, REDC, 0.24)]
-    if sid == 'fjl': return [({'RUS'}, REDC, 0.14)]
+    if sid == 'fjl': return [({'RUS', 'NOR'}, (206, 220, 240), 0.62)]
     if sid in ('keys', 'keys2'): return [({'LUX'}, BLUE, 0.35)]
     if sid == 'phones': return [(FED, BLUE, 0.34), ({'RUS'}, REDC, 0.20), ({'USA', 'CHN'}, (110, 130, 160), 0.32)]
     if sid == 'route': return [(FED, BLUE, 0.24)]
@@ -227,9 +227,9 @@ def scene_fx(fr, glow, sid, t, c):
     def lab(p, txt, sz, col, a=.9):
         X, Y = scr(*p, c); on_screen(X, Y) and blit(fr, text_spr(txt, 'osw', sz, col, 700, stroke=3), X, Y, a, 'cm')
     if sid == 'moldova':
-        x, y = pt(FIELD, '03:12', 'b', RD, P + 8); pulse(fr, x, y, t, RD, 170, 3); q = pt(MOSCOW, 'THE GENERAL', 't' if not V else 'b', RD, P + 4); u = fade_in(t, W_('n1', 'ten', .55) - .3, .3); pth = bez(np.array(q), np.array((x, y)), .14, 60); dashed(fr, [tuple(v) for v in pth[::2]], RD, 5, 9)
-        for i in range(10): a = fade_in(t, W_('n1', 'ten', .55) - .3 + .08 * i, .15); X, Y = q[0] + (-190 + 42 * i) * (1 if not V else .92), q[1] + (74 if not V else -90); a > .3 and (pg(fr, [(-9, 0), (9, 0), (9, -44), (0, -66), (-9, -44)], (240, 90, 70), X, Y, 1.0), pg(fr, [(-9, 0), (-18, 10), (18, 10), (9, 0)], (240, 90, 70), X, Y, 1.0))
-        lab((28.3, 47.5) if not V else (28.0, 47.9), 'MOLDOVA', 46, (255, 240, 200))
+        x, y = pt(FIELD, '03:12', 'b' if not V else 'l', RD, P + 8); pulse(fr, x, y, t, RD, 170, 3); q = pt(MOSCOW, 'THE GENERAL', 't' if not V else 'b', RD, P + 4); u = fade_in(t, W_('n1', 'ten', .55) - .3, .3); pth = bez(np.array(q), np.array((x, y)), .14, 60); dashed(fr, [tuple(v) for v in pth[::2]], RD, 5, 9)
+        for i in range(10): a = fade_in(t, W_('n1', 'ten', .55) - .3 + .08 * i, .15); X, Y = q[0] + (-190 + 42 * i) * (1 if not V else .92), q[1] + (128 if not V else 160); a > .3 and (pg(fr, [(-9, 0), (9, 0), (9, -44), (0, -66), (-9, -44)], (240, 90, 70), X, Y, 1.0), pg(fr, [(-9, 0), (-18, 10), (18, 10), (9, 0)], (240, 90, 70), X, Y, 1.0))
+        lab((28.3, 47.5) if not V else (28.6, 48.5), 'MOLDOVA', 46, (255, 240, 200))
     if sid == 'votes':
         for k in YESV + NOV:
             a = fade_in(t, vote_t(k), .2); x, y = scr(*CAP[k], c); col = (150, 240, 175) if k in YESV else (255, 130, 110)
@@ -257,11 +257,11 @@ def scene_fx(fr, glow, sid, t, c):
     if sid == 'route':
         u = ease((t - S('n38') - .3) / max(2.5, T_SIX - S('n38'))); pth = way(c, ROUTE, u, 220); cv2.polylines(fr, [pth.astype(np.int32)], False, AMBER, 6, cv2.LINE_AA); cv2.polylines(glow, [pth.astype(np.int32)], False, (120, 70, 20), 9); h = pth[-1]; pt(CONS, 'CONSTANȚA', 't' if not V else 'l', BL, P + 4); shipicon(fr, h[0], h[1], 26, (250, 250, 252), -1); pulse(fr, h[0], h[1], t, RD, 150, 3); [(lambda q: pill(fr, f'DAY {d_}', q[0], q[1] + 44, P - 2, (20, 10, 0), (240, 170, 70), 1, 'cm'))(way(c, ROUTE, f, 40)[-1]) for d_, f in ((2, .24), (5, .55), (7, .78)) if u > f]
     if sid in ('rott', 'rott2'):
-        x, y = pt(ROTT, 'ROTTERDAM', 'b', BL, P + 8)
-        if sid == 'rott': X, Y = pt(MAAS, 'THE PORT', 'l' if not V else 't', AMBER, P + 4); pulse(fr, X, Y, t, AMBER, 170, 3); shipicon(fr, X - 60 - 60 * (1 - pushk(t, sid)), Y - 60, 30, (250, 250, 252), 1)
+        x, y = pt(ROTT, 'ROTTERDAM', 'b' if sid == 'rott' else 'r', BL, P + 8)
+        if sid == 'rott': X, Y = pt(MAAS, 'THE PORT', 'l' if not V else 't', AMBER, P + 4); pulse(fr, X, Y, t, AMBER, 170, 3); shipicon(fr, X - 60 - 60 * (1 - pushk(t, sid)), Y + (-60 if not V else 56), 30, (250, 250, 252), 1)
         else:
             X, Y = scr(*MAAS, c); k = t - T_BANG; r = 190 if not V else 165; rr = int(r * min(1, .3 + k * .25)); ov = fr.copy(); cv2.circle(ov, (int(X), int(Y)), rr, (255, 120, 50), -1, cv2.LINE_AA); cv2.circle(ov, (int(X), int(Y)), int(rr * .55), (255, 210, 130), -1, cv2.LINE_AA); cv2.addWeighted(ov, .42, fr, .58, 0, fr); cv2.circle(fr, (int(X), int(Y)), rr, (255, 150, 90), 5, cv2.LINE_AA); cv2.circle(glow, (int(X), int(Y)), rr, (110, 44, 16), -1); pulse(fr, X, Y, t, RD, 260, 3); pt(MAAS, 'THE PORT', 't', RD, P + 6); a = fade_in(t, T_KM, .3)
-            if a > 0: p0, p1 = np.array((X, Y)), np.array((x, y)); u = ease((t - T_KM) / 1.0); e = p0 + (p1 - p0) * u; cv2.line(fr, tuple(p0.astype(int)), tuple(e.astype(int)), WHT, 6, cv2.LINE_AA); m = (p0 + p1) / 2; pill(fr, 'ALMOST 40 KM', m[0], m[1] - 46, P + 8, (20, 10, 0), (240, 170, 70), a, 'cm')
+            if a > 0: p0, p1 = np.array((X, Y)), np.array((x, y)); u = ease((t - T_KM) / 1.0); e = p0 + (p1 - p0) * u; cv2.line(fr, tuple(p0.astype(int)), tuple(e.astype(int)), WHT, 6, cv2.LINE_AA); m = (p0 + p1) / 2; pill(fr, 'ALMOST 40 KM', m[0], m[1] + 50, P + 8, (20, 10, 0), (240, 170, 70), a, 'cm')
     if sid in ('nato', 'poll'):
         x, y = pt(ROTT, 'ROTTERDAM', 'r' if not V else 'b', RD, P + 4); pulse(fr, x, y, t, RD, 150, 3); a = fade_in(t, T_NATO + .2, .4) if sid == 'nato' else 1
-        if a > 0: q1 = scr(*WASH, c) if not V else (150, 1010); pth = bez(np.array((x, y)), np.array(q1), .20, 80); m = max(2, int(79 * ease((t - T_NATO - .2) / 1.4))) if sid == 'nato' else 79; dashed(fr, [tuple(v) for v in pth[:m:2]], GOLD, 5, 8); m > 70 and (pulse(fr, *q1, t, GOLD, 150, 3), pt(WASH, 'WASHINGTON', 'b', AMBER, P + 4) if not V else pill(fr, 'WASHINGTON', 190, 940, P, (20, 10, 0), (240, 170, 70), 1, 'cm'))
+        if a > 0: q1 = scr(*WASH, c) if not V else (150, 1010); pth = bez(np.array((x, y)), np.array(q1), .20, 80); m = max(2, int(79 * ease((t - T_NATO - .2) / 1.4))) if sid == 'nato' else 79; dashed(fr, [tuple(v) for v in pth[:m:2]], GOLD, 5, 8); m > 70 and (pulse(fr, *q1, t, GOLD, 150, 3), pt(WASH, 'WASHINGTON', 'b', AMBER, P + 4) if not V else pill(fr, 'WASHINGTON', 190, 1110, P, (20, 10, 0), (240, 170, 70), 1, 'cm'))

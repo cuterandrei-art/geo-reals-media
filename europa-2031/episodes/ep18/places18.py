@@ -17,7 +17,7 @@ SCENES = [
     dict(id='title', t0=S('title'), t1=S('ch1'), card=True),
 ]
 F_ = lambda sid, first: (sid, first, FLAT, FLAT)
-_CH = [('ch1', [('moldova', 'n1', cam(kmv(33, 32), kmv(50.5, 50.8), kmv(1900, 1250)), cam(kmv(33, 32), kmv(50.3, 50.6), kmv(1750, 1150))), ('votes', 'n2', cam(kmv(20, 14), kmv(51.5, 51), kmv(4700, 3300)), cam(kmv(20, 14), kmv(51.5, 51), kmv(4400, 3100))), F_('minister', 'n3'), ('find', 'n4', cam(kmv(86, 58), kmv(63.5, 62.0), kmv(5900, 5400)), cam(kmv(84, 56), kmv(64.5, 63.5), kmv(5500, 5000))), ('fjl', 'n5', cam(kmv(50, 47.3), kmv(80.2, 80.2), kmv(1150, 760)), cam(kmv(50, 47.3), kmv(80.4, 80.5), kmv(900, 620))), F_('basew', T_BASE)]),
+_CH = [('ch1', [('moldova', 'n1', cam(kmv(33, 33.2), kmv(50.5, 50.9), kmv(1900, 1950)), cam(kmv(33, 33.2), kmv(50.3, 50.9), kmv(1750, 1850))), ('votes', 'n2', cam(kmv(20, 14), kmv(51.5, 51), kmv(4700, 3300)), cam(kmv(20, 14), kmv(51.5, 51), kmv(4400, 3100))), F_('minister', 'n3'), ('find', 'n4', cam(kmv(84, 58), kmv(69.5, 66.0), kmv(5200, 5200)), cam(kmv(80, 56), kmv(71.0, 68.5), kmv(4800, 4600))), ('fjl', 'n5', cam(kmv(50, 47.3), kmv(80.2, 80.2), kmv(1150, 760)), cam(kmv(50, 47.3), kmv(80.4, 80.5), kmv(900, 620))), F_('basew', T_BASE)]),
        ('ch2', [F_('hut', 'n6'), F_('eat', 'n7'), F_('plane', T_JULY), F_('empty', 'n9')]),
        ('ch3', [('keys', 'n10', LUX_A, LUX_B), F_('jan', 'n11'), F_('chess', T_CHESS), F_('cold', 'n12'), F_('jan2', 'n13'), F_('msgr', S('se1') - .3), F_('office', T_CMD)]),
        ('ch4', [('phones', 'n15', cam(kmv(20, 20), kmv(46, 47), kmv(11800, 11000)), cam(kmv(20, 20), kmv(46, 47), kmv(11200, 10500)))]),

@@ -49,7 +49,7 @@ LINES = [
     N("n2", "Twenty-one countries vote. Should Europe answer with a bomb? Ten say yes. Ten say no. And one country is still silent. Moldova.", gap=0.4),
     N("n3", "Its minister is on the screen. There is ash on his jacket. Tonight, eight hundred and seventy-one people have died in his country. Everybody thinks that they know what he will say."),
     ST("md1", "MD", "Yes. One bomb. But nobody dies. Not one.", "Da. O bombă. Dar nu moare nimeni. Niciun om.", "THE MINISTER OF MOLDOVA · 05:41", "md", "RO", 0.6),
-    N("n4", "A nuclear bomb that kills nobody? One officer starts to laugh. Then he sees that nobody else is laughing. So they open the map, and they look for the loneliest base in Russia."),
+    N("n4", "A nuclear bomb that kills nobody? One officer starts to laugh. Then he sees that nobody else is laughing. So they open the map, and they look for the loneliest military base in Russia."),
     N("n5", "And it is real. Franz Josef Land. A thousand kilometres from the North Pole. A base for a hundred and fifty soldiers, painted white, blue and red. Big bombers can land there. And there is no town, no village, and not one tree.",
       "And it is real. Franz Yosef Land. A thousand kilometres from the North Pole. A base for a hundred and fifty soldiers, painted white, blue and red. Big bombers can land there. And there is no town, no village, and not one tree.", gap=0.5),
 
@@ -87,7 +87,7 @@ LINES = [
       "At the end of the game, half a billion people are dead. On paper. The report stays secret for twenty-nine years. Roota has read it. Twice.", gap=0.6),
 
     CH("ch6", 6, "THREE LITTLE BEARS", "30 JUNE 2036 · 08:30"),
-    N("n20", "Half past eight. How do you empty a base, if nobody is allowed to leave? Semyon looks out of the window. White. Nothing ever happens here."),
+    N("n20", "Half past eight. How do you empty a base, if nobody is allowed to leave? Semyon looks out of the window. White. For three hundred days a year, nothing happens here."),
     N("n21", "And then he remembers that old story, about the bear. He takes the microphone. He has never told a lie on the radio. Not even about the weather."),
     ST("se2", "SE", "Bears! Three little ones! With their mother! At the old station!", "Медвежата! Трое! С мамой! У старой станции!", "SEMYON · 08:32", "ru", "RU", 0.4),
     N("n22", "The old German station is eight kilometres away. In four minutes, the base is empty. One soldier brings a camera. One brings a sausage. The cook forgets the soup."),
@@ -95,7 +95,7 @@ LINES = [
     N("n24", "One is the commander. He has an order, so he sits at his desk. The other one is Semyon. He does not talk about the bomb any more. He says: your soldiers are out there, alone, with a bear. Is that also an order?", gap=0.4),
     N("n25", "At eight fifty, Lena sees a door. And two more dots. A hundred and fifty.", gap=0.5),
     N("n26", "She turns her key. The judge turns his. And Rūta looks at the clock. If she does nothing, the general has won. If she turns it, the game begins. Eight fifty-two. She turns it.",
-      "She turns her key. The judge turns his. And Roota looks at the clock. If she does nothing, the general has won. If she turns it, the game begins. Eight fifty-two. She turns it.", gap=0.8),
+      "She turns her key. The judge turns his. And Roota looks at the clock. If she does nothing, the general has won. If she turns it, the game begins. Eight fifty-two. She turns it.", gap=2.9),
 
     CH("ch7", 7, "09:12", "30 JUNE 2036 · FRANZ JOSEF LAND"),
     N("n27", "A hundred and fifty people are standing in the snow, next to an old German station. They look left. They look right. There are no bears."),
@@ -113,8 +113,8 @@ LINES = [
     N("n34", "And the general? He does not fire. Not that day, and not the next day. How can he tell his army that Europe is a monster? A hundred and fifty of his soldiers have a video. It has bears in it."),
     N("n35", "On the fourth day, he says that he wants to talk. In Paris, people sit in the sun again. Maybe the game has a different ending. Only Rūta still sleeps next to the phone.",
       "On the fourth day, he says that he wants to talk. In Paris, people sit in the sun again. Maybe the game has a different ending. Only Roota still sleeps next to the phone."),
-    N("n36", "On the ninth day, Mihai is having breakfast in Constanța. Nelu is on television, the man with the ice cream truck. He gets a medal. And somebody asks him about his second truck.",
-      "On the ninth day, Mihai is having breakfast in Constanta. Neloo is on television, the man with the ice cream truck. He gets a medal. And somebody asks him about his second truck.", gap=0.4),
+    N("n36", "Nine days after the bomb, Mihai is having breakfast in Constanța. Nelu is on television, the man with the ice cream truck. He gets a medal. And somebody asks him about his second truck.",
+      "Nine days after the bomb, Mihai is having breakfast in Constanta. Neloo is on television, the man with the ice cream truck. He gets a medal. And somebody asks him about his second truck.", gap=0.4),
     ST("ne1", "NE", "What second truck? I only have this one.", "Care a doua mașină? Eu am numai una.", "NELU · 9 JULY 2036", "md", "RO", 0.6),
     N("n37", "Mihai stops eating. Nine days ago, he put a white truck on the last ship. With an ice cream on the side. He thought that it was Nelu's.",
       "Mihai stops eating. Nine days ago, he put a white truck on the last ship. With an ice cream on the side. He thought that it was Neloo's."),

@@ -29,7 +29,7 @@ def sub(x, y):
 sub("f\"OFFICIAL STATEMENT · {m['lang']}\"", "f\"{m.get('tag', 'OFFICIAL STATEMENT')} · {m['lang']}\"") if "OFFICIAL STATEMENT · {m['lang']}" in b else None
 b = b.replace("f'RADIO INTERCEPT · {lang}'", "f\"{globals().get('RADIO_TAG', 'RADIO INTERCEPT')} · {lang}\"")
 # ---- polar fixes: north of 59° and west of 12.5° W the night-light layer shows moonlit ice, the built-up layer shows gaps and the country outline is coarse
-sub("        bmL = bm.max(2).astype(np.float32) * (1 / 255.0); del bm\n", """        k_ = 2.0 ** (zf - 8); ax_ = (tx0 * 256 + np.arange(wm)) / k_; ay_ = (ty0 * 256 + np.arange(hm)) / k_; X_, Y_ = merc(-12.5, 66.0)
+sub("        bmL = bm.max(2).astype(np.float32) * (1 / 255.0); del bm\n", """        k_ = 2.0 ** (zf - 8); ax_ = (tx0 * 256 + np.arange(wm)) / k_; ay_ = (ty0 * 256 + np.arange(hm)) / k_; X_, Y_ = merc(-12.5, 59.0)
         arc = (ax_ < float(X_))[None, :] & (ay_ < float(Y_))[:, None]; has_arc = bool(arc.any())
         bmr = np.clip((bm[..., 2].astype(np.float32) - 105) / 150.0, 0, 1) if has_arc else None
         bmL = bm.max(2).astype(np.float32) * (1 / 255.0); del bm

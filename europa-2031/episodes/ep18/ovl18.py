@@ -15,7 +15,7 @@ POLL = [('1', 'FIGHT', 'An attack on one is an attack on all', (235, 110, 90)), 
 
 def votebox(fr, t, a, y=None):
     if a <= 0: return
-    ny, nn = sum(t >= vote_t(k) for k in YESV), sum(t >= vote_t(k) for k in NOV); w, h = (900, 270) if V else (640, 290); x, y = panel(fr, w, h, a, AMBER, 'A BOMB?', '21 COUNTRIES', y); blit(fr, text_spr(f'{ny} YES', 'osw', 124, GREEN, 700), x + 30, y + 62, a); blit(fr, text_spr(f'{nn} NO', 'osw', 124, (255, 120, 100), 700), x + w - 30, y + 62, a, 'rt')
+    ny, nn = sum(t >= vote_t(k) for k in YESV), sum(t >= vote_t(k) for k in NOV); w, h = (900, 270) if V else (800, 290); x, y = panel(fr, w, h, a, AMBER, 'A BOMB?', '21 COUNTRIES', y); blit(fr, text_spr(f'{ny} YES', 'osw', 124, GREEN, 700), x + 30, y + 62, a); blit(fr, text_spr(f'{nn} NO', 'osw', 124, (255, 120, 100), 700), x + w - 30, y + 62, a, 'rt')
 
 
 def cbox(fr, t, a, n, tot, title, note, y=None, col=None):
@@ -83,14 +83,14 @@ def overlays(fr, t, sid, c):
     if sid == 'eatm': bt('DAY 9', 'BREAKFAST', S('n36') + .2, T_NTV - .05, yt if V else 100)
     if sid == 'tvnelu' and V: bt('A SECOND', 'TRUCK?', T_SECOND, S('ne1') - .3, 485)
     if sid == 'flashb': bt('9 DAYS AGO', 'THE LAST SHIP', T_FLASHB + .3, W_('n37', 'thought', .8) - .2, yt); bt("NOT NELU'S", 'TRUCK', W_('n37', 'thought', .8), S('n38') - .05, yt)
-    if sid == 'route': bt('06:00', 'IT IS IN A PORT', T_SIX, S('ch9') - .05, 500 if V else 690)
+    if sid == 'route': bt('06:00', 'IN A PORT', T_SIX, S('ch9') - .05, 500 if V else 300)
     if sid == 'house': bt('2 AUGUST 1939', 'LONG ISLAND', W_('n39', 'August', .28), W_('n39', 'American', .72) - .2, y1); bt('ALBERT', 'EINSTEIN', W_('n39', 'Albert', .92) - .3, S('n40') - .05, y1)
     if sid == 'page': bt('TOO HEAVY', 'FOR A PLANE', W_('n40', 'heavy', .62) - .2, S('n41') - .05, yt)
     if sid == 'quote': bt('A REAL', 'LETTER', S('n41') + .2, S('n42') - .05, yt)
     if sid == 'boat': bt('THE FIRST IDEA', 'A BOAT, AND A PORT', W_('n42', 'first', .15), S('ch10') - .05, y1)
-    if sid == 'rott': bt('THE BIGGEST', 'PORT IN EUROPE', W_('n43', 'biggest', .12) - .1, W_('n43', 'Netherlands', .28), ym); bt('NOT IN THE FEDERATION', 'NOT IN THE WAR', W_('n43', 'not', .36), T_CALLS - .05, ym)
+    if sid == 'rott': bt('THE BIGGEST', 'PORT IN EUROPE', W_('n43', 'biggest', .12) - .1, W_('n43', 'Netherlands', .28), ym if V else 206); bt('NOT IN THE FEDERATION' if not V else 'NOT A MEMBER', 'NOT IN THE WAR', W_('n43', 'not', .36), T_CALLS - .05, ym if V else 206)
     if sid == 'pcall': bt('A CALL', 'ABOUT ICE CREAM', T_CALLS + .3, S('n44') - .05, yt if V else 100)
-    if sid == 'femke': bt('FEMKE, 51', 'THE MORNING SHIFT', W_('n44', 'fifty', .3) - .1, T_FOUND - .05, yt if V else 100)
+    if sid == 'femke': bt('FEMKE, 51', 'MORNING SHIFT', W_('n44', 'fifty', .3) - .1, T_FOUND - .05, yt if V else 100)
     if sid == 'truck': bt('6 MINUTES', 'SHE FINDS IT', T_FOUND + .3, T_OPEN - .05, y1)
     if sid == 'openb': bt('VANILLA, CHOCOLATE', 'AND CHERRY', W_('n44', 'Vanilla', .88) - .2, T_LAUGH2 + .2, y1); bt('EVERYBODY', 'LAUGHS', T_LAUGH2 + .3, T_BACK - .05, y1)
     if sid == 'femke2': bt('"ONLY', 'ICE CREAM"', T_BACK + .3, T_ONEQ - .05, yt if V else 100)
@@ -100,7 +100,7 @@ def overlays(fr, t, sid, c):
     if sid in ('siren', 'count', 'mcount'): cbox(fr, t, _win(t, S('n48') + .4, T_BLACK), fmt(people_out(t)), 0, 'OUT OF THE PORT', 'ON THE PHONE', 485 if V else 206, RED_)
     if sid == 'rott2' and not wall: bt('THE PORT', 'IS GONE', W_('n50', 'gone', .68) - .5, T_FOURK - .05, 485 if V else 690); bt('4,000', 'PEOPLE', T_FOURK, S('n51') - .05, 485 if V else 690)
     if sid == 'tvgen2' and V: bt('"IT WAS', 'NOT US"', S('n51') + .3, T_NBODY - .1, 485); bt('NOBODY', 'SAYS A WORD', T_NBODY + .1, S('n52') - .05, 485)
-    if sid == 'nato': bt('NO TO THE FEDERATION', 'BUT NOT TO NATO', W_('n52', 'never', .36) - .2, W_('n52', 'attack', .62) - .2, 500 if V else 690); bt('ATTACK ON ONE =', 'ATTACK ON ALL', W_('n52', 'attack', .62) - .1, T_RING - .05, 500 if V else 690)
+    if sid == 'nato': bt('NO TO THE FEDERATION' if not V else 'BUT STILL', 'BUT NOT TO NATO' if not V else 'IN NATO', W_('n52', 'never', .36) - .2, W_('n52', 'attack', .62) - .2, 500 if V else 300); bt('ATTACK ON ONE =', 'ATTACK ON ALL', W_('n52', 'attack', .62) - .1, T_RING - .05, 500 if V else 300)
     if sid == 'ringw': bt('WASHINGTON', 'A PHONE IS RINGING', T_RING + .2, S('n53') - .05, yt if V else 100)
     if sid == 'poll':
         act = max([i for i, w in enumerate(['One:', 'Two:', 'Three:']) if t >= W_('n53', w, 0.40 + 0.2 * i)], default=-1); board(fr, t, 'WHAT SHOULD AMERICA DO?', POLL, S('n53') + 0.4, S('end') + (1.4 if PART else 0.1), act=act, accent=AMBER)
