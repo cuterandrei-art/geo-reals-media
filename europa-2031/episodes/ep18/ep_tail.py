@@ -2015,7 +2015,7 @@ def old18(t, kind='look', push=0.0, T=0.0):
         for x, y, z, p in P_: back_(fr, x, y, z, p)
         if k > .22: w = min(1, (k - .22) / .3) * math.exp(-max(0, k - 1.0) * 1.25); fr = (fr.astype(np.float32) * (1 - w) + np.array([255, 253, 246], np.float32) * w).astype(np.uint8)
     if kind == 'column':
-        k = max(0.0, t - T); X = W * (.60 if not V else .56); hh = H * (.34 if not V else .22) * (.55 + .45 * ease(k / 7)); c = (176, 170, 166)
+        k = max(0.0, t - T); X = W * (.60 if not V else .56); hh = H * (.34 if not V else .15) * (.55 + .45 * ease(k / 7)); c = (176, 170, 166)
         ly = np.zeros_like(fr); mk = np.zeros((H, W), np.uint8); hc = 1.0 if not V else .74
         def puff(a, b, rr, cc): cv2.circle(ly, (int(a), int(b)), int(rr), cc, -1, cv2.LINE_AA); cv2.circle(mk, (int(a), int(b)), int(rr), 255, -1, cv2.LINE_AA)
         for q in range(26): u = q / 25; puff(X + 5 * math.sin(q * 1.1 + t * .4), gy - hh * u, (30 + 60 * (1 - u) ** 5 + 16 * u) * hc, mul((222, 212, 204), .84 + .10 * math.sin(q * .9)))
@@ -2798,7 +2798,7 @@ PARTS = {
     1: (0.0, S('n4') - 0.25, '148 SOLDIERS WANT TO SEE THREE LITTLE BEARS'),
     2: (S('n10') - 0.2, S('ch4') - 0.3, 'HE MUST TELL THE ENEMY: YOU HAVE TWO HOURS'),
     3: (S('n20') - 0.2, S('ch7') - 0.3, 'HOW DO YOU EMPTY A BASE WITH A LIE?'),
-    4: (S('n27') - 0.2, S('ch8') - 0.3, '150 PEOPLE IN THE SNOW. 4 MINUTES LEFT'),
+    4: (S('n27') - 0.2, S('ch8') + 2.0, '150 PEOPLE IN THE SNOW. 4 MINUTES LEFT'),
     5: (S('n43') - 0.2, S('n48') - 0.25, 'WHAT IS IN THE ICE CREAM TRUCK?'),
     6: (S('n48') - 0.2, TOTAL, 'EVERYBODY OUT OF THE PORT. NOW'),
 }
