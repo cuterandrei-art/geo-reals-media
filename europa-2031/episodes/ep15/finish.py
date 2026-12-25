@@ -9,9 +9,9 @@ EP = 15                     # episode number; TikTok parts continue the series n
 OFS = 6 * (EP - 1)
 COLD = '00:00 Cold open: 22 June 2036, 21:00'
 THUMBS = [('thumb_a.png', 'THE CLOCK', 'STOPPED', 'A_CLOCK'),
-          ('thumb_b.png', '3 MEN', '2 BRIEFCASES', 'B_3_MEN'),
+          ('thumb_b.png', '3 MEN, 1 BOMB', None, 'B_3_MEN'),
           ('thumb_c.png', 'WHO', 'ANSWERS?', 'C_WHO_ANSWERS')]
-COVER = ('DEAD FOR 3 DAYS', 'ONE MAN KNOWS')
+COVER = ('DEAD 3 DAYS', 'ONE MAN KNOWS')
 os.makedirs(OUTD, exist_ok=True)
 TL = json.load(open('timeline.json'))
 LN = {x['id']: x for x in TL['lines']}

@@ -10,7 +10,7 @@ Title options (A/B test all three in YouTube Studio, all under 60 characters):
 
 Thumbnails (test with the titles; files thumbnail_A/B/C):
   A) Image: the Kremlin clock tower at night, soldiers and tanks in front of it, the hands at 3:31. Words: THE CLOCK / STOPPED. Colours: dark blue, brick red, gold. Emotion: danger.
-  B) Image: a guard, a general and a rich man at a table with two black briefcases. Words: 3 MEN / 2 BRIEFCASES. Colours: black, warm brown, green. Emotion: distrust.
+  B) Image: a guard, a general and a rich man at a table with two black briefcases. Words: 3 MEN, 1 BOMB. Colours: black, warm brown, green. Emotion: distrust.
   C) Image: a red telephone that rings in a dark office. Words: WHO ANSWERS? Colours: dark blue, red, gold. Emotion: suspense.
 
 Description:
@@ -19,8 +19,17 @@ Kremlin power struggle, nuclear briefcase, Stalin's death 1953, the August coup 
 
 EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed after 2026. The president who dies in 2036, Pavel, Sonya, the general, the chief of the guards, the man with the money, the prime minister, Rūta, Jānis, the train in the forest and all events after 2026 are invented.
 
-00:00 Cold open
-(chapter times are filled in chapters.txt)
+00:00 Cold open: 22 June 2036, 21:00
+00:26 Chapter 1 · Turn Off The Bells (19 June 2036 – 03:31)
+01:09 Chapter 2 · Nobody Opens The Door (1 March 1953 – Real History)
+01:54 Chapter 3 · Three Men (19 June 2036 – 05:00)
+02:43 Chapter 4 · Three Briefcases (1991 – 1995 – Real History)
+03:37 Chapter 5 · Three Phone Calls (22 June 2036 – 22:00)
+04:31 Chapter 6 · Two Hundred Kilometres (24 June 2023 – Real Events)
+05:15 Chapter 7 · The Book (23 June 2036 – 08:00)
+06:24 Chapter 8 · When The Clock Stopped (November 1917 – Real History)
+07:02 Chapter 9 · The Bells (24 June 2036 – 02:40)
+08:06 Chapter 10 · No Answer (24 June 2036 – 06:00)
 
 Who should Europe call? Comment one number: 1 the general, he has the tanks · 2 the prime minister, he has the law · 3 nobody, lock the door.
 Next episode: LOOSE NUKES.
