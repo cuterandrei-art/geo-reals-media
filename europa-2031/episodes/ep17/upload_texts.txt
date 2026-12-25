@@ -1,0 +1,58 @@
+EUROPA 2031 · EPISODE 17 · RETURN TO THE BLACK SEA — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 28 Mar
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) 4,000 Soldiers Run After an Ice Cream Truck
+  B) Russia Uses the Bomb. Europe Has Six Hours
+  C) Return to the Black Sea | EUROPA 2031 Ep. 17
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: an ice cream truck at night with glowing notes, a crowd of soldiers runs after it. Words: FOLLOW / THE MUSIC. Colours: dark blue, white, pink, gold. Emotion: disbelief.
+  B) Image: a white box with a chalk dog stands open in a dark wood, and it is empty. Words: BOX 4 / IS EMPTY. Colours: dark green, white, red. Emotion: fear.
+  C) Image: a crane puts a white ice cream truck on a ship at dawn. Words: THE LAST / TRUCK. Colours: orange, blue, white. Emotion: suspense.
+
+Description:
+Russia attacks Moldova over the wrong truck, Europe wins alone in 22 hours, and then a nuclear bomb explodes at 03:12.
+Moldova, Transnistria, the 1940 ultimatum, the war of 1992, the nuclear exercise of 1954: Episode 17 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed after 2026. Nelu and his truck, Colonel Hanna, Kostya, Jānis, Rūta, Mihai, the general, the brigade and all events after 2026 are invented.
+
+00:00 Cold open: 30 June 2036, 02:32
+(chapter times are filled in chapters.txt)
+
+What should Europe do? Comment one number: 1 one bomb, on one Russian base · 2 everything, but not the bomb · 3 leave Moldova.
+Next episode: THE EUROPEAN ANSWER.
+
+Real facts used (everything else is simulation):
+- 26 June 1940, 22:00, Moscow: the Soviet foreign minister gives Romania an ultimatum for Bessarabia and northern Bukovina, with 24 hours to answer. Most of Bessarabia is the Republic of Moldova today. On 28 June, Soviet troops cross the border (https://en.wikipedia.org/wiki/Soviet_occupation_of_Bessarabia_and_Northern_Bukovina; https://istoria.org.ro/tinutul-herta-raptul-teritorial-nejustificat/).
+- The red pencil: the new border is drawn on a small map with a thick red pencil. The Romanian minister in Moscow notes that the line covers a strip of more than 10 km. The town of Herța is not named in the ultimatum, but Soviet tanks enter it on 29 June 1940, and Captain Boroș is killed. Some historians explain the loss with the thick line; others see it differently. Herța is in Ukraine today (https://aurelian-lavric.blogspot.com/2012/02/tinutul-herta-cauzele-ocupatiei.html; https://newsweek.ro/istorie/acum-86-de-ani-rusia-a-furat-basarabia-de-la-romania-tertipul-lui-stalin-pentru-a-smulge-si-tinutul-hertei; https://en.wikipedia.org/wiki/Hertsa_region).
+- 1992, the war on the Dniester: close to 1,000 dead, ceasefire on 21 July 1992 (https://en.wikipedia.org/wiki/Transnistria_War). The story that fighters of both sides drank together at night and agreed not to shoot at each other is told by Military History Now; some readers doubt it, so the video calls it "a strange story" (https://militaryhistorynow.com/2012/07/04/beer-pretzels-and-kalashnikovs-the-1992-drunken-war-in-transnistria/).
+- Russian soldiers are still in Transnistria, about 1,500. The ammunition depot in the village of Cobasna: about 14,000 tons according to a Moldovan report of August 2026 (older estimates: 20,000), much of it long past its date (https://moldpres.md/eng/politics/doc-sis-and-aim-report-debunks-myths-about-real-amount-of-ammunition-at-cobasna; https://en.wikipedia.org/wiki/Cobasna_ammunition_depot).
+- 14 September 1954, 09:33, Totskoye: the Soviet army explodes a real 40-kiloton bomb 350 metres above a field and then sends in troops; 45,000 soldiers take part. The bomb on Hiroshima had about 15 kilotons. Soldiers remember the flash and a black wall of smoke and dust, a pilot remembers a shower and watermelon, and the soldiers sign a promise of silence for 25 years (https://en.wikipedia.org/wiki/Totskoye_nuclear_exercise; Lenta.ru, in Russian: https://lenta.ru/articles/2024/09/14/totz/; Discover: https://www.discovermagazine.com/the-totskoye-nuclear-exercise-exposed-soldiers-to-radiation-to-prepare-for-a-potential-third-world-war-49781).
+- Mileștii Mici, Moldova: an old limestone mine about 15 km from Chișinău, 200 km of tunnels (only a part is used), 40 to 85 metres deep, almost two million bottles, the biggest wine collection in the world by number of bottles. Visitors drive in with their cars, and the streets have the names of wines (National Geographic: https://www.nationalgeographic.com/travel/article/worlds-largest-wine-cellar; Atlas Obscura: https://atlasobscura.com/places/milestii-mici; https://www.amusingplanet.com/2018/09/moldovas-underground-wine-city.html). The door, the street sign and the soldiers in the video are drawn and invented.
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, statements and characters are fictional. The little song is original and made by code. All drawn scenes are made by code and are not real images. Military positions, routes and bridges on the maps of 2036 are schematic. The historical maps show the borders of today.
+
+#EUROPA2031 #Moldova #Geopolitics
+
+Tags (15): EUROPA 2031, Moldova war simulation, Transnistria, Black Sea war, tactical nuclear weapon, 1940 ultimatum, Bessarabia, Hertsa, Transnistria war 1992, Cobasna depot, Totskoye 1954, Milestii Mici, European army, WW3 simulation, geopolitics simulation
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 4.
+Pinned comment: "Six hours, three keys, and nobody else to call. What should Europe do: 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 97–102, 9:16, one a day at 19:30, right after part 96)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"The town that was lost because of a pencil"
+1. Hook: "In 1940, a thick pencil may have moved a town to another country."
+2. The paper: Moscow gives Romania 24 hours. The town of Herța is not on it.
+3. The map: a red line, drawn with a thick pencil. On the ground, it is more than ten kilometres wide.
+4. The tanks: they come anyway. A Romanian captain dies.
+5. Today: Herța is in Ukraine, and most people there still speak Romanian.
+6. End: "In EUROPA 2031, the tanks come back on the same date. Episode 17 is on my channel."
