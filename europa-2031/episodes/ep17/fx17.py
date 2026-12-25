@@ -240,12 +240,12 @@ def scene_fx(fr, glow, sid, t, c):
         x, y = scr(28.7, 47.2, c); lab((28.5, 47.35), 'MOLDOVA', 56 if not V else 62, (255, 240, 200), 1); pulse(fr, x, y, t, GOLD, 170, 3); k = ease((t - S('n5') - .6) / 4.0)
         for a_, b_ in (((36.5, 49.8), (30.8, 47.9)), ((36.2, 46.8), (30.7, 46.9)), ((33.5, 45.2), (30.4, 46.1))): bigarrow(fr, glow, np.array(scr(*a_, c)), np.array(scr(*b_, c)), k, RD, 14)
     if sid in ('bess', 'bess2'):
-        geoline(fr, glow, c, DNI, (120, 180, 240), 4); geoline(fr, glow, c, PRU, (120, 180, 240), 4); lab((25.2, 45.9) if not V else (26.4, 45.9), 'ROMANIA', 60, (255, 236, 190)); a = fade_in(t, W_('n6', 'Bessarabia', .62) - .3, .4) if sid == 'bess' else 1; a > 0 and lab((28.55, 47.05), 'BESSARABIA', 44, (255, 255, 255), a); lab((31.3, 48.6) if not V else (30.4, 48.7), 'SOVIET UNION', 50, (255, 170, 160))
+        geoline(fr, glow, c, DNI, (120, 180, 240), 4); geoline(fr, glow, c, PRU, (120, 180, 240), 4); lab((25.2, 45.9) if not V else (26.4, 45.9), 'ROMANIA', 60, (255, 236, 190)); a = fade_in(t, W_('n6', 'Bessarabia', .62) - .3, .4) if sid == 'bess' else 1; (a > 0 and sid == 'bess') and lab((28.55, 47.05), 'BESSARABIA', 44, (255, 255, 255), a); lab((31.3, 48.6) if not V else (30.4, 48.7), 'SOVIET UNION', 50, (255, 170, 160))
         if sid == 'bess2':
             k = ease((t - T_CROSS) / 2.6); [bigarrow(fr, glow, np.array(scr(*a_, c)), np.array(scr(*b_, c)), k, RD, 14) for a_, b_ in (((30.2, 48.5), (28.4, 47.75)), ((30.7, 47.4), (28.7, 47.0)), ((31.0, 46.3), (29.0, 46.1)), ((28.4, 49.2), (26.5, 48.35)))]; pt((26.26, 48.15), 'HERȚA', 'l' if not V else 't', GOLD, P + 2, fade_in(t, W_('n9', 'Her', .35) - .2, .3))
     if sid in ('pencil', 'herta'):
         kmp = c[2] and abs(scr(26.4, 48.0, c)[1] - scr(26.4, 48.0 + 1 / 111.0, c)[1]); th = ease((t - T_THICK) / 1.2) if sid == 'pencil' else 1.0; w = max(4, int((1.2 + 10.0 * th) * kmp)); u = ease((t - T_PEN) / 2.4) if sid == 'pencil' else 1.0; pth = way(c, PENCIL, u, 260).astype(np.int32); ov = fr.copy(); cv2.polylines(ov, [pth], False, (214, 40, 34), w, cv2.LINE_AA); r = art('pn', lambda: (np.random.default_rng(3).random((H, W, 1)) * .5 + .62).astype(np.float32)); m = (np.abs(ov.astype(np.int16) - fr.astype(np.int16)).max(2) > 4)[..., None]; fr[:] = np.where(m, (fr * .30 + ov * .70 * r).clip(0, 255), fr).astype(np.uint8)
-        lab((25.8, 47.55) if sid == 'pencil' else (26.02, 47.97), 'ROMANIA', 54, (255, 236, 190)); lab((26.6, 48.55) if sid == 'pencil' else (26.40, 48.31), 'SOVIET UNION', 44, (255, 170, 160))
+        lab((25.8, 47.55) if sid == 'pencil' else (26.02, 47.97), 'ROMANIA', 54, (255, 236, 190)); lab((26.6, 48.55) if sid == 'pencil' else (25.98, 48.34), 'SOVIET UNION', 44, (255, 170, 160))
         if sid == 'pencil':
             if u < .999: x, y = pth[-1]; li(fr, (0, 0), (16, -34), (240, 214, 170), 12, x, y, 2.0); li(fr, (16, -34), (110, -230), (196, 40, 36), 30, x, y, 1.6); li(fr, (110, -230), (118, -246), (60, 60, 66), 30, x, y, 1.6)
             if th > .6: p0, p1 = np.array(scr(26.72, 48.20, c)), None; q = np.array(scr(26.72, 48.20 - 5.6 / 111, c)); q2 = np.array(scr(26.72, 48.20 + 5.6 / 111, c)); cv2.line(fr, tuple(q.astype(int)), tuple(q2.astype(int)), WHT, 5, cv2.LINE_AA); [cv2.line(fr, (int(z[0] - 16), int(z[1])), (int(z[0] + 16), int(z[1])), WHT, 5, cv2.LINE_AA) for z in (q, q2)]; pill(fr, '10 KM', q2[0] + 30, q2[1] - 30, P + 8, (20, 10, 0), (240, 170, 70), fade_in(t, T_THICK + .7, .3), 'lm')
@@ -268,7 +268,7 @@ def scene_fx(fr, glow, sid, t, c):
         q0 = scr(*BRUX, c); q1 = scr(*WASH, c) if not V else (150, 1130); pt(BRUX, 'BRUSSELS', 't', BL, P + 2); u = ease((t - S('n13') - .5) / 1.6); pth = bez(np.array(q0), np.array(q1), .18, 80); m = max(2, int(79 * u)); no = t > W_('n13', 'sorry', .75) - .2; col = RD if no else GOLD; dashed(fr, [tuple(v) for v in pth[:m:2]], col, 5, 8); a = fade_in(t, S('n13') + 1.6, .3)
         if not V: pt(WASH, 'WASHINGTON', 'b', BL, P + 2, a)
         elif a > .15: cv2.circle(fr, (150, 1130), 70, mul((24, 34, 56), a), -1, cv2.LINE_AA); cv2.circle(fr, (150, 1130), 70, mul(col, a), 5, cv2.LINE_AA); fl = art('flW', lambda: np.dstack([cv2.resize(np.asarray(Image.open(os.path.join(A, 'flags', 'us.png')).convert('RGB')), (92, 58)), np.full((58, 92), 255, np.uint8)])); blit(fr, fl, 150, 1130, a, 'cm'); blit(fr, text_spr('WASHINGTON', 'osw', 36, (255, 255, 255), 700, stroke=3), 150, 1006, a, 'ct')
-        (u > .9 and not no) and pulse(fr, *q1, t, GOLD, 130, 3); b = fade_in(t, W_('n13', 'ships', .85) - .4, .4); sx, sy = scr(131, 21, c) if not V else (900, 1130)
+        (u > .9 and not no) and pulse(fr, *q1, t, GOLD, 130, 3); b = fade_in(t, W_('n13', 'ships', .85) - .4, .4); sx, sy = scr(119, 20, c) if not V else (900, 1130)
         if b > .1: [shipicon(fr, sx + (i % 3 - 1) * 58, sy + (i // 3) * 44 - 20, 17, mul((190, 210, 240), b)) for i in range(6)]; pulse(fr, sx, sy, t, BL, 150, 3); blit(fr, text_spr('THE AMERICAN FLEET', 'osw', 38 if not V else 34, (255, 255, 255), 700, stroke=3), sx, sy - 100, b, 'cm')
     if sid == 'vote21':
         for i, k in enumerate(VORD):
@@ -285,15 +285,15 @@ def scene_fx(fr, glow, sid, t, c):
         for i in range(90): u = ((t - T_BRID) * .34 + i / 90) % 1; b = BRIDG[i % 6]; x, y = scr(*b, c); sx, sy = x - (560 + 200 * r.random()) * (1 if not V else .8), y + (r.random() - .5) * 420; xx, yy = sx + (x - sx) * u, sy + (y - sy) * u; ci(fr, 0, 0, 4, (150, 200, 255), xx, yy); cv2.circle(glow, (int(xx), int(yy)), 8, (40, 80, 140), -1)
         for i, b in enumerate(BRIDG):
             x, y = scr(*b, c); k = t - (T_BRID + .5 + .42 * i); cv2.rectangle(fr, (int(x - 26), int(y - 7)), (int(x + 26), int(y + 7)), (230, 226, 210) if k < 0 else (90, 86, 80), -1); k > 0 and (draw_blast(fr, glow, x, y, k, 20), x_mark(fr, x, y, 24))
-        pt(CHIS, 'CHIȘINĂU', 'b', BL, P + 2); pt(TIRA, 'TIRASPOL', 'r' if not V else 'b', RD, P + 2)
+        pt(CHIS, 'CHIȘINĂU', 'b', BL, P + 2); pt(TIRA, 'TIRASPOL', 'r' if not V else 't', RD, P + 2)
     if sid == 'strip':
-        ps = scr_polys({'XTN'}, c); w = .5 + .5 * math.sin(t * 4); cv2.polylines(fr, ps, True, (255, 110, 90), 4 + int(3 * w), cv2.LINE_AA); cv2.polylines(glow, ps, True, (150, 40, 30), 8); [x_mark(fr, *scr(*b, c), 20) for b in BRIDG]; pt(TIRA, '9,000 ALONE', 'r' if not V else 'b', RD, P + 6); pt(CHIS, 'CHIȘINĂU', 'b', BL, P)
+        ps = scr_polys({'XTN'}, c); w = .5 + .5 * math.sin(t * 4); cv2.polylines(fr, ps, True, (255, 110, 90), 4 + int(3 * w), cv2.LINE_AA); cv2.polylines(glow, ps, True, (150, 40, 30), 8); [x_mark(fr, *scr(*b, c), 20) for b in BRIDG]; pt(TIRA, '9,000 ALONE', 'r' if not V else 't', RD, P + 6); pt(CHIS, 'CHIȘINĂU', 'b', BL, P)
     if sid == 'range':
         x, y = pt(CRIM, 'THE MISSILE', 'b', RD, P + 6); q = pt(FIELD, "HANNA'S BRIGADE", 't' if not V else 't', BL, P + 6); pulse(fr, x, y, t, RD, 130, 3); pulse(fr, *q, t, BL, 100, 2); pth = bez(np.array((x, y)), np.array(q), -.22, 60); u = ease((t - T_HAN - .2) / 1.8); m = max(2, int(59 * u)); dashed(fr, [tuple(v) for v in pth[:m:2]], RD, 6, 9); lab((31.2, 45.4) if not V else (30.7, 45.2), 'BLACK SEA', 48, (150, 190, 240))
     if sid == 'sea2':
         a = fade_in(t, S('n50') + .3, .3); b = fade_in(t, S('n50') + 1.6, .3); p1 = (30.45, 44.25)
-        if a > 0: x, y = pt(p1, '2031 · 03:12', 'r' if not V else 'b', AMBER, P + 6, a); pulse(fr, x, y, t, AMBER, 170, 3)
-        if b > 0: x, y = pt(FIELD, '2036 · 03:12', 'r' if not V else 't', RD, P + 6, b); pulse(fr, x, y, t, RD, 170, 3)
+        if a > 0: x, y = pt(p1, '2031 · 03:12', 'r', AMBER, P + 6, a); pulse(fr, x, y, t, AMBER, 170, 3)
+        if b > 0: x, y = pt(FIELD, '2036 · 03:12', 'r', RD, P + 6, b); pulse(fr, x, y, t, RD, 170, 3)
         pt(CONS, 'CONSTANȚA', 'l' if not V else 'l', BL, P)
     if sid == 'keys' and not V: pt(LUXB, 'LUXEMBOURG', 'b', BL, P)
     if sid == 'poll': pt(MOSCOW, 'MOSCOW', 't', RD, P); x, y = pt(FIELD, 'MOLDOVA', 'b', RD, P); pulse(fr, x, y, t, RD, 170, 3)
