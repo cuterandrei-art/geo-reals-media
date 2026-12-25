@@ -219,7 +219,7 @@ def scene_fx(fr, glow, sid, t, c):
         if 0 < k < 1.4: cv2.circle(fr, (int(x0), int(y0)), int(W * .6 * k), mul((255, 170, 100), max(0, 1 - k / 1.4)), 4, cv2.LINE_AA)
         pt(MOSCOW, 'MOSCOW', 't', RD, P)
     if sid == 'road':
-        u = .30 + .66 * ease((t - S('n40') - 1.0) / 8.0); pth = way(c, M4B, u); cv2.polylines(fr, [pth.astype(np.int32)], False, AMBER, 7, cv2.LINE_AA); cv2.polylines(glow, [pth.astype(np.int32)], False, (120, 70, 20), 9); [dot(fr, glow, *pth[int(139 - 3 * k)], 11 if k == 0 else 7, GOLD, 1.0) for k in range(16)]; x, y = pt(MOSCOW, 'MOSCOW', 't', RD, P + 4); pulse(fr, x, y, t, RD, 130, 3); pt(M200, 'HERE THEY TURNED AROUND IN 2023', 'r' if not V else 'b', WHT, P - 6, fade_in(t, W_('n40', 'time', .75), .4))
+        u = (.30 if V else .52) + (.66 if V else .44) * ease((t - S('n40') - 1.0) / 8.0); pth = way(c, M4B, u); cv2.polylines(fr, [pth.astype(np.int32)], False, AMBER, 7, cv2.LINE_AA); cv2.polylines(glow, [pth.astype(np.int32)], False, (120, 70, 20), 9); [dot(fr, glow, *pth[int(139 - 3 * k)], 11 if k == 0 else 7, GOLD, 1.0) for k in range(16)]; x, y = pt(MOSCOW, 'MOSCOW', 't', RD, P + 4); pulse(fr, x, y, t, RD, 130, 3); pt(M200, 'HERE THEY TURNED AROUND IN 2023', 'r' if not V else 'b', WHT, P - 6, fade_in(t, W_('n40', 'time', .75), .4))
     if sid == 'bases':
         x0, y0 = scr(*MOSCOW, c); T0 = W_('n48', 'One', .55); n = len(SITES)
         for i, p in enumerate(SITES):
@@ -234,6 +234,6 @@ def scene_fx(fr, glow, sid, t, c):
         x, y = pt(FOR1, 'THE TRAIN', 't', RD, P + 2); pulse(fr, x, y, t, RD, 120, 3); ps = scr_polys({'LVA'}, c)
         p = np.concatenate(ps) if ps else None
         if p is not None: q = p[np.argmin(np.hypot(p[:, 0] - x, p[:, 1] - y))]; k = fade_in(t, W_('n50', 'thirty', .12), .5); dashed(fr, [(x + (q[0] - x) * i / 16 * k, y + (q[1] - y) * i / 16 * k) for i in range(17)], WHT, 4, 8); pill(fr, '30 KM', (x + q[0]) / 2, (y + q[1]) / 2 + 46, P + 8, (20, 10, 0), (240, 170, 70), k, 'cm')
-        X, Y = scr(27.55, 56.62, c); blit(fr, text_spr('LATVIA', 'osw', 54, (190, 212, 255), 700, stroke=3), X, Y, .9, 'cm'); X, Y = scr(28.75, 56.62, c); blit(fr, text_spr('RUSSIA', 'osw', 54, (255, 170, 160), 700, stroke=3), X, Y, .9, 'cm')
+        X, Y = scr(27.55 if not V else 27.42, 56.62 if not V else 57.22, c); blit(fr, text_spr('LATVIA', 'osw', 54, (190, 212, 255), 700, stroke=3), X, Y, .9, 'cm'); X, Y = scr(28.75 if not V else 28.55, 56.62 if not V else 57.22, c); blit(fr, text_spr('RUSSIA', 'osw', 54, (255, 170, 160), 700, stroke=3), X, Y, .9, 'cm')
     if sid == 'poll':
         p = pt(BRUX, 'BRUSSELS', 'b', BL, P); q = pt(MOSCOW, 'MOSCOW', 'b', RD, P); pth = bez(p, q, .18, 60); dashed(fr, [tuple(v) for v in pth[::2]], GOLD, 4, 8); k = (t * .6) % 1; dot(fr, glow, *pth[int(59 * k)], 7, GOLD, 1.2)

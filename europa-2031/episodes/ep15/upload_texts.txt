@@ -1,0 +1,62 @@
+EUROPA 2031 · EPISODE 15 · THE KREMLIN CLOCK — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 14 Mar
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) The Man in the Kremlin Has Been Dead for 3 Days
+  B) Who Has Russia's Nuclear Codes Now?
+  C) Three Men, One Kremlin | EUROPA 2031 Ep. 15
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: the Kremlin clock tower at night, soldiers and tanks in front of it, the hands at 3:31. Words: THE CLOCK / STOPPED. Colours: dark blue, brick red, gold. Emotion: danger.
+  B) Image: a guard, a general and a rich man at a table with two black briefcases. Words: 3 MEN / 2 BRIEFCASES. Colours: black, warm brown, green. Emotion: distrust.
+  C) Image: a red telephone that rings in a dark office. Words: WHO ANSWERS? Colours: dark blue, red, gold. Emotion: suspense.
+
+Description:
+The man in the Kremlin is dead, Russia's nuclear codes have three owners, and an old clock keeper knows that somebody signed an order after the death.
+Kremlin power struggle, nuclear briefcase, Stalin's death 1953, the August coup of 1991, the Wagner march of 2023: Episode 15 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed after 2026. The president who dies in 2036, Pavel, Sonya, the general, the chief of the guards, the man with the money, the prime minister, Rūta, Jānis, the train in the forest and all events after 2026 are invented.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+Who should Europe call? Comment one number: 1 the general, he has the tanks · 2 the prime minister, he has the law · 3 nobody, lock the door.
+Next episode: LOOSE NUKES.
+
+Real facts used (everything else is simulation):
+- 1 March 1953: Stalin does not come out of his room. The staff later say that they were too scared to disturb him; somebody goes in at about 22:30, and doctors come only the next day. He dies on 5 March. Some historians doubt the story about the fear (Smithsonian: https://www.smithsonianmag.com/history/true-story-death-stalin-180965119/; History Today: https://www.historytoday.com/archive/months-past/death-joseph-stalin).
+- 26 June 1953: at a meeting of the Presidium, Malenkov presses a button and Marshal Zhukov comes in with armed officers to arrest Beria. He is executed in December (History Today: https://www.historytoday.com/node/48449; Seventeen Moments in Soviet History: https://soviethistory.msu.edu/1954/succession-to-stalin/).
+- If the Russian president dies, the prime minister takes over for a time and a new election must be held within three months (Constitution of the Russian Federation, Article 92: https://www.departments.bucknell.edu/russian/const/ch4.html).
+- The three nuclear briefcases (president, minister of defence, chief of the general staff), and the officers at Foros who were cut off at 16:32 on 18 August 1991 (The Moscow Times: https://www.themoscowtimes.com/archive/whose-nuclear-button). Gorbachev's set was flown to Moscow on 19 August; "73 hours without the nuclear briefcase" is the count of Novaya Gazeta (https://novayagazeta.ru/articles/2026/03/02/73-chasa-bez-iadernogo-chemodanchika). Chernyaev's diary: https://foreignpolicy.com/2011/06/20/three-days-in-foros/.
+- 25 January 1995: a Norwegian research rocket for the study of the northern lights sets off an alarm in Russia. Norway had told the Russian foreign ministry, but the radar operators did not know. It is the only known case in which a president opened the nuclear briefcase in an alarm (Smithsonian: https://www.smithsonianmag.com/smart-news/when-russian-radar-mistook-a-norwegian-scientific-rocket-for-a-us-missile-the-world-narrowly-avoided-nuclear-war-180985836/; https://en.wikipedia.org/wiki/Norwegian_rocket_incident).
+- Russia has about 4,400 warheads in its military stockpile (Bulletin of the Atomic Scientists, May 2026: https://thebulletin.org/2026/05/russian-nuclear-weapons-2026/).
+- 24 June 2023: Yevgeny Prigozhin says that his Wagner fighters are 200 km from Moscow and turns them around after a deal (Al Jazeera: https://www.aljazeera.com/news/2023/6/24/wagner-boss-says-march-on-moscow-halted-to-avoid-bloodshed; PBS/AP: https://www.pbs.org/newshour/world/prigozhin-orders-wagner-mercenaries-to-halt-march-on-moscow-retreat-from-russia).
+- A second Wagner group gets to about 100 km from the nuclear base Voronezh-45, where the trail goes cold. Ukraine's military intelligence chief says that the fighters reached the base and that the doors were closed; the White House could not corroborate it (Reuters, in the Inquirer: https://newsinfo.inquirer.net/1800029/wagner-fighters-neared-russian-nuclear-base-during-revolt; The Moscow Times: https://www.themoscowtimes.com/2023/07/11/wagner-neared-russian-nuclear-base-during-rebellion-reuters-a81796).
+- 2 November 1917 (old calendar): a shell hits the Kremlin clock and it stops for almost a year. In August and September 1918 the watchmaker Nikolai Behrens repairs it with a new 32 kg gold-plated pendulum, and the bells play the Internationale. Today they play the national anthem (https://en.wikipedia.org/wiki/Kremlin_Clock; Spasskaya Tower Festival: https://spasstower.ru/en/news/20201007330/; Russia Beyond: https://www.rbth.com/arts/2016/12/31/10-facts-about-the-kremlin-clock-russias-new-year-symbol_659788).
+- Soviet television and Swan Lake: linked to the deaths of leaders in 1982, 1984 and 1985 (Sky History: https://www.history.co.uk/articles/swan-lakes-link-to-political-turmoil-in-the-soviet-union).
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, statements and characters are fictional. The tower, the clock room, the book, the phones, the bells and the forest are drawn by code and are not real images. The nuclear bases on the map of 2036 are schematic points, not real addresses.
+
+#EUROPA2031 #Russia #Geopolitics
+
+Tags (15): EUROPA 2031, Kremlin, nuclear briefcase, Cheget, Russia nuclear codes, Kremlin clock, death of Stalin, Beria arrest, August coup 1991, Norwegian rocket incident, Wagner march on Moscow, Voronezh-45, Swan Lake Russia, WW3 simulation, geopolitics simulation
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 3.
+Pinned comment: "Three men say: I am Russia. Who would you call: 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 85–90, 9:16, one a day at 19:30, right after part 84)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"The day a president opened the nuclear briefcase"
+1. Hook: "On 25 January 1995, a rocket for the northern lights almost looked like a war."
+2. The rocket: four stages, from the Norwegian island of Andøya, to study the northern lights over Svalbard.
+3. The mistake: Norway had told the Russian foreign ministry. Nobody told the radar operators.
+4. The clock: about ten minutes to decide. The briefcase is open.
+5. The end: after 24 minutes, the rocket falls into the sea near Spitsbergen, exactly as planned.
+6. End: "In EUROPA 2031, three men fight for that briefcase. Episode 15 is on my channel."

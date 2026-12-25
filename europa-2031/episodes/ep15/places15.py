@@ -9,7 +9,7 @@ def kmv(h, v): return v if V else h
 
 FLAT = cam(0, 0, 2000)
 LUX_A, LUX_B = cam(kmv(6.9, 6.17), kmv(49.66, 49.55), kmv(230, 190)), cam(kmv(6.7, 6.17), kmv(49.65, 49.57), kmv(180, 150))
-RU_A, RU_B = cam(kmv(86, 84), kmv(61.5, 60.0), kmv(5600, 5600)), cam(kmv(84, 82), kmv(61.5, 60.0), kmv(5200, 5250))
+RU_A, RU_B = cam(kmv(86, 57), kmv(61.5, 59.0), kmv(5600, 5000)), cam(kmv(84, 56), kmv(61.5, 59.0), kmv(5200, 4700))
 ART = ('open', 'call', 'page1', 'ambul', 'morning', 'door53', 'table', 'men', 'dacha', 'deal', 'cases', 'phone', 'vault', 'news', 'book', 'order', 'soup', 'split3', 'c1917', 'repair', 'song', 'square', 'near', 'bells', 'quiet', 'dust', 'dawn', 'forest')      # drawn scenes: no map underneath
 SCENES = [
     dict(id='open', t0=0.0, t1=S('title'), a=FLAT, b=FLAT),
@@ -21,11 +21,11 @@ _CH = [('ch1', [F_('call', 'n1'), F_('page1', 'n3'), F_('ambul', 'n4'), F_('morn
        ('ch3', [F_('men', 'n11'), F_('dacha', 'n15'), F_('deal', 'n16')]),
        ('ch4', [F_('cases', 'n18'),
                 ('rocket95', 'n19', cam(kmv(24, 23), kmv(72.6, 72.6), kmv(1950, 1600)), cam(kmv(23, 22), kmv(73.0, 73.0), kmv(1750, 1450))),
-                ('foros', 'n21', cam(kmv(39.0, 36.0), kmv(50.4, 50.4), kmv(1750, 1500)), cam(kmv(39.0, 36.0), kmv(50.6, 50.6), kmv(1580, 1380)))]),
+                ('foros', 'n21', cam(kmv(39.0, 36.0), kmv(49.6, 50.4), kmv(2300, 1500)), cam(kmv(39.0, 36.0), kmv(49.6, 50.6), kmv(2120, 1380)))]),
        ('ch5', [F_('phone', 'n23'),
                 ('world', 'n25b', cam(kmv(20, 20), kmv(50, 47), kmv(9800, 10500)), cam(kmv(20, 20), kmv(50, 47), kmv(9100, 9800))),
                 ('keys', 'n26', LUX_A, LUX_B)]),
-       ('ch6', [('march', 'n27', cam(kmv(43.0, 40.0), kmv(51.6, 51.6), kmv(1180, 980)), cam(kmv(42.6, 40.0), kmv(51.6, 51.6), kmv(1060, 900))),
+       ('ch6', [('march', 'n27', cam(kmv(42.0, 40.0), kmv(50.9, 51.6), kmv(1620, 1000)), cam(kmv(42.0, 40.0), kmv(51.0, 51.6), kmv(1480, 920))),
                 F_('vault', 'n30')]),
        ('ch7', [F_('news', 'n31'), F_('book', 'n32'), F_('order', 'n33'), F_('soup', 'n34'), ('viral', 'n35', RU_A, RU_B), F_('split3', 'n35b')]),
        ('ch8', [F_('c1917', 'n37'), F_('repair', 'n38'), F_('song', 'n39')]),

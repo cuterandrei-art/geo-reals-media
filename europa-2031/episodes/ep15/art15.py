@@ -138,7 +138,7 @@ def _tower(u, cx, gy, sky, lit):
     return im
 
 
-TV_H = (0.70, 0.60, 915) if not V else (0.74, 0.50, 1250)                                 # the usual view of the tower: scale, centre, ground
+TV_H = (0.65, 0.60, 925) if not V else (0.68, 0.50, 1275)                                 # the usual view of the tower: scale, centre, ground
 
 
 def tower(t, hm, u=None, cx=None, gy=None, sky='night', lit=1.0, ring=0.0):
@@ -171,7 +171,7 @@ def soldier(fr, x, y, s, c, d=1, aim=True):
 def square(t, T0, T_CEASE, T_FIRE, near=False, push=0.0):
     """three armies in front of the tower; bells stop the shooting, one tank starts it again"""
     dead = t > T_FIRE; lit = 1.0 if not dead else max(0.0, 1 - (t - T_FIRE - 0.25) / 0.5) if t > T_FIRE + .25 else 1.0; ring = fade_in(t, T_CEASE, 0.3) * (1 if not dead else max(0, 1 - (t - T_FIRE) / .3)); hm = 3 + min(31, 20 + 11 * max(0, t - T0) / max(1, T_FIRE - T0)) / 60
-    u, cx, gy = (TV_H if not near else ((1.06, .60, 1000) if not V else (0.98, .5, 1250))); fr, glow = tower(t, hm, u, cx, gy, 'night', lit, ring); X, s = cx * W, u * (0.86 if not near else .74); rng = np.random.default_rng(70); fight = (T0 + 1.0 < t < T_CEASE + .2)
+    u, cx, gy = (TV_H if not near else ((.92, .60, 985) if not V else (0.86, .5, 1272))); fr, glow = tower(t, hm, u, cx, gy, 'night', lit, ring); X, s = cx * W, u * (0.86 if not near else .74); rng = np.random.default_rng(70); fight = (T0 + 1.0 < t < T_CEASE + .2)
     for q in range(3): rusflag(fr, X + ((-760, -235, 640) if not V else (-600, -235, 440))[q] * u, gy + 4, u * 1.75, t, q)
     ent = ease((t - T0) / 3.0); gx = lambda g: X + ((-20 if g == 0 else -590 if g == 1 else 560)) * u
     for i in range(9): soldier(fr, X + (-120 + 30 * i) * u, gy + 6 + 5 * (i % 2), s * .72, (52, 56, 70), -1 if i < 5 else 1, ring < .5)          # the guards at the gate
@@ -364,16 +364,16 @@ def cases(t, marks, op, push=0.0):
 
 # ---- the red phone in Brussels
 def redphone(t, ring=0.0, lift=0.0, push=0.0):
-    fr = art('rphone', _rphone).copy(); glow = np.zeros_like(fr); x, y, s = (W * .36, H * .80, 1.55) if not V else (W * .5, H * .645, 1.45); sh = 4 * math.sin(t * 60) * ring; c = (196, 34, 30); cv2.ellipse(fr, (int(x), int(y + 6)), (int(210 * s), int(26 * s)), 0, 0, 360, (30, 20, 16), -1, cv2.LINE_AA)
+    fr = art('rphone', _rphone).copy(); glow = np.zeros_like(fr); x, y, s = (W * .36, H * .72, 1.55) if not V else (W * .5, H * .645, 1.22); sh = 4 * math.sin(t * 60) * ring; c = (196, 34, 30); cv2.ellipse(fr, (int(x), int(y + 6)), (int(210 * s), int(26 * s)), 0, 0, 360, (30, 20, 16), -1, cv2.LINE_AA)
     pg(fr, [(-170, 0), (170, 0), (118, -124), (-118, -124)], c, x + sh, y, s); pg(fr, [(-170, 0), (170, 0), (166, 14), (-166, 14)], mul(c, .6), x + sh, y, s); ci(fr, 0, -56, 47, (236, 232, 222), x + sh, y, s); ci(fr, 0, -56, 19, c, x + sh, y, s); [ci(fr, 34 * math.cos(q * .56 - 2.6), -56 + 34 * math.sin(q * .56 - 2.6), 6.5, (90, 30, 28), x + sh, y, s) for q in range(10)]; [pg(fr, [(q - 20, -124), (q + 20, -124), (q + 14, -146), (q - 14, -146)], mul(c, .8), x + sh, y, s) for q in (-78, 78)]
-    up = 118 * lift + 12 * ring * abs(math.sin(t * 25)); hy = y - up * s; pg(fr, [(-176, -138), (-126, -168), (126, -168), (176, -138), (170, -196), (110, -206), (-110, -206), (-170, -196)], mul(c, 1.08), x + sh, hy, s); [pg(fr, [(q - 34, -132), (q + 34, -132), (q + 28, -160), (q - 28, -160)], mul(c, .74), x + sh, hy, s) for q in (-146, 146)]
+    up = (118 if not V else 70) * lift + 12 * ring * abs(math.sin(t * 25)); hy = y - up * s; pg(fr, [(-176, -138), (-126, -168), (126, -168), (176, -138), (170, -196), (110, -206), (-110, -206), (-170, -196)], mul(c, 1.08), x + sh, hy, s); [pg(fr, [(q - 34, -132), (q + 34, -132), (q + 28, -160), (q - 28, -160)], mul(c, .74), x + sh, hy, s) for q in (-146, 146)]
     if lift > .5: pts = [(x + (150 + 16 * math.sin(k * .9 + 0)) * s, hy - 140 * s + (y - 20 * s - hy + 140 * s) * k / 22) for k in range(23)]; cv2.polylines(fr, [np.round(pts).astype(np.int32)], False, mul(c, .55), 7, cv2.LINE_AA)
     if ring > 0 or lift > .5: [cv2.ellipse(fr, (int(x + (0 if ring > 0 else 170 * s)), int(hy - 170 * s)), (int((150 if ring > 0 else 50) * s + 46 * q * s), int((90 if ring > 0 else 50) * s + 40 * q * s)), 0, 205 if ring > 0 else -60, 335 if ring > 0 else 60, mul((255, 206, 120), (.35 + .65 * math.sin(t * (18 if ring > 0 else 9) - q) ** 2) * max(ring, lift)), 6, cv2.LINE_AA) for q in range(3)]
     ring > 0 and cv2.circle(glow, (int(x), int(hy - 160 * s)), int(200 * s), mul((120, 20, 14), ring * (.5 + .5 * math.sin(t * 18))), -1); return _push(fin(fr, glow), push, .6)
 
 
 def _rphone():
-    im = grad(H, W, (26, 34, 60), (18, 22, 38)); ty = int(H * (.78 if not V else .63)); r = np.random.default_rng(6); x0, y0, x1, y1 = (int(W * .05), int(H * .12), int(W * .58), int(H * .56)) if not V else (int(W * .08), int(H * .255), int(W * .92), int(H * .455)); v = grad(y1 - y0, x1 - x0, (14, 20, 44), (60, 70, 104))
+    im = grad(H, W, (26, 34, 60), (18, 22, 38)); ty = int(H * (.70 if not V else .63)); r = np.random.default_rng(6); x0, y0, x1, y1 = (int(W * .05), int(H * .12), int(W * .56), int(H * .50)) if not V else (int(W * .08), int(H * .255), int(W * .92), int(H * .455)); v = grad(y1 - y0, x1 - x0, (14, 20, 44), (60, 70, 104))
     for q in range(16): bx = int((x1 - x0) * q / 15) - 30; bh = int((y1 - y0) * (.2 + .4 * r.random())); cv2.rectangle(v, (bx, y1 - y0 - bh), (bx + 66, y1 - y0), (20, 26, 46), -1); [cv2.rectangle(v, (bx + 8 + 14 * (j % 4), y1 - y0 - bh + 12 + 20 * (j // 4)), (bx + 15 + 14 * (j % 4), y1 - y0 - bh + 22 + 20 * (j // 4)), (255, 214, 140), -1) for j in range(24) if r.random() < .4]
     im[y0:y1, x0:x1] = v; cv2.rectangle(im, (x0, y0), (x1, y1), (70, 78, 100), 10); [cv2.line(im, (x0 + (x1 - x0) * q // 3, y0), (x0 + (x1 - x0) * q // 3, y1), (70, 78, 100), 7) for q in (1, 2)]; cv2.rectangle(im, (0, ty), (W, H), (84, 58, 42), -1); cv2.rectangle(im, (0, ty), (W, ty + 12), (124, 88, 64), -1); return (im * .72).astype(np.uint8)
 
@@ -469,7 +469,7 @@ def forest(t, T_OFF, push=0.0):
     for k in range(3): mx = W * (.36 + .10 * k) if not V else W * (.50 + .16 * k); my = gy + (100 + 30 * k) * s; li(fr, (0, 0), (0, -150), (120, 128, 136), 7, mx, my, s); cv2.ellipse(fr, (int(mx), int(my - 160 * s)), (int(24 * s), int(34 * s)), 0, 0, 360, (62, 70, 80), -1, cv2.LINE_AA); cv2.circle(fr, (int(mx), int(my - 160 * s)), 5, mul((90, 230, 140), .4 + .6 * (int(t * 2 + k) % 2)), -1, cv2.LINE_AA)
     by = H * (1.02 if not V else .70); bust(fr, 'janis', W * (.17 if not V else .20), by, 620 if not V else 500, 1, .80)
     if V: fr[int(by):] = (fr[int(by):] * .8).astype(np.uint8); cv2.rectangle(fr, (0, int(by) - 26), (int(W * .56), int(by) + 8), (74, 66, 58), -1)
-    wx, wy, ww = (int(W * .40), int(H * .22), int(W * .54)) if not V else (70, 520, W - 140); rect(fr, wx, wy - 62, wx + ww, wy + 62, (6, 12, 14), .72); xs = np.linspace(0, 1, 260); tt = t - (1 - xs) * 3.2; am = np.where(tt < T_OFF, 1.0, np.maximum(0, 1 - (tt - T_OFF) / .35)); yy = wy + 40 * am * np.sin(tt * 34) * (.75 + .25 * np.sin(tt * 5.1)) + 2 * np.sin(tt * 90 + xs * 40)
+    wx, wy, ww = (int(W * .40), int(H * .22), int(W * .54)) if not V else (70, 572, W - 140); rect(fr, wx, wy - 62, wx + ww, wy + 62, (6, 12, 14), .72); xs = np.linspace(0, 1, 260); tt = t - (1 - xs) * 3.2; am = np.where(tt < T_OFF, 1.0, np.maximum(0, 1 - (tt - T_OFF) / .35)); yy = wy + 40 * am * np.sin(tt * 34) * (.75 + .25 * np.sin(tt * 5.1)) + 2 * np.sin(tt * 90 + xs * 40)
     cv2.polylines(fr, [np.stack([wx + xs * ww, yy], 1).astype(np.int32)], False, (110, 240, 160) if t < T_OFF + .4 else (255, 90, 70), 4, cv2.LINE_AA); blit(fr, text_spr('GENERATOR' if t < T_OFF + .4 else 'NO SOUND', 'mono', 24, (110, 240, 160) if t < T_OFF + .4 else (255, 90, 70), 500), wx + 16, wy - 56, 1); return _push(fin(fr, glow), push, .6)
 
 
