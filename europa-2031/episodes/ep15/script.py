@@ -131,8 +131,8 @@ LINES = [
     N("n43", "Until we call you, said the voice. But nobody has ever called. So Pavel does not wait any more. He turns on the bells.",
       "Until we call you, said the voice. But nobody has ever called. So Pahvel does not wait any more. He turns on the bells.", 2.2),
     N("n44", "And down on the square, the shooting stops. For one minute, everybody looks up."),
-    N("n45", "Then one tank fires. The light behind the clock goes out. And the hands stand still. At 3:31.",
-      "Then one tank fires. The light behind the clock goes out. And the hands stand still. At three thirty-one.", 0.6),
+    N("n45", "Then one tank fires. The lights on the clock go out. And the hands stand still. At 3:31.",
+      "Then one tank fires. The lights on the clock go out. And the hands stand still. At three thirty-one.", 0.6),
     ST("so2", "SO", "Grandpa? Grandpa!", "Деда? Деда!", "SONYA · 03:32", "ru", "RU", 0.6),
     N("n46", "She finds him on the stairs, white with dust. He is alive, and he is holding the book. What time is it, he asks.", gap=0.6),
 
