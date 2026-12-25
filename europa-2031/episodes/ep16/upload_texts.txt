@@ -1,0 +1,58 @@
+EUROPA 2031 · EPISODE 16 · LOOSE NUKES — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 21 Mar
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) Russia Has 12 Nukes on a Train. One Is Missing
+  B) An €11 Padlock vs 11 Nuclear Bombs
+  C) Who Stole the Bomb? | EUROPA 2031 Ep. 16
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: a young man with a lamp in front of white numbered boxes, the last place is empty and red. Words: 11 OF 12 / ONE IS MISSING. Colours: dark green, white, red. Emotion: shock.
+  B) Image: a new brass padlock with a price tag of 11 euros on the door of a military train. Words: €11 LOCK / 11 NUKES. Colours: dark green, gold, red. Emotion: disbelief.
+  C) Image: a security camera picture of an ice cream truck at a petrol station, a small boy waves. Words: ICE CREAM? Colours: pale blue, white, pink. Emotion: suspense.
+
+Description:
+A nuclear train in Russia has no guards, one warhead is missing, and Brussels, Washington and Beijing share one crisis line to find it.
+Loose nukes, stolen uranium in Murmansk 1993, Project Sapphire in Kazakhstan 1994, the six lost warheads of 2007: Episode 16 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed after 2026. The train in the forest, Jānis, Kostya and the dog, Sonya, Lena, Rūta, the general, the prime minister, the man with the money, the white truck and all events after 2026 are invented.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+Who has the bomb? Comment one number: 1 the man with the money · 2 the general himself · 3 somebody that we have not met yet.
+Next episode: RETURN TO THE BLACK SEA.
+
+Real facts used (everything else is simulation):
+- 27 November 1993, Sevmorput shipyard, Murmansk: a navy captain climbs through a hole in the fence, saws through a padlock on the back door and takes about 4.5 kg of enriched uranium (fuel for ship reactors). The thieves leave the door open, so the theft is noticed soon. The fuel is found about six months later in a garage. The military prosecutor says that potatoes were guarded better, and that without the open door the theft could have been hidden for ten years or longer (William C. Potter, "Before the Deluge?", 1995: https://www.bits.de/NRANEU/NonProliferation/docs/potter_smuggling1995.htm; GlobalSecurity: https://www.globalsecurity.org/military/world/russia/murmansk.htm; The Christian Science Monitor: https://csmonitor.com/1995/0825/25012.html).
+- 1994, Project Sapphire: about 600 kg of highly enriched uranium in a factory in Kazakhstan, behind an old padlock, enough for about 20 to 24 bombs. The president of Kazakhstan has no objections. 31 Americans work there for four weeks, 12 hours a day, and three C-5 planes carry it away. The world hears about it on 23 November 1994 (RFE/RL: https://www.rferl.org/a/kazakhstan-iran-project-sapphire-enriched-uranium/33773568.html; Task & Purpose: https://taskandpurpose.com/history/air-force-project-sapphire-uranium-kazakhstan/; https://en.wikipedia.org/wiki/Project_Sapphire).
+- 29–30 August 2007: six cruise missiles with nuclear warheads are loaded by mistake at Minot, North Dakota, stay under a B-52 for 15 hours without the special guard, fly to Barksdale, Louisiana, and stand there for about nine more hours, until an airman with a flashlight notices them. For 36 hours, nobody reports them missing (Air & Space Forces Magazine: https://www.airandspaceforces.com/article/MisplacedNukes; https://en.wikipedia.org/wiki/2007_United_States_Air_Force_nuclear_weapons_incident).
+- 7 September 1997: the retired Russian general Alexander Lebed says on the American programme "60 Minutes" that more than 100 small nuclear bombs are missing. Moscow denies it, and it was never proved (Arms Control Association: https://www.armscontrol.org/act/1997-09/press-releases/russian-officials-deny-claims-missing-nuclear-weapons; Center for Nonproliferation Studies: https://nonproliferation.org/are-suitcase-nukes-on-the-loose-the-story-behind-the-controversy/; https://en.wikipedia.org/wiki/Suitcase_nuclear_device).
+- If the Russian president dies, the prime minister takes over for a time and a new election must be held within three months (Constitution of the Russian Federation, Article 92: https://www.departments.bucknell.edu/russian/const/ch4.html).
+- A railway from Pskov in Russia to Rēzekne in Latvia has existed since the 1860s (https://militaryheritagetourism.info/en/military/sites/view/1131; https://en.wikipedia.org/wiki/Pytalovsky_District). The branch line in the forest is invented.
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, statements and characters are fictional. The train, the boxes, the padlocks, the shipyard, the factory, the bomber and the petrol station are drawn by code and are not real images. The nuclear bases on the map of 2036, the train and the route of the truck are schematic, not real addresses.
+
+#EUROPA2031 #Russia #Geopolitics
+
+Tags (15): EUROPA 2031, loose nukes, missing nuclear warhead, Russia nuclear weapons, nuclear train, Project Sapphire, Murmansk uranium theft, Minot Barksdale 2007, bent spear, suitcase nukes, Alexander Lebed, Latvia Russia border, crisis hotline, WW3 simulation, geopolitics simulation
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 4.
+Pinned comment: "Twelve on the list, eleven in the train. Who has number twelve: 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 91–96, 9:16, one a day at 19:30, right after part 90)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"The day America lost six nuclear warheads"
+1. Hook: "In August 2007, six nuclear warheads were gone for 36 hours. Nobody called."
+2. The mistake: at a base in North Dakota, somebody takes the wrong missiles out of the bunker.
+3. The night: a bomber stands outside for 15 hours, without the special guard.
+4. The flight: across America, to Louisiana. The crew does not know what is under the wing.
+5. The flashlight: nine hours later, one man looks a little closer.
+6. End: "In EUROPA 2031, a bomb is missing from a train. Episode 16 is on my channel."

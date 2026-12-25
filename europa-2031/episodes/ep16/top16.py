@@ -104,6 +104,10 @@ def status_pill(fr, t, s):
     if sid == 'open': q = ('1 IS MISSING', 'r') if t > W_('c0b', 'twelve', .9) else ('A TRAIN IN RUSSIA', 'a')
     elif sid == 'inside': q = ('11 OF 12', 'r') if t > T_COUNT[-1] else ('INSIDE THE TRAIN', 'a')
     elif sid == 'kostya': q = ('THE LAST SOLDIER', 'a')
+    elif sid == 'pm' and t < S('n16'): q = ('NO PHONE', 'a')
+    elif sid == 'lock' and t < T_CLICK: q = ('THE DOOR IS OPEN', 'r')
+    elif sid == 'line' and t > S('n13b') + 1: q = ('3 COUNTRIES TOGETHER', 'b')
+    elif sid == 'line' and t > S('n13'): q = ('NOBODY HAD ASKED', 'r')
     if not q: return
     fg, bg = COL[q[1]]; x, y = (W // 2, 455) if V else (W - 30, 166)
     pill(fr, q[0], x, y, 26 if V else 22, fg, bg, 1, 'cm' if V else 'rm')

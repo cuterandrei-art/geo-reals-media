@@ -5,7 +5,7 @@ gyo = lambda h=.80, v=.64: int(H * (h if not V else v))
 
 def _nightwood(day=False):
     im = grad(H, W, (8, 14, 30), (38, 54, 74)) if not day else grad(H, W, (96, 122, 142), (206, 196, 176)); r = np.random.default_rng(31); gy = gyo()
-    if not day: [im.__setitem__((int(gy * .6 * r.random()), int(W * r.random())), int(60 + 130 * r.random())) for _ in range(220)]; cv2.circle(im, (int(W * .16), int(H * (.17 if not V else .30))), 40, (226, 230, 222), -1, cv2.LINE_AA)
+    if not day: [im.__setitem__((int(gy * .6 * r.random()), int(W * r.random())), int(60 + 130 * r.random())) for _ in range(220)]; cv2.circle(im, (int(W * (.67 if not V else .16)), int(H * (.17 if not V else .30))), 40, (226, 230, 222), -1, cv2.LINE_AA)
     a, b = ((22, 38, 44), (15, 28, 32)) if not day else ((92, 118, 104), (58, 84, 70)); _pines(im, r, gy - 40, 60, H * .30, a); _pines(im, r, gy - 14, 46, H * .36, b); cv2.rectangle(im, (0, gy - 18), (W, H), (17, 27, 26) if not day else (92, 108, 78), -1); return im
 
 
@@ -52,7 +52,7 @@ def handcar_(fr, x, y, s, ph, rider=True, d=1):
 
 def trainsc(t, kind, T=0.0, push=0.0, **k_):
     """the train in the forest: cold / leave / arrive / truck / close"""
-    day = kind == 'leave'; fr = art('nw' + str(day), lambda: _nightwood(day)).copy(); glow = np.zeros_like(fr); gy = gyo(); s = 1.22 if not V else (1.18 if kind != 'truck' else .98); X = W * (.56 if not V else .52); rails(fr, gy, day)
+    day = kind == 'leave'; fr = art('nw' + str(day), lambda: _nightwood(day)).copy(); glow = np.zeros_like(fr); gy = gyo(); s = 1.22 if not V else (1.18 if kind != 'truck' else .98); X = W * (.56 if not V else (.52 if kind != 'truck' else .40)); rails(fr, gy, day)
     if kind == 'cold':
         wagon(fr, glow, X - 940 * s, gy, s, 0); wagon(fr, glow, X + 940 * s, gy, s, 0); wagon(fr, glow, X, gy, s, 1, 1); stander(fr, X + 8 * s, gy - 60 * s, .78 * s, JAN['col'], 1, JAN['hair'], arm=(62, -182 + 5 * math.sin(t * 2)))
         lx, ly = X + 8 * s + 62 * .78 * s, gy - 60 * s - 176 * .78 * s; cv2.circle(fr, (int(lx), int(ly)), 9, (255, 250, 226), -1, cv2.LINE_AA); cv2.circle(glow, (int(lx), int(ly)), 46, (120, 100, 60), -1)
@@ -65,8 +65,8 @@ def trainsc(t, kind, T=0.0, push=0.0, **k_):
     if kind == 'truck':
         wagon(fr, glow, X + 480 * s, gy - 8, s, 1, 1); wagon(fr, glow, X - 460 * s, gy - 8, s, 0); y2 = gy + (120 if not V else 150) * s; icetruck(fr, glow, X - (330 if not V else 170) * s, y2, 1.02 * s, -1, 1, back=1.0); q = ease((t - T) / 4.5); bx = X + (460 - (320 if not V else 170) * q) * s
         for i, dx in enumerate((-116, 116)): stander(fr, bx + dx * s, y2 + 6, .90 * s, KOS['col'], 1 if dx < 0 else -1, (74, 60, 48), KOS['legs'], arm=(54, -110), cap=(78, 88, 60))
-        wbox(fr, bx, y2 - 26 * s, .86 * s); [stander(fr, X + a * s, y2 + 34 * s, .98 * s, (30, 32, 40), d, (30, 28, 30), (22, 24, 30), arm=(66, -190) if j == 0 else None) for j, (a, d) in enumerate(((620, -1), (-10, 1), (-640 if not V else -430, 1), (330, -1)) if not V else ((440, -1), (60, 1), (-420, 1)))]
-        px, py = X + (620 if not V else 440) * s - 78 * s, y2 - 158 * s; pg(fr, [(-26, 18), (26, 12), (22, -58), (-30, -50)], (240, 236, 222), px, py, s); [li(fr, (-20, -40 + 12 * z), (14, -43 + 12 * z), (90, 90, 96), 3, px, py, s) for z in range(3)]; li(fr, (-14, 4), (12, -2), (40, 70, 180), 4, px, py, s)
+        wbox(fr, bx, y2 - 26 * s, .86 * s); [stander(fr, X + a * s, y2 + 34 * s, .98 * s, (30, 32, 40), d, (30, 28, 30), (22, 24, 30), arm=(66, -190) if j == 0 else None) for j, (a, d) in enumerate(((620, -1), (-10, 1), (-640 if not V else -430, 1), (330, -1)) if not V else ((590, -1), (60, 1), (-420, 1)))]
+        px, py = X + (620 if not V else 590) * s - 78 * s, y2 - 158 * s; pg(fr, [(-26, 18), (26, 12), (22, -58), (-30, -50)], (240, 236, 222), px, py, s); [li(fr, (-20, -40 + 12 * z), (14, -43 + 12 * z), (90, 90, 96), 3, px, py, s) for z in range(3)]; li(fr, (-14, 4), (12, -2), (40, 70, 180), 4, px, py, s)
     if kind == 'close':
         c = ease((t - T) / 1.3); wagon(fr, glow, X - 940 * s, gy, s, 0); wagon(fr, glow, X + 940 * s, gy, s, 0); wagon(fr, glow, X, gy, s, 1, 1 - c, lock=fade_in(t, T + 1.9, .2) * max(.25, 1 - (t - T - 1.9) / 2)); hx = X + (150 - 30 * c) * s; stander(fr, hx + 60 * s, gy + 40 * s, .98 * s, JAN['col'], -1, JAN['hair'], arm=(70, -190)); stander(fr, X + 330 * s, gy + 44 * s, .98 * s, KOS['col'], -1, KOS['hair'], KOS['legs']); dog(fr, X + 440 * s, gy + 46 * s, 1.1 * s, t, -1)
     if kind == 'run':
@@ -83,7 +83,7 @@ def beams(fr, glow, t, k=1.0):
 
 
 def _inwagon():
-    im = grad(H, W, (74, 80, 62), (54, 58, 46)); [cv2.line(im, (x, 0), (x, H), (46, 50, 40), 5) for x in range(40, W, 120)]; fy = gyo(.78, .625); cv2.rectangle(im, (0, fy), (W, H), (46, 40, 36), -1); [cv2.line(im, (0, y), (W, y), (36, 32, 28), 4) for y in range(fy + 40, H, 60)]; cv2.rectangle(im, (0, fy - 12), (W, fy), (34, 36, 30), -1); return im
+    im = grad(H, W, (74, 80, 62), (54, 58, 46)); [cv2.line(im, (x, 0), (x, H), (46, 50, 40), 5) for x in range(40, W, 120)]; fy = gyo(.71, .565); cv2.rectangle(im, (0, fy), (W, H), (46, 40, 36), -1); [cv2.line(im, (0, y), (W, y), (36, 32, 28), 4) for y in range(fy + 40, H, 60)]; cv2.rectangle(im, (0, fy - 12), (W, fy), (34, 36, 30), -1); return im
 
 
 BOXES = lambda: [((W * (.335 + .073 * i) if not V else 262 + 146 * i), 0 if j == 0 else 1, i) for j in range(2) for i in range(6)]
@@ -91,7 +91,7 @@ BOXES = lambda: [((W * (.335 + .073 * i) if not V else 262 + 146 * i), 0 if j ==
 
 def inwagon(t, marks, lamp2=0.0, push=0.0, list_=0.0, kos=0.0, jan=True):
     """marks = moments when the boxes are counted; one place on the floor is empty"""
-    fr = art('inw', _inwagon).copy(); glow = np.zeros_like(fr); fy = gyo(.78, .625); s = 1.06 if not V else 1.08
+    fr = art('inw', _inwagon).copy(); glow = np.zeros_like(fr); fy = gyo(.71, .565); s = 1.06 if not V else 1.08
     for n, (x, j, i) in enumerate(BOXES()):
         y = fy - 2 if j == 0 else fy + (150 if not V else 170); sz = s * (.86 if j == 0 else 1.0); on = n < len(marks) and t > marks[n]
         if n == 11:
@@ -100,7 +100,7 @@ def inwagon(t, marks, lamp2=0.0, push=0.0, list_=0.0, kos=0.0, jan=True):
         wbox(fr, x, y, sz, 1.0 if on else .66)
         if on: k = max(0, 1 - (t - marks[n]) / .5); blit(fr, text_spr(str(n + 1), 'osw', int(74 * sz), (30, 90, 60), 700), x, y - (96 if j else 122) * sz, 1, 'cm'); k > 0 and cv2.circle(glow, (int(x), int(y - 96 * sz)), int(100 * sz), mul((120, 200, 140), k), -1)
     # the list on the wall
-    lx, ly, ls = (W * .845, H * .15, 1.0) if not V else (W * .72, H * .285, 1.02); pg(fr, [(-112, 0), (112, 0), (112, 330), (-112, 330)], (236, 230, 212), lx, ly, ls); blit(fr, text_spr('СПИСОК · LIST', 'osw', 32, (40, 40, 46), 700), lx, ly + 12, 1, 'ct'); [(li(fr, (-92, 66 + 21 * q), (-60, 66 + 21 * q), (50, 80, 170), 5, lx, ly, ls), li(fr, (-48, 66 + 21 * q), (88 - 12 * (q % 3), 66 + 21 * q), (110, 110, 116), 5, lx, ly, ls)) for q in range(12)]
+    lx, ly, ls = (W * .845, H * .195, .92) if not V else (W * .5, H * .262, 1.02); pg(fr, [(-112, 0), (112, 0), (112, 330), (-112, 330)], (236, 230, 212), lx, ly, ls); blit(fr, text_spr('СПИСОК · LIST', 'osw', 32, (40, 40, 46), 700), lx, ly + 12, 1, 'ct'); [(li(fr, (-92, 66 + 21 * q), (-60, 66 + 21 * q), (50, 80, 170), 5, lx, ly, ls), li(fr, (-48, 66 + 21 * q), (88 - 12 * (q % 3), 66 + 21 * q), (110, 110, 116), 5, lx, ly, ls)) for q in range(12)]
     if list_ > 0: cv2.ellipse(fr, (int(lx), int(ly + 298 * ls)), (int(126 * ls), int(20 * ls)), 0, 0, 360 * list_, (235, 64, 52), 6, cv2.LINE_AA)
     tx = W * (.075 if not V else -.5); pg(fr, [(-90, 0), (90, 0), (90, -10), (-90, -10)], (110, 78, 52), tx, fy + 40 - 110 * s, s); [li(fr, (q, 0), (q, 112), (90, 62, 42), 9, tx, fy + 40 - 110 * s, s) for q in (-76, 76)]; pg(fr, [(-20, -10), (16, -10), (20, -52), (-24, -52)], (196, 70, 56), tx, fy + 40 - 110 * s, s); [li(fr, (-6 + 12 * q, -62 - 10 * q), (-2 + 12 * q + 6 * math.sin(t * 2 + q), -96 - 10 * q), (150, 146, 138), 3, tx, fy + 40 - 110 * s, s) for q in range(2)]
     jy = fy + (190 if not V else 330)
