@@ -1,0 +1,57 @@
+EUROPA 2031 · EPISODE 18 · THE EUROPEAN ANSWER — UPLOAD TEXTS
+============================================================================
+
+YOUTUBE (long video, 16:9) · Sunday 4 Apr
+------------------------------------------
+Title options (A/B test all three in YouTube Studio, all under 60 characters):
+  A) 150 Russian Soldiers, 3 Bears, 1 Nuclear Bomb
+  B) How Do You Empty a Nuclear Target With a Lie?
+  C) The European Answer | EUROPA 2031 Ep. 18
+
+Thumbnails (test with the titles; files thumbnail_A/B/C):
+  A) Image: a crowd in winter coats, seen from behind, looks at a white bear with three cubs on the ice. Words: DON'T / TURN AROUND. Colours: light blue, white, red. Emotion: suspense.
+  B) Image: an old man in a red sweater and a blue hat holds a microphone in front of a white window. Words: THE FIRST / LIE. Colours: blue, red, white. Emotion: curiosity.
+  C) Image: a white ice cream truck stands on a scale in a big port, and the number is red. Words: TOO / HEAVY. Colours: grey, orange, red. Emotion: fear.
+
+Description:
+Europe fires one nuclear bomb at the loneliest Russian base in the Arctic, and nobody dies. Nine days later, an ice cream truck arrives in the port of Rotterdam.
+Limited nuclear war, Franz Josef Land, the war game Proud Prophet, Einstein's letter, NATO Article 5: Episode 18 of the EUROPA 2031 simulation.
+
+EUROPA 2031 is a fictional simulation series. It is not a prediction, and no real leader is portrayed after 2026. Semyon, the commander, Jānis, Lena, Rūta, Mihai, Nelu, Femke, the minister, the general, the ship and all events after 2026 are invented.
+
+00:00 Cold open
+(chapter times are filled in chapters.txt)
+
+What should America do? Comment one number: 1 fight · 2 talk · 3 do not pick up the phone.
+Next episode: THE LADDER.
+
+Real facts used (everything else is simulation):
+- The base in the Arctic: Nagurskoye on Alexandra Land, Franz Josef Land, about 1,000 km from the North Pole, built for about 150 soldiers, painted in the colours of the Russian flag, with a long runway for big planes, also bombers (Military Times / AP: https://www.militarytimes.com/news/pentagon-congress/2021/05/18/russias-northernmost-base-projects-its-power-across-arctic/; The Moscow Times: https://www.themoscowtimes.com/2017/04/17/russias-new-arctic-military-base-is-a-weird-triangle-a57741; The Maritime Executive: https://maritime-executive.com/article/russias-northernmost-base-operational). The drawing is simplified. The weatherman, the commander and the chess games are invented.
+- The cook and the bear: the secret German weather station Schatzgräber ("Treasure Hunter") on Alexandra Land, 1943–1944. On 30 May 1944 the men shot a polar bear and ate the meat raw; everybody except the paramedic, a vegetarian, fell ill with trichinosis. In July 1944 a Condor plane landed to save them, damaged its landing gear and flew them out after a repair (https://en.wikipedia.org/wiki/Schatzgr%C3%A4ber_(weather_station); Polar Journal: https://polarjournal.net/hitlers-secret-plans-thwarted-by-polar-bears/; Live Science: https://www.livescience.com/56764-secret-german-world-war-ii-base-rediscovered.html, which also mentions a submarine). The distance between the old station and the base in the video is schematic.
+- Proud Prophet: a secret American war game in June 1983 with hundreds of people. NATO fires a few very small nuclear shells to make the other side stop; the other side answers, and the game ends with about half a billion dead. A report was declassified in part in December 2012, so not everything is known, and experts still discuss what the game really shows (https://en.wikipedia.org/wiki/Proud_Prophet; U.S. Army War College: https://warroom.armywarcollege.edu/articles/proud-prophet/amp/).
+- Einstein's letter to President Roosevelt, written with Leo Szilard, dated 2 August 1939, Peconic, Long Island: "A single bomb of this type, carried by boat and exploded in a port, might very well destroy the whole port ..." (MIT: https://web.mit.edu/course/21/21h.102/www/Primary%20source%20collections/World%20War%20II/Einstein,%20Letter%20to%20FDR.html; Library of Congress: https://blogs.loc.gov/law/2020/08/einsteins-fateful-letter/).
+- Rotterdam is the biggest port in Europe, and its port area is about 42 km long, from the city to the sea (Canon van Nederland: https://www.canonvannederland.nl/en/havenvanrotterdam; Port of Rotterdam: https://www.portofrotterdam.com/sites/default/files/2022-06/facts-and-figures-port-of-rotterdam.pdf). The explosion, the truck and the scale are invented.
+Map data: NASA GIBS (VIIRS Black Marble, Landsat impervious surface, ASTER GDEM), Natural Earth. Voices: A.I. (Chatterbox, Kokoro, Piper). TV channels, statements and characters are fictional. All drawn scenes are made by code and are not real images. Military positions and routes on the maps of 2036 are schematic.
+
+#EUROPA2031 #Geopolitics #NATO
+
+Tags (15): EUROPA 2031, nuclear war simulation, limited nuclear war, Franz Josef Land, Nagurskoye, Arctic military base, Proud Prophet 1983, Einstein letter 1939, port of Rotterdam, NATO Article 5, European army, polar bears, WW3 simulation, geopolitics simulation, Moldova
+
+Settings: Altered or synthetic content = YES. Category: Education. Not made for kids. Playlist: EUROPA 2031 · Season 4.
+Pinned comment: "A phone is ringing in Washington. What should America do: 1, 2 or 3?"
+
+TIKTOK / SHORTS (parts 103–108, 9:16, one a day at 19:30, right after part 102)
+-------------------------------------------------------------------------------
+Caption template:
+EUROPA 2031 · Part {n} — {hook}. Part {n+1} is on my profile. Fictional simulation. More on Instagram: @cuterandreidaniel #EUROPA2031 #ww3 #nato #simulation #{topic}
+Settings: TikTok "AI-generated content" ON (isAigc). Original sound. Not eligible for TikTok Promote (political/war).
+
+EXPLAINER OF THE WEEK (Wednesday, ~45 s, real facts only, no SIMULATION label)
+------------------------------------------------------------------------------
+"The secret base that was emptied by a bear"
+1. Hook: "In 1944, one bear emptied a secret military base."
+2. The place: an island near the North Pole. About ten Germans send the weather by radio.
+3. The dinner: they shoot a polar bear, and the cook makes steak tartare. Raw meat.
+4. The one who says no: the paramedic. He is a vegetarian, and the only one who stays healthy.
+5. The plane: it comes to save them, and damages its landing gear on the island. They repair it, and everybody flies home.
+6. End: "In EUROPA 2031, a bear saves a base on the same island. Episode 18 is on my channel."
