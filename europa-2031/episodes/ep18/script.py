@@ -87,7 +87,7 @@ LINES = [
       "At the end of the game, half a billion people are dead. On paper. The report stays secret for twenty-nine years. Roota has read it. Twice.", gap=0.6),
 
     CH("ch6", 6, "THREE LITTLE BEARS", "30 JUNE 2036 · 08:30"),
-    N("n20", "Half past eight. How do you empty a base, if nobody is allowed to leave? Semyon looks out of the window. White. For three hundred days a year, nothing happens here."),
+    N("n20", "Half past eight. How do you empty a base, if nobody is allowed to leave? Semyon looks out of the window. White. Nothing ever happens here."),
     N("n21", "And then he remembers that old story, about the bear. He takes the microphone. He has never told a lie on the radio. Not even about the weather."),
     ST("se2", "SE", "Bears! Three little ones! With their mother! At the old station!", "Медвежата! Трое! С мамой! У старой станции!", "SEMYON · 08:32", "ru", "RU", 0.4),
     N("n22", "The old German station is eight kilometres away. In four minutes, the base is empty. One soldier brings a camera. One brings a sausage. The cook forgets the soup."),
