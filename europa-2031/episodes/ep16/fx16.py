@@ -176,14 +176,20 @@ def scene_fx(fr, glow, sid, t, c):
         if a > 0 and on_screen(x, y): pin(fr, x, y, txt, sz, side, color=col, alpha=a)
         return x, y
     if sid == 'line':
-        N_ = ((BRUX, 'BRUSSELS', 'l' if not V else 't'), (WASH, 'WASHINGTON', 't' if V else 'b'), (BEIJ, 'BEIJING', 't' if V else 'b')); q = [scr(*p, c) for p, _, _ in N_]; talk = (S('us1') - .2 < t < E('us1') + .3, S('cn1') - .2 < t < E('cn1') + .3, S('ru1') - .3 < t < E('ru1') + .3); k3 = fade_in(t, T_ANS - 9 if False else S('n12') + .4, .5)
+        N_ = ((BRUX, 'BRUSSELS', 'l' if not V else 't'), (WASH, 'WASHINGTON', 't' if V else 'b'), (BEIJ, 'BEIJING', 't' if V else 'b')); q = [scr(*p, c) for p, _, _ in N_] if not V else [scr(*BRUX, c), (150, 1130), (930, 1130)]; talk = (S('us1') - .2 < t < E('us1') + .3, S('cn1') - .2 < t < E('cn1') + .3, S('ru1') - .3 < t < E('ru1') + .3); k3 = fade_in(t, T_ANS - 9 if False else S('n12') + .4, .5)
         for i, j, cv in ((0, 1, .18), (0, 2, -.18), (1, 2, .34)):
             u = min(fade_in(t, T_LINE[i], .8), ease((t - T_LINE[j]) / 1.0)); pth = bez(q[i], q[j], cv, 80); m = int(79 * u); lit = t > S('n13b') + 2.5; col = GREEN if lit else GOLD
             if m > 2: dashed(fr, [tuple(v) for v in pth[:m:2]], col, 5 if lit else 4, 8); k = (t * .5 + .3 * i + .2 * j) % 1; (S('n13') > t or t > S('n13b') + 2) and dot(fr, glow, *pth[int(m * k)], 6, col, 1.2)
-        for i, (p, n, sd) in enumerate(N_): pt(p, n, sd, BL, P + 2, fade_in(t, T_LINE[i], .3)); on = i == (1 if talk[0] else 2 if talk[1] else -1); on and pulse(fr, *q[i], t, GOLD, 130, 3)
+        for i, (p, n, sd) in enumerate(N_):
+            if V and i:
+                a = fade_in(t, T_LINE[i], .3); x, y = q[i]; 
+                if a < .15: continue
+                cv2.circle(fr, (int(x), int(y)), 70, mul((24, 34, 56), a), -1, cv2.LINE_AA); cv2.circle(fr, (int(x), int(y)), 70, mul(GOLD if (talk[0] if i == 1 else talk[1]) else (120, 170, 255), a), 5, cv2.LINE_AA); fl = art('flg' + n, lambda: np.dstack([cv2.resize(np.asarray(Image.open(os.path.join(A, 'flags', 'us.png' if n == 'WASHINGTON' else 'cn.png')).convert('RGB')), (92, 58)), np.full((58, 92), 255, np.uint8)])); blit(fr, fl, x, y, a, 'cm'); blit(fr, text_spr(n, 'osw', 36, (255, 255, 255), 700, stroke=3), x if i == 1 else x, y - 124, a, 'ct')
+            else: pt(p, n, sd, BL, P + 2, fade_in(t, T_LINE[i], .3))
+            on = i == (1 if talk[0] else 2 if talk[1] else -1); on and pulse(fr, *q[i], t, GOLD, 130, 3)
         if k3 > 0:
             x, y = scr(*MOSCOW, c); dashed(fr, [tuple(v) for v in bez(q[0], (x, y), .12, 40)[::2]], mul(RD, k3), 4, 8); pt(MOSCOW, 'THE GENERAL', 'r' if not V else 'b', RD, P + 2, k3); (talk[2] or S('n12') < t < S('ru1')) and pulse(fr, x, y, t, RD, 130, 3)
-    if sid == 'keys': pt(LUXB, 'LUXEMBOURG', 'b', BL, P)
+    if sid == 'keys' and not V: pt(LUXB, 'LUXEMBOURG', 'b', BL, P)
     if sid == 'morse':
         x0, y0 = scr(*MOSCOW, c); T0 = W_('n1', 'every', .55); n = len(SITES); D_ = max(2.0, W_('n1', 'Only', .78) - T0 - .3)
         for i, p in enumerate(SITES):
@@ -212,7 +218,7 @@ def scene_fx(fr, glow, sid, t, c):
         q = (t * .35) % 1; cv2.circle(fr, (int(x0), int(y0)), int(W * .6 * q), mul(RD, 1 - q), 3, cv2.LINE_AA); pt(FOR1, 'THE TRAIN', 't', RD, P + 2)
     if sid in ('south', 'army'):
         u = .22 + .60 * ease((t - S('n47') + .4) / 4.5) if sid == 'south' else .82; pth = way(c, SOUTH, u); cv2.polylines(fr, [pth.astype(np.int32)], False, AMBER, 6, cv2.LINE_AA); cv2.polylines(glow, [pth.astype(np.int32)], False, (120, 70, 20), 8); h = pth[-1]
-        if sid == 'south': trucki(fr, h[0], h[1] - 8, 1.6 if not V else 1.7, 1); pulse(fr, h[0], h[1] - 20, t, RD, 130, 3)
+        if sid == 'south': pulse(fr, h[0], h[1] - 20, t, RD, 130, 3); trucki(fr, h[0], h[1] - 8, 1.6 if not V else 1.7, 1)
         else: blit(fr, text_spr('?', 'osw', 84, RD, 700, stroke=4), h[0], h[1], 1, 'cm'); pulse(fr, *h, t, RD, 120, 3)
         X, Y = scr(33.6 if not V else 31.9, 43.4 if not V else 45.2, c); on_screen(X, Y) and blit(fr, text_spr('BLACK SEA', 'osw', 50, (150, 190, 240), 700, stroke=3), X, Y, .85, 'cm'); pt(FOR1, 'THE TRAIN', 't', RD, P - 2)
     if sid == 'army':
@@ -221,4 +227,4 @@ def scene_fx(fr, glow, sid, t, c):
             p = way(c, [a_, b_], max(.05, k)); cv2.polylines(fr, [p.astype(np.int32)], False, RD, 12, cv2.LINE_AA); cv2.polylines(glow, [p.astype(np.int32)], False, (130, 26, 20), 14); d = p[-1] - p[0]; d = d / (np.hypot(*d) + 1e-6); n = np.array([-d[1], d[0]]); cv2.fillPoly(fr, [np.array([p[-1] + d * 34, p[-1] + n * 24, p[-1] - n * 24]).astype(np.int32)], RD, cv2.LINE_AA)
         pt(MOSCOW, 'MOSCOW', 't', RD, P + 2)
     if sid == 'poll':
-        pt(MOSCOW, 'MOSCOW', 't', RD, P); r = np.random.default_rng(int(t * 1.2)); q = ((28.0, 45.6), (30.7, 46.5), (24.1, 56.9), (13.4, 54.4), (12.4, 41.9), (4.5, 51.9), (18.6, 54.4), (23.6, 37.9)); p = q[int(t * 1.2) % len(q)]; x, y = scr(*p, c); trucki(fr, x, y, 1.5); pulse(fr, x, y - 16, t, RD, 110, 3)
+        pt(MOSCOW, 'MOSCOW', 't', RD, P); r = np.random.default_rng(int(t * 1.2)); q = ((28.0, 45.6), (30.7, 46.5), (24.1, 56.9), (13.4, 54.4), (12.4, 41.9), (4.5, 51.9), (18.6, 54.4), (23.6, 37.9)); p = q[int(t * 1.2) % len(q)]; x, y = scr(*p, c); pulse(fr, x, y - 16, t, RD, 110, 3); trucki(fr, x, y, 1.5)

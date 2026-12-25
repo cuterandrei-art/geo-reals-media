@@ -37,7 +37,7 @@ T_POT = W('n17', 'second', .55) - .2
 T_GIVE = W('n25', 'padlock', .75) - .5
 T_ARR = S('n28') + .3
 T_LAMP2 = W('n30', 'turns', .55) - .1
-T_COUNT = [S('n29') + 4.6 + .28 * q for q in range(11)]
+T_COUNT = [W('n29', 'counts', .62) - .15 + .17 * _q for _q in range(11)]
 T_BOX = W('n33', 'gave', .30) - .4
 T_SIX = W('n36', 'Six', .02)
 T_LOOK = W('n37', 'flashlight', .65) - .3
@@ -425,7 +425,7 @@ add(buzz(S('n30') - S('n29'), 60), S('n29'), .025); [add(bell(880 + 28 * q, .35)
 # 8 thirty-six hours
 add(wind(W('n36', 'morning', .55) - S('n35'), 360), S('n35'), .10); [add(lockclick(), T_SIX + .22 * q, .10) for q in range(6)]; add(engine(S('n37') - W('n36', 'morning', .55) + .6), W('n36', 'morning', .55) - .5, .36); add(wind(S('ch9') - S('n37'), 320), S('n37'), .10); steps(S('n37') + .4, T_LOOK, .52, .12); add(tick(), T_LOOK, .5); add(boom(2.4, 66, 25, .5), T_LOOK + .3, .5); [add(tick(), S('n38') + .3 + .09 * q, .16) for q in range(36)]; add(boom(2.8, 56, 22, .6), E('n38') - .4, .5)
 # 9 eleven euros
-add(camclick(), W('n39', 'photo', .25), .40); add(boom(1.4, 110, 50, .9), T_CLOSE + 1.1, .45); add(lockclick(), T_CLICK, .85); add(heli(S('n42') - T_HELI - .4), T_HELI, .30); add(boom(2.4, 66, 25, .6), T_HELI + .2, .5); [add(bark(450 + 25 * q), S('ko2') - .9 + .3 * q, .16) for q in range(2)]; pump(S('n41') + .05, W('n41', 'seven', .5), .42, .24); pump(W('n41', 'seven', .5), W('n41', 'cannot', .65), .8, .14); add(boom(1.6, 90, 40, .5), W('n42', 'picture', .62), .4); add(sting0(), S('n42') + .1, .09); add(paperfx(.8), S('n43') + .3, .16); add(boom(2.6, 60, 23, .5), E('n43') - .4, .45)
+add(camclick(), W('n39', 'photo', .25), .40); add(boom(1.4, 110, 50, .9), T_CLOSE + 1.1, .45); add(lockclick(), T_CLICK, .85); add(heli(S('n42') - T_HELI - .4), T_HELI, .30); add(boom(2.4, 66, 25, .6), T_HELI + .2, .5); [add(bark(450 + 25 * q), S('ko2') - .9 + .3 * q, .16) for q in range(2)]; pump(S('n41') + .05, W('n41', 'seven', .5), .42, .24); pump(W('n41', 'seven', .5), W('n41', 'hands', .6), .8, .14); add(boom(1.6, 90, 40, .5), W('n42', 'picture', .62), .4); add(sting0(), S('n42') + .1, .09); add(paperfx(.8), S('n43') + .3, .16); add(boom(2.6, 60, 23, .5), E('n43') - .4, .45)
 # 10 number twelve
 [add(ping(), S('n44') + .5 + 1.9 * q, .05) for q in range(3)]; k = S('n44') + 1
 while k < S('n45') - .3: add(camclick(), k, .05); k += .22 + .3 * rng.random()

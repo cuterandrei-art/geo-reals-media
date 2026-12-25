@@ -16,7 +16,7 @@ SCENES = [
     dict(id='title', t0=S('title'), t1=S('ch1'), card=True),
 ]
 F_ = lambda sid, first: (sid, first, FLAT, FLAT)
-WORLD_A, WORLD_B = cam(kmv(20, 20), kmv(50, 47), kmv(9800, 10500)), cam(kmv(20, 20), kmv(50, 47), kmv(9300, 10000))
+WORLD_A, WORLD_B = cam(kmv(20, 20), kmv(50, 47), kmv(10600, 11000)), cam(kmv(20, 20), kmv(50, 47), kmv(10100, 10600))
 BORD_A, BORD_B = cam(kmv(28.6, 28.05), kmv(56.9, 56.88), kmv(170, 150)), cam(kmv(28.45, 28.05), kmv(56.9, 56.88), kmv(140, 128))
 SOUTH = [FOR1, (29.4, 55.4), (30.6, 53.8), (31.6, 51.9), (32.4, 50.2), (33.4, 48.4), (32.6, 47.0)]
 _CH = [('ch1', [('morse', 'n1', RU_A, RU_B), F_('leave', 'n2'), F_('phone16', 'n3'), ('border', 'n4', BORD_A, BORD_B)]),
@@ -31,9 +31,9 @@ _CH = [('ch1', [('morse', 'n1', RU_A, RU_B), F_('leave', 'n2'), F_('phone16', 'n
        ('ch8', [F_('minot', 'n35'), ('usa', W_('n36', 'morning', .55) - .5, cam(-96, kmv(41.0, 40.5), kmv(3300, 2700)), cam(-96, kmv(40.6, 40.2), kmv(3000, 2500))), F_('look', 'n37'), F_('gone', 'n38')]),
        ('ch9', [F_('lock', 'n39'), F_('run', T_HELI), F_('chase', 'n41'), F_('speech', 'n42'), F_('twopics', 'n43')]),
        ('ch10', [('search', 'n44', cam(kmv(31, 30), kmv(53.6, 53.6), kmv(2100, 1350)), cam(kmv(31, 30), kmv(53.6, 53.6), kmv(1950, 1250))), F_('petrol', 'n46'),
-                 ('south', 'n47', cam(kmv(33, 31.6), kmv(52.0, 52.2), kmv(2300, 1450)), cam(kmv(33, 31.6), kmv(50.4, 51.4), kmv(2100, 1350))),
+                 ('south', 'n47', cam(kmv(33, 31.6), kmv(50.6, 51.6), kmv(2900, 1600)), cam(kmv(33, 31.6), kmv(49.4, 50.6), kmv(2750, 1500))),
                  ('keys', 'n48', LUX_A, LUX_B),
-                 ('army', 'n49', cam(kmv(36, 34.5), kmv(51.6, 51.8), kmv(2300, 1500)), cam(kmv(36, 34.5), kmv(50.6, 51.4), kmv(2100, 1400))),
+                 ('army', 'n49', cam(kmv(35, 34.5), kmv(50.4, 51.4), kmv(2900, 1600)), cam(kmv(35, 34.5), kmv(49.6, 50.8), kmv(2750, 1500))),
                  ('poll', 'n50', cam(kmv(26, 26), kmv(53, 52), kmv(3300, 3100)), cam(kmv(28, 28), kmv(53.6, 52.6), kmv(2900, 2750)))])]
 _T = lambda q: q if isinstance(q, float) else S(q)
 for k, (ch, subs) in enumerate(_CH):

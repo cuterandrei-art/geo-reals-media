@@ -61,7 +61,7 @@ def trainsc(t, kind, T=0.0, push=0.0, **k_):
         p = max(0, t - T)
         for i in range(17): xx = X + (430 - 95 * i - 62 * p) * s; b = 5 * abs(math.sin(t * 5 + i)); stander(fr, xx, gy + (100 + 13 * (i % 3)) * s - b, .84 * s, (112, 122, 88), -1, (74, 60, 48), (84, 94, 66), cap=(78, 88, 60) if i % 3 else None); pg(fr, [(4, -150), (52, -146), (52, -214), (4, -218)], (92, 80, 58), xx, gy + (100 + 13 * (i % 3)) * s - b, .84 * s)
     if kind == 'arrive':
-        wagon(fr, glow, X + 200 * s, gy, s, 1, .85); wagon(fr, glow, X + 1140 * s, gy, s, 0); u = ease((t - T) / 4.0); handcar_(fr, -160 + (X - 330 * s + 160) * u, gy, s, (t - T) * 4.4 * (1 - .8 * u))
+        o_ = 0 if not V else 130; wagon(fr, glow, X + (200 + o_) * s, gy, s, 1, .85); wagon(fr, glow, X + (1140 + o_) * s, gy, s, 0); u = ease((t - T) / 4.0); handcar_(fr, -160 + (X - (330 - .85 * o_) * s + 160) * u, gy, s, (t - T) * 4.4 * (1 - .8 * u))
     if kind == 'truck':
         wagon(fr, glow, X + 480 * s, gy - 8, s, 1, 1); wagon(fr, glow, X - 460 * s, gy - 8, s, 0); y2 = gy + (120 if not V else 150) * s; icetruck(fr, glow, X - (330 if not V else 170) * s, y2, 1.02 * s, -1, 1, back=1.0); q = ease((t - T) / 4.5); bx = X + (460 - (320 if not V else 170) * q) * s
         for i, dx in enumerate((-116, 116)): stander(fr, bx + dx * s, y2 + 6, .90 * s, KOS['col'], 1 if dx < 0 else -1, (74, 60, 48), KOS['legs'], arm=(54, -110), cap=(78, 88, 60))

@@ -67,7 +67,7 @@ def overlays(fr, t, sid, c):
     if sid == 'look': bt('9 MORE HOURS', 'ONE FLASHLIGHT', W_('n37', 'nine', .3) - .1, S('n38') - .05, 90 if not V else 485)
     if sid == 'gone': bt('36 HOURS', 'NOBODY MISSED THEM', W_('n38', 'six', .1), S('ch9') - .05, 90 if not V else 485)
     if sid == 'lock' and t < W_('n39', 'padlock', .55) - .3: bt('ONE PHOTO', 'OF THE ORDER', W_('n39', 'photo', .25) - .2, T_CLOSE + 1.2, yt)
-    if sid == 'lock' and t > T_CLICK: bt('€11', 'FOR 11 BOMBS', T_CLICK + .3, S('n40') - .05, 90 if not V else 485)
+    if sid == 'lock' and t > T_CLICK and not V: bt('€11', 'FOR 11 BOMBS', T_CLICK + .3, S('n40') - .05, 90 if not V else 485)
     if sid == 'run': bt('HE STAYS', 'WITH THE DOG', W_('n40', 'himself', .8) - .2, S('ko2') - .3, 130 if not V else 485)
     if sid == 'chase': bt('THEY SEARCH', 'THE FOREST', W_('n41', 'lights', .35) - .2, W_('n41', 'seven', .48) - .2, 130 if not V else 485); bt('07:00', 'HE IS BACK', W_('n41', 'seven', .48), W_('n41', 'open', .8) - .1, 130 if not V else 485); bt('FINGER', 'BY FINGER', W_('n41', 'open', .8), S('n42') - .05, 130 if not V else 485)
     if sid == 'search': bt('3 CITIES', '1 WHITE TRUCK', W_('n44', 'line', .4), S('n45') - .05, None if not V else 485); numbox(fr, t, _win(t, S('n45') + .4, S('n46') - .05), 'MISSING BOMBS?', 'REAL · 1997', '100 +', 'MOSCOW: NONSENSE. NEVER PROVED.', AMBER, 485 if V else None)
