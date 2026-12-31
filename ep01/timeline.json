@@ -1,0 +1,1751 @@
+{
+"lines": [
+{
+"id": "c1",
+"who": "J",
+"start": 0.7,
+"dur": 5.692,
+"at": 11330,
+"text": "This is how today's trial ends. One country. Almost six hundred million people.",
+"scene": "cold",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "c2",
+"who": "J",
+"start": 6.812,
+"dur": 7.195,
+"at": 11400,
+"text": "And here is the part I still cannot explain. I threw that country out myself. In the first few minutes.",
+"scene": "cold",
+"card": null,
+"cam": null
+},
+{
+"id": "c3",
+"who": "J",
+"start": 14.427,
+"dur": 7.398,
+"at": 11490,
+"text": "So pick one now. Forty-two countries. Write your verdict in the comments, and do not edit it later. I check.",
+"scene": "cold",
+"card": null,
+"cam": null
+},
+{
+"id": "r1",
+"who": "J",
+"start": 27.025,
+"dur": 4.627,
+"at": 0,
+"text": "Order. Order in my court. Today's case: Europe, against itself.",
+"scene": "rules",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "r2",
+"who": "J",
+"start": 32.072,
+"dur": 5.355,
+"at": 0,
+"text": "The law is simple. People are power. The more people you rule, the harder you push.",
+"scene": "rules",
+"card": 1,
+"cam": null
+},
+{
+"id": "r3",
+"who": "J",
+"start": 37.847,
+"dur": 7.19,
+"at": 0,
+"text": "Rule two. Take a capital, and the whole country is yours. Lose your capital, and you lose everything.",
+"scene": "rules",
+"card": 2,
+"cam": null
+},
+{
+"id": "r4",
+"who": "J",
+"start": 45.457,
+"dur": 8.548,
+"at": 0,
+"text": "Rule three. When an empire falls, every country it swallowed walks free. One appeal each. Only one.",
+"scene": "rules",
+"card": 3,
+"cam": null
+},
+{
+"id": "r5",
+"who": "J",
+"start": 54.426,
+"dur": 2.457,
+"at": 0,
+"text": "Remember that third rule. You will need it.",
+"scene": "rules",
+"card": 3,
+"cam": null
+},
+{
+"id": "bg",
+"who": "J",
+"start": 57.283,
+"dur": 0.577,
+"at": 0,
+"text": "Begin.",
+"scene": "rules",
+"card": 3,
+"cam": null
+},
+{
+"id": "p1",
+"who": "J",
+"start": 58.795,
+"dur": 8.535,
+"at": 20,
+"text": "Forty-two countries. Five hundred and ninety-eight million people. Russia and Turkey sit on two continents, so they get a separate trial.",
+"scene": "war",
+"card": null,
+"cam": [
+24,
+51,
+1.0
+]
+},
+{
+"id": "p2",
+"who": "J",
+"start": 67.75,
+"dur": 7.095,
+"at": 130,
+"text": "The favourite is Germany. Eighty-four million people. Behind it, the United Kingdom, France and Italy.",
+"scene": "war",
+"card": null,
+"cam": [
+9,
+50,
+1.45
+]
+},
+{
+"id": "p3",
+"who": "J",
+"start": 75.265,
+"dur": 8.404,
+"at": 235,
+"text": "At the other end, San Marino. Thirty-four thousand people. That is not an army. That is a football crowd.",
+"scene": "war",
+"card": null,
+"cam": [
+12.4,
+43.9,
+2.3
+]
+},
+{
+"id": "p4",
+"who": "J",
+"start": 84.089,
+"dur": 7.722,
+"at": 340,
+"text": "For every person in Monaco, there are more than two thousand Germans. Monaco has asked if it can leave. It cannot.",
+"scene": "war",
+"card": null,
+"cam": [
+7.4,
+43.7,
+2.3
+]
+},
+{
+"id": "p5",
+"who": "J",
+"start": 92.23,
+"dur": 5.98,
+"at": 440,
+"text": "The seven biggest countries hold two thirds of everyone on this map. So this should be a short trial.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "a1",
+"who": "J",
+"start": 99.01,
+"dur": 9.435,
+"at": 190,
+"text": "And everyone attacks everyone. No alliances, no treaties, no manners. Germany has nine neighbours, and all nine have the same idea.",
+"scene": "war",
+"card": null,
+"cam": [
+10,
+50,
+1.35
+]
+},
+{
+"id": "a2",
+"who": "J",
+"start": 108.866,
+"dur": 7.928,
+"at": 592,
+"text": "And we have our first verdict. Luxembourg. Six hundred and ninety thousand people, a great many banks, no chance.",
+"scene": "war",
+"card": null,
+"cam": [
+6.1,
+49.8,
+2.0
+]
+},
+{
+"id": "a2l",
+"who": "LUX",
+"start": 117.044,
+"dur": 1.704,
+"at": 632,
+"text": "I would like to appeal.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "a2j",
+"who": "J",
+"start": 118.897,
+"dur": 1.388,
+"at": 640,
+"text": "Noted. Next.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "a3",
+"who": "J",
+"start": 120.635,
+"dur": 10.315,
+"at": 662,
+"text": "Switzerland takes Liechtenstein. In two thousand and seven, the Swiss army really did march into Liechtenstein, by accident. This time they meant it.",
+"scene": "war",
+"card": null,
+"cam": [
+9.3,
+47.2,
+2.0
+]
+},
+{
+"id": "a4",
+"who": "J",
+"start": 131.371,
+"dur": 6.309,
+"at": 690,
+"text": "The Netherlands takes Brussels. The Belgians change sides, and immediately argue about which language to do it in.",
+"scene": "war",
+"card": null,
+"cam": [
+5,
+51,
+1.7
+]
+},
+{
+"id": "a5",
+"who": "J",
+"start": 138.1,
+"dur": 8.158,
+"at": 775,
+"text": "Andorra goes to Spain. Monaco goes to France. Monaco is two square kilometres. The tank could not turn around.",
+"scene": "war",
+"card": null,
+"cam": [
+4,
+43.5,
+1.8
+]
+},
+{
+"id": "a6",
+"who": "J",
+"start": 146.678,
+"dur": 9.648,
+"at": 958,
+"text": "Dublin falls to the United Kingdom. Sweden is in Tallinn. And Italy takes San Marino, a country completely surrounded by Italy. Nobody saw that coming.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "a7",
+"who": "J",
+"start": 156.745,
+"dur": 4.44,
+"at": 1035,
+"text": "Poland crosses the Baltic and takes Copenhagen. Nobody had that on their list.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+55,
+1.6
+]
+},
+{
+"id": "a8",
+"who": "J",
+"start": 161.606,
+"dur": 9.307,
+"at": 1100,
+"text": "Moldova, Norway, Malta and Austria are out. Hungary is sitting in Vienna. Historically, that used to work the other way round.",
+"scene": "war",
+"card": null,
+"cam": [
+16,
+48,
+1.4
+]
+},
+{
+"id": "a9",
+"who": "J",
+"start": 171.332,
+"dur": 5.019,
+"at": 1175,
+"text": "Fourteen countries gone. Twenty-eight left. I have not even touched my tea.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "a10",
+"who": "J",
+"start": 176.771,
+"dur": 3.718,
+"at": 1345,
+"text": "Meanwhile Germany, the favourite, is being eaten from every side.",
+"scene": "war",
+"card": null,
+"cam": [
+10,
+51,
+1.5
+]
+},
+{
+"id": "a11",
+"who": "J",
+"start": 180.91,
+"dur": 5.696,
+"at": 1452,
+"text": "New leader, the United Kingdom. It did nothing. It simply has water around it.",
+"scene": "war",
+"card": null,
+"cam": [
+0,
+53,
+1.35
+]
+},
+{
+"id": "a12",
+"who": "J",
+"start": 187.026,
+"dur": 3.091,
+"at": 1562,
+"text": "Then France. Everybody gets to be first today.",
+"scene": "war",
+"card": null,
+"cam": [
+4,
+48,
+1.3
+]
+},
+{
+"id": "a13",
+"who": "J",
+"start": 190.537,
+"dur": 11.282,
+"at": 1700,
+"text": "Croatia takes Tirana. Italy takes Zagreb. Greece takes Skopje. The court has one rule about the Balkans. The court does not comment on the Balkans.",
+"scene": "war",
+"card": null,
+"cam": [
+18,
+43.5,
+1.7
+]
+},
+{
+"id": "a14",
+"who": "J",
+"start": 202.239,
+"dur": 7.735,
+"at": 2106,
+"text": "Sweden now holds Norway, Finland and Estonia. That is no longer a country. That is a furniture catalogue.",
+"scene": "war",
+"card": null,
+"cam": [
+18,
+61,
+1.35
+]
+},
+{
+"id": "a15",
+"who": "J",
+"start": 210.395,
+"dur": 3.05,
+"at": 2215,
+"text": "But look at the North Sea. Those are Dutch ships.",
+"scene": "war",
+"card": null,
+"cam": [
+3,
+52.5,
+1.9
+]
+},
+{
+"id": "a16",
+"who": "J",
+"start": 213.865,
+"dur": 6.098,
+"at": 2330,
+"text": "Italy leads. Then Ukraine leads. Sixteen countries left, and nobody is watching the Dutch.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+50,
+1.05
+]
+},
+{
+"id": "a17",
+"who": "J",
+"start": 220.382,
+"dur": 1.921,
+"at": 2560,
+"text": "The Dutch are outside London.",
+"scene": "war",
+"card": null,
+"cam": [
+1,
+52,
+2.0
+]
+},
+{
+"id": "a18",
+"who": "J",
+"start": 222.604,
+"dur": 3.577,
+"at": 2626,
+"text": "And London falls. Seventy-four million people, gone.",
+"scene": "war",
+"card": null,
+"cam": [
+0,
+53,
+1.6
+]
+},
+{
+"id": "a19",
+"who": "J",
+"start": 226.481,
+"dur": 8.97,
+"at": 2650,
+"text": "Before you laugh, it already happened once. In sixteen eighty-eight, William of Orange sailed from the Netherlands, walked into London, and became king.",
+"scene": "war",
+"card": null,
+"cam": [
+2,
+52.5,
+1.5
+]
+},
+{
+"id": "a20",
+"who": "J",
+"start": 235.871,
+"dur": 7.032,
+"at": 2690,
+"text": "Berlin is Dutch too. The favourite is out. And a country that is partly below sea level is winning this trial.",
+"scene": "war",
+"card": null,
+"cam": [
+8,
+51.5,
+1.35
+]
+},
+{
+"id": "b1",
+"who": "J",
+"start": 243.323,
+"dur": 7.556,
+"at": 2766,
+"text": "Now remember rule three. When an empire falls, its prisoners walk free. Ireland, Austria and Czechia are back.",
+"scene": "war",
+"card": null,
+"cam": [
+10,
+50.5,
+1.15
+]
+},
+{
+"id": "b1l",
+"who": "LUX",
+"start": 251.079,
+"dur": 1.487,
+"at": 2805,
+"text": "Is it my turn?",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "b1j",
+"who": "J",
+"start": 252.717,
+"dur": 0.506,
+"at": 2812,
+"text": "No.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "b2",
+"who": "J",
+"start": 254.005,
+"dur": 8.502,
+"at": 2879,
+"text": "Rome falls to France. And look at what an empire does when it breaks. Eight countries walk free at the same time.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+44,
+1.45
+]
+},
+{
+"id": "b3",
+"who": "J",
+"start": 262.927,
+"dur": 11.167,
+"at": 2962,
+"text": "Stockholm falls to Ukraine, and six more come back. Denmark, Norway, Finland, Estonia, Latvia, Lithuania. That was their one appeal. Used.",
+"scene": "war",
+"card": null,
+"cam": [
+18,
+59.5,
+1.35
+]
+},
+{
+"id": "b4",
+"who": "J",
+"start": 274.515,
+"dur": 6.437,
+"at": 3060,
+"text": "We were down to fourteen countries. Now there are twenty-seven. I am going to need more tea.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "b5",
+"who": "J",
+"start": 281.371,
+"dur": 2.177,
+"at": 3190,
+"text": "And France never sees it coming.",
+"scene": "war",
+"card": null,
+"cam": [
+3,
+48.5,
+1.6
+]
+},
+{
+"id": "b6",
+"who": "J",
+"start": 283.849,
+"dur": 7.625,
+"at": 3257,
+"text": "Paris falls to the Netherlands. The Dutch now rule more than two hundred million people, from Scotland to the Mediterranean.",
+"scene": "war",
+"card": null,
+"cam": [
+3,
+49.5,
+1.15
+]
+},
+{
+"id": "b7",
+"who": "J",
+"start": 291.894,
+"dur": 2.664,
+"at": 3330,
+"text": "Italy, Switzerland and Monaco walk free.",
+"scene": "war",
+"card": null,
+"cam": [
+8,
+46,
+1.3
+]
+},
+{
+"id": "b7l",
+"who": "LUX",
+"start": 294.707,
+"dur": 0.959,
+"at": 3345,
+"text": "And me?",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "b7j",
+"who": "J",
+"start": 295.816,
+"dur": 1.593,
+"at": 3352,
+"text": "Sit down, Luxembourg.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "d1",
+"who": "J",
+"start": 298.47,
+"dur": 6.076,
+"at": 3490,
+"text": "Spain takes Lisbon and turns around. It has the ocean at its back, and only one way to go.",
+"scene": "war",
+"card": null,
+"cam": [
+-2,
+42,
+1.45
+]
+},
+{
+"id": "d2",
+"who": "J",
+"start": 304.966,
+"dur": 5.662,
+"at": 3720,
+"text": "The Dutch have a problem. Too many borders. Every new neighbour splits the army again.",
+"scene": "war",
+"card": null,
+"cam": [
+8,
+50,
+1.15
+]
+},
+{
+"id": "d3",
+"who": "J",
+"start": 313.716,
+"dur": 4.371,
+"at": 4175,
+"text": "Czechia takes Warsaw. Yes, Czechia. Please remain seated.",
+"scene": "war",
+"card": null,
+"cam": [
+18,
+51,
+1.5
+]
+},
+{
+"id": "d4",
+"who": "J",
+"start": 318.507,
+"dur": 4.299,
+"at": 4394,
+"text": "Ukraine takes Oslo. That is not a sentence I expected to read today.",
+"scene": "war",
+"card": null,
+"cam": [
+16,
+57,
+1.2
+]
+},
+{
+"id": "d5",
+"who": "J",
+"start": 323.226,
+"dur": 5.16,
+"at": 4476,
+"text": "And Rome falls again. This time to Spain. Twice in one afternoon.",
+"scene": "war",
+"card": null,
+"cam": [
+10,
+43,
+1.45
+]
+},
+{
+"id": "d6",
+"who": "J",
+"start": 328.806,
+"dur": 3.059,
+"at": 4662,
+"text": "Spain takes the lead. Two hundred million people.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+50,
+1.0
+]
+},
+{
+"id": "d7",
+"who": "J",
+"start": 332.285,
+"dur": 4.875,
+"at": 4800,
+"text": "So it is Spain, the Netherlands and Ukraine. Everyone else is decoration.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "d7b",
+"who": "J",
+"start": 337.58,
+"dur": 8.096,
+"at": 5010,
+"text": "Spain and the Netherlands have history. In the fifteen hundreds, Spain ruled the Dutch. They fought for eighty years to get out.",
+"scene": "war",
+"card": null,
+"cam": [
+4,
+48,
+1.15
+]
+},
+{
+"id": "d8",
+"who": "J",
+"start": 348.022,
+"dur": 8.632,
+"at": 5553,
+"text": "Two hundred and forty million for Spain, and only five countries left. If you picked Spain, you are feeling very clever right now.",
+"scene": "war",
+"card": null,
+"cam": [
+8,
+48,
+1.1
+]
+},
+{
+"id": "d9",
+"who": "J",
+"start": 357.075,
+"dur": 8.921,
+"at": 5838,
+"text": "Spanish ships, off the Dutch coast. In fifteen seventy-four, the Dutch broke their own dikes and flooded the land to stop a Spanish army.",
+"scene": "war",
+"card": null,
+"cam": [
+4.5,
+52,
+1.9
+]
+},
+{
+"id": "d10",
+"who": "J",
+"start": 366.416,
+"dur": 2.494,
+"at": 5990,
+"text": "This time, nobody reached the dikes.",
+"scene": "war",
+"card": null,
+"cam": [
+4.8,
+52.2,
+1.9
+]
+},
+{
+"id": "d11",
+"who": "J",
+"start": 369.26,
+"dur": 7.97,
+"at": 6010,
+"text": "Amsterdam falls. An empire of a hundred and ninety-seven million people, gone in one move. And you know what that means.",
+"scene": "war",
+"card": null,
+"cam": [
+8,
+51,
+1.15
+]
+},
+{
+"id": "e1",
+"who": "J",
+"start": 377.651,
+"dur": 6.186,
+"at": 6085,
+"text": "Belgium, free. Germany, free. The United Kingdom, free.",
+"scene": "war",
+"card": null,
+"cam": [
+4,
+52,
+1.2
+]
+},
+{
+"id": "e1l",
+"who": "LUX",
+"start": 384.337,
+"dur": 2.021,
+"at": 6108,
+"text": "Your Honour. About that appeal.",
+"scene": "war",
+"card": null,
+"cam": [
+6.1,
+49.8,
+2.2
+]
+},
+{
+"id": "e1j",
+"who": "J",
+"start": 386.757,
+"dur": 7.422,
+"at": 6118,
+"text": "Fine. Luxembourg. Granted. You have six hundred and ninety thousand people. Try not to embarrass the court.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "e2",
+"who": "J",
+"start": 394.599,
+"dur": 6.593,
+"at": 6190,
+"text": "Yes, it looks like the Dutch flag. The blue is lighter. Luxembourg itself once debated changing it.",
+"scene": "war",
+"card": null,
+"cam": [
+6.1,
+50,
+2.0
+]
+},
+{
+"id": "e3",
+"who": "J",
+"start": 401.612,
+"dur": 3.776,
+"at": 6340,
+"text": "Wait. Six million people? Luxembourg, what are you doing?",
+"scene": "war",
+"card": null,
+"cam": [
+6,
+50,
+2.0
+]
+},
+{
+"id": "e3l",
+"who": "LUX",
+"start": 405.588,
+"dur": 1.089,
+"at": 6385,
+"text": "Commuting.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "e4",
+"who": "J",
+"start": 407.028,
+"dur": 7.934,
+"at": 6400,
+"text": "Every working day, almost half of Luxembourg's workforce comes in from another country. Today, it is going the other way.",
+"scene": "war",
+"card": null,
+"cam": [
+6,
+50.2,
+1.8
+]
+},
+{
+"id": "e5",
+"who": "J",
+"start": 415.382,
+"dur": 6.737,
+"at": 6548,
+"text": "Brussels falls. To Luxembourg. And France is back, for its one and only appeal.",
+"scene": "war",
+"card": null,
+"cam": [
+4,
+50,
+1.6
+]
+},
+{
+"id": "e6",
+"who": "J",
+"start": 423.305,
+"dur": 3.657,
+"at": 6960,
+"text": "Sixty million. That is more people than Italy had this morning.",
+"scene": "war",
+"card": null,
+"cam": [
+8,
+50.5,
+1.4
+]
+},
+{
+"id": "e7",
+"who": "J",
+"start": 430.997,
+"dur": 1.487,
+"at": 7360,
+"text": "Berlin is surrounded.",
+"scene": "war",
+"card": null,
+"cam": [
+12,
+52,
+1.8
+]
+},
+{
+"id": "e8",
+"who": "J",
+"start": 433.267,
+"dur": 7.966,
+"at": 7478,
+"text": "And it falls. Germany was the country that threw Luxembourg out. This court loves paperwork. But it loves revenge more.",
+"scene": "war",
+"card": null,
+"cam": [
+10,
+51,
+1.4
+]
+},
+{
+"id": "e9",
+"who": "J",
+"start": 441.652,
+"dur": 3.312,
+"at": 7885,
+"text": "London falls again. First the Dutch, now Luxembourg.",
+"scene": "war",
+"card": null,
+"cam": [
+0,
+52.5,
+1.5
+]
+},
+{
+"id": "e9g",
+"who": "GBR",
+"start": 445.164,
+"dur": 0.733,
+"at": 7950,
+"text": "Not again.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "e10",
+"who": "J",
+"start": 449.049,
+"dur": 6.928,
+"at": 8152,
+"text": "New leader. Luxembourg. Two hundred and forty million people. Three hundred and fifty times its own population.",
+"scene": "war",
+"card": null,
+"cam": [
+10,
+52,
+1.0
+]
+},
+{
+"id": "e11",
+"who": "J",
+"start": 456.397,
+"dur": 4.35,
+"at": 8330,
+"text": "If you wrote Luxembourg in the comments, I would like to see your crystal ball.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "f1",
+"who": "J",
+"start": 461.166,
+"dur": 7.292,
+"at": 8560,
+"text": "Spain still has a hundred and fifty million people. And now it has a very small neighbour with a very large army.",
+"scene": "war",
+"card": null,
+"cam": [
+4,
+46,
+1.3
+]
+},
+{
+"id": "f2",
+"who": "J",
+"start": 469.628,
+"dur": 4.163,
+"at": 9000,
+"text": "Three hundred million. Luxembourg now rules half of everyone on this map.",
+"scene": "war",
+"card": null,
+"cam": [
+10,
+50,
+1.0
+]
+},
+{
+"id": "f3",
+"who": "J",
+"start": 474.211,
+"dur": 5.08,
+"at": 9120,
+"text": "Luxembourg has no coast, and no navy. And yet, there goes the navy.",
+"scene": "war",
+"card": null,
+"cam": [
+-1.5,
+44.8,
+1.9
+]
+},
+{
+"id": "f3b",
+"who": "J",
+"start": 479.711,
+"dur": 4.226,
+"at": 9392,
+"text": "They have landed in Santander. The court is told that the beaches are lovely.",
+"scene": "war",
+"card": null,
+"cam": [
+-3.5,
+42.8,
+1.8
+]
+},
+{
+"id": "f4",
+"who": "J",
+"start": 484.903,
+"dur": 7.523,
+"at": 9662,
+"text": "Spain takes Athens, and frees three more countries by doing it. Spain is losing the war, and collecting souvenirs.",
+"scene": "war",
+"card": null,
+"cam": [
+18,
+42,
+1.4
+]
+},
+{
+"id": "f4b",
+"who": "J",
+"start": 493.038,
+"dur": 8.732,
+"at": 10085,
+"text": "Five countries left. Luxembourg has three hundred and seventy million people. Ukraine has a hundred and twenty. And Spain is running out of Spain.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+50,
+1.0
+]
+},
+{
+"id": "f5",
+"who": "J",
+"start": 502.189,
+"dur": 8.246,
+"at": 10537,
+"text": "Now it lands in Valencia too. Madrid was put in the middle of the country, far from every coast. That was the whole idea.",
+"scene": "war",
+"card": null,
+"cam": [
+-3,
+40.5,
+1.8
+]
+},
+{
+"id": "f6",
+"who": "J",
+"start": 510.856,
+"dur": 0.803,
+"at": 10700,
+"text": "It did not help.",
+"scene": "war",
+"card": null,
+"cam": [
+-3.5,
+40.4,
+1.9
+]
+},
+{
+"id": "f7",
+"who": "J",
+"start": 512.059,
+"dur": 4.907,
+"at": 10744,
+"text": "Madrid falls. And before I can finish my sentence, Ukraine is out as well.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+50,
+1.0
+]
+},
+{
+"id": "f7e",
+"who": "ESP",
+"start": 517.385,
+"dur": 0.985,
+"at": 10815,
+"text": "But I was winning.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "f7j",
+"who": "J",
+"start": 518.57,
+"dur": 1.292,
+"at": 10822,
+"text": "Everyone was winning.",
+"scene": "war",
+"card": null,
+"cam": null
+},
+{
+"id": "f8",
+"who": "J",
+"start": 520.213,
+"dur": 9.497,
+"at": 10860,
+"text": "Six countries get their one appeal. Greece, Iceland, Portugal, Moldova, Romania, Sweden. Enjoy it while it lasts.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "g1",
+"who": "J",
+"start": 530.13,
+"dur": 5.107,
+"at": 11104,
+"text": "Bosnia. Bulgaria. Moldova. Romania. Portugal. Case closed.",
+"scene": "war",
+"card": null,
+"cam": [
+18,
+46,
+1.1
+]
+},
+{
+"id": "g2",
+"who": "J",
+"start": 538.514,
+"dur": 3.084,
+"at": 11540,
+"text": "Sweden, out. Greece, out. One left.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "g3",
+"who": "J",
+"start": 543.514,
+"dur": 8.894,
+"at": 11800,
+"text": "Iceland. Four hundred thousand people, some volcanoes, and no army. That is not a joke. Iceland really has no army.",
+"scene": "war",
+"card": null,
+"cam": [
+-16,
+62.5,
+1.5
+]
+},
+{
+"id": "g4",
+"who": "J",
+"start": 552.828,
+"dur": 3.333,
+"at": 12120,
+"text": "And it is the last thing standing between Luxembourg and everything.",
+"scene": "war",
+"card": null,
+"cam": [
+-18,
+64.3,
+1.9
+]
+},
+{
+"id": "v1",
+"who": "J",
+"start": 556.661,
+"dur": 2.687,
+"at": 12290,
+"text": "Reykjavik falls. That is all of them.",
+"scene": "war",
+"card": null,
+"cam": [
+14,
+52,
+1.0
+]
+},
+{
+"id": "v2",
+"who": "J",
+"start": 559.948,
+"dur": 7.233,
+"at": 12290,
+"text": "Five hundred and ninety-eight million people. One flag. And it belongs to the very first country I eliminated today.",
+"scene": "verdict",
+"card": null,
+"cam": null
+},
+{
+"id": "v2l",
+"who": "LUX",
+"start": 567.53,
+"dur": 2.018,
+"at": 12290,
+"text": "I would like to thank the court.",
+"scene": "verdict",
+"card": null,
+"cam": null
+},
+{
+"id": "v2j",
+"who": "J",
+"start": 569.748,
+"dur": 2.212,
+"at": 12290,
+"text": "The court would like to check its paperwork.",
+"scene": "verdict",
+"card": null,
+"cam": null
+},
+{
+"id": "v3",
+"who": "J",
+"start": 572.46,
+"dur": 14.194,
+"at": 12290,
+"text": "Effective immediately, public transport is free from Lisbon to Reykjavik. And that part is real. In twenty twenty, Luxembourg became the first country in the world to make its buses, trams and trains free.",
+"scene": "verdict",
+"card": null,
+"cam": null
+},
+{
+"id": "v4",
+"who": "J",
+"start": 587.074,
+"dur": 10.311,
+"at": 12290,
+"text": "So, members of the jury. Who had Luxembourg? If you did, say so in the comments. If you did not, tell me which country robbed you.",
+"scene": "verdict",
+"card": null,
+"cam": null
+},
+{
+"id": "v5",
+"who": "J",
+"start": 597.805,
+"dur": 10.47,
+"at": 12290,
+"text": "Next trial. A hundred and ninety-three countries, and one of them is hoarding twelve time zones. It is not Russia. Subscribe, and you are on the jury.",
+"scene": "next",
+"card": null,
+"cam": null
+},
+{
+"id": "v6",
+"who": "J",
+"start": 608.575,
+"dur": 1.038,
+"at": 12290,
+"text": "Court dismissed.",
+"scene": "next",
+"card": null,
+"cam": null
+},
+{
+"id": "v7l",
+"who": "LUX",
+"start": 610.313,
+"dur": 2.007,
+"at": 12290,
+"text": "Is there a second appeal?",
+"scene": "next",
+"card": null,
+"cam": null
+},
+{
+"id": "v7j",
+"who": "J",
+"start": 612.471,
+"dur": 0.506,
+"at": 12290,
+"text": "No.",
+"scene": "next",
+"card": null,
+"cam": null
+}
+],
+"total": 615.38,
+"title": [
+22.624625,
+26.824625
+],
+"war0": 58.41025000000001,
+"cold": [
+[
+0,
+11330
+],
+[
+6.812,
+11400
+],
+[
+14.427,
+11490
+],
+[
+22.624625,
+11620
+]
+],
+"war": [
+[
+58.41025000000001,
+0
+],
+[
+58.795,
+20
+],
+[
+67.75,
+130
+],
+[
+75.265,
+235
+],
+[
+84.089,
+340
+],
+[
+92.23,
+440
+],
+[
+108.866,
+592
+],
+[
+117.044,
+632
+],
+[
+118.897,
+640
+],
+[
+120.635,
+662
+],
+[
+131.371,
+690
+],
+[
+138.1,
+775
+],
+[
+146.678,
+958
+],
+[
+156.745,
+1035
+],
+[
+161.606,
+1100
+],
+[
+171.332,
+1175
+],
+[
+176.771,
+1345
+],
+[
+180.91,
+1452
+],
+[
+187.026,
+1562
+],
+[
+190.537,
+1700
+],
+[
+202.239,
+2106
+],
+[
+210.395,
+2215
+],
+[
+213.865,
+2330
+],
+[
+220.382,
+2560
+],
+[
+222.604,
+2626
+],
+[
+226.481,
+2650
+],
+[
+235.871,
+2690
+],
+[
+243.323,
+2766
+],
+[
+251.079,
+2805
+],
+[
+252.717,
+2812
+],
+[
+254.005,
+2879
+],
+[
+262.927,
+2962
+],
+[
+274.515,
+3060
+],
+[
+281.371,
+3190
+],
+[
+283.849,
+3257
+],
+[
+291.894,
+3330
+],
+[
+294.707,
+3345
+],
+[
+295.816,
+3352
+],
+[
+298.47,
+3490
+],
+[
+304.966,
+3720
+],
+[
+313.716,
+4175
+],
+[
+318.507,
+4394
+],
+[
+323.226,
+4476
+],
+[
+328.806,
+4662
+],
+[
+332.285,
+4800
+],
+[
+337.58,
+5010
+],
+[
+348.022,
+5553
+],
+[
+357.075,
+5838
+],
+[
+366.416,
+5990
+],
+[
+369.26,
+6010
+],
+[
+377.651,
+6085
+],
+[
+384.337,
+6108
+],
+[
+386.757,
+6118
+],
+[
+394.599,
+6190
+],
+[
+401.612,
+6340
+],
+[
+405.588,
+6385
+],
+[
+407.028,
+6400
+],
+[
+415.382,
+6548
+],
+[
+423.305,
+6960
+],
+[
+430.997,
+7360
+],
+[
+433.267,
+7478
+],
+[
+441.652,
+7885
+],
+[
+445.164,
+7950
+],
+[
+449.049,
+8152
+],
+[
+456.397,
+8330
+],
+[
+461.166,
+8560
+],
+[
+469.628,
+9000
+],
+[
+474.211,
+9120
+],
+[
+479.711,
+9392
+],
+[
+484.903,
+9662
+],
+[
+493.038,
+10085
+],
+[
+502.189,
+10537
+],
+[
+510.856,
+10700
+],
+[
+512.059,
+10744
+],
+[
+517.385,
+10815
+],
+[
+518.57,
+10822
+],
+[
+520.213,
+10860
+],
+[
+530.13,
+11104
+],
+[
+538.514,
+11540
+],
+[
+543.514,
+11800
+],
+[
+552.828,
+12120
+],
+[
+556.661,
+12290
+]
+],
+"fps": 30
+}

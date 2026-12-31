@@ -1,0 +1,101 @@
+celule corectate 5270 in 5267 locuri; valul final 7239 castigator LUX
+c1 0.7 11395 | 4: LUX 581 SWE 9.09 GRC 6.68 ISL 0.00 → 4: LUX 583 SWE 7.57 GRC 6.21 ISL 0.04 | This is how today's trial ends. One country. Almost six hundred million people.
+c2 6.8 11484 | 4: LUX 584 SWE 7.38 GRC 6.14 ISL 0.06 → 4: LUX 588 GRC 5.60 SWE 3.69 ISL 0.40 | And here is the part I still cannot explain. I threw that country out myself. In the first few minutes.
+c3 14.4 11605 | 4: LUX 588 GRC 5.58 SWE 3.41 ISL 0.40 → 3: LUX 592 GRC 4.91 ISL 0.40 | So pick one now. Forty-two countries. Write your verdict in the comments, and do not edit it later. I check.
+r1 27.0 0 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 | Order. Order in my court. Today's case: Europe, against itself.
+r2 32.1 0 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 | The law is simple. People are power. The more people you rule, the harder you push.
+r3 37.8 0 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 | Rule two. Take a capital, and the whole country is yours. Lose your capital, and you lose everything.
+r4 45.5 0 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 | Rule three. When an empire falls, every country it swallowed walks free. One appeal each. Only one.
+r5 54.4 0 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 | Remember that third rule. You will need it.
+bg 57.3 0 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 | Begin.
+p1 58.8 124 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 | Forty-two countries. Five hundred and ninety-eight million people. Russia and Turkey sit on two continents, so they get a separate trial.
+p2 67.8 229 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 | The favourite is Germany. Eighty-four million people. Behind it, the United Kingdom, France and Italy.
+p3 75.3 334 | 42: DEU 84 GBR 70 FRA 67 ITA 59 ESP 48 → 42: DEU 84 GBR 70 FRA 67 ITA 60 ESP 48 | At the other end, San Marino. Thirty-four thousand people. That is not an army. That is a football crowd.
+p4 84.1 435 | 42: DEU 84 GBR 70 FRA 67 ITA 60 ESP 48 → 42: DEU 84 GBR 70 FRA 68 ITA 60 ESP 48 | For every person in Monaco, there are more than two thousand Germans. Monaco has asked if it can leave. It cannot.
+p5 92.2 502 | 42: DEU 84 GBR 70 FRA 68 ITA 60 ESP 48 → 42: DEU 83 GBR 71 FRA 68 ITA 60 ESP 48 | The seven biggest countries hold two thirds of everyone on this map. So this should be a short trial.
+a1 99.0 589 | 42: DEU 83 GBR 71 FRA 68 ITA 60 ESP 48 → 42: DEU 82 GBR 71 FRA 68 ITA 61 ESP 47 | And everyone attacks everyone. No alliances, no treaties, no manners. Germany has nine neighbours, and all nine have the same idea.
+a2 108.9 630 | 41: DEU 82 GBR 71 FRA 68 ITA 61 ESP 47 → 41: DEU 81 GBR 71 FRA 67 ITA 61 ESP 47 | And we have our first verdict. Luxembourg. Six hundred and ninety thousand people, a great many banks, no chance.
+a2l 117.0 639 | 41: DEU 81 GBR 71 FRA 67 ITA 61 ESP 47 → 41: DEU 81 GBR 71 FRA 67 ITA 61 ESP 47 | I would like to appeal.
+a2j 118.9 658 | 41: DEU 81 GBR 71 FRA 67 ITA 61 ESP 47 → 40: DEU 81 GBR 71 FRA 67 ITA 61 ESP 47 | Noted. Next.
+a3 120.6 688 | 40: DEU 81 GBR 71 FRA 67 ITA 61 ESP 47 → 38: DEU 80 GBR 71 FRA 67 ITA 61 ESP 47 | Switzerland takes Liechtenstein. In two thousand and seven, the Swiss army really did march into Liechtenstein, by accident. This time they meant it.
+a4 131.4 768 | 38: DEU 80 GBR 71 FRA 67 ITA 61 ESP 47 → 38: DEU 79 GBR 71 FRA 66 ITA 61 ESP 48 | The Netherlands takes Brussels. The Belgians change sides, and immediately argue about which language to do it in.
+a5 138.1 952 | 37: DEU 79 GBR 71 FRA 65 ITA 61 ESP 48 → 36: DEU 84 GBR 72 FRA 65 ITA 62 ESP 50 | Andorra goes to Spain. Monaco goes to France. Monaco is two square kilometres. The tank could not turn around.
+a6 146.7 1030 | 35: DEU 84 GBR 72 FRA 65 ITA 62 ESP 50 → 33: DEU 86 GBR 75 FRA 65 ITA 63 ESP 50 | Dublin falls to the United Kingdom. Sweden is in Tallinn. And Italy takes San Marino, a country completely surrounded by Italy. Nobody saw that coming.
+a7 156.7 1095 | 32: DEU 86 GBR 75 FRA 65 ITA 63 ESP 50 → 31: DEU 88 GBR 75 FRA 65 ITA 63 ESP 51 | Poland crosses the Baltic and takes Copenhagen. Nobody had that on their list.
+a8 161.6 1169 | 31: DEU 88 GBR 75 FRA 65 ITA 63 ESP 51 → 28: DEU 87 GBR 75 FRA 67 ITA 64 ESP 52 | Moldova, Norway, Malta and Austria are out. Hungary is sitting in Vienna. Historically, that used to work the other way round.
+a9 171.3 1332 | 28: DEU 87 GBR 75 FRA 67 ITA 64 ESP 52 → 28: DEU 80 GBR 75 FRA 71 ITA 65 ESP 54 | Fourteen countries gone. Twenty-eight left. I have not even touched my tea.
+a10 176.8 1442 | 27: DEU 79 GBR 75 FRA 71 ITA 65 ESP 54 → 26: GBR 75 FRA 74 DEU 73 ITA 66 ESP 56 | Meanwhile Germany, the favourite, is being eaten from every side.
+a11 180.9 1551 | 26: GBR 75 FRA 74 DEU 73 ITA 66 ESP 56 → 26: FRA 77 GBR 75 ITA 67 DEU 67 ESP 58 | New leader, the United Kingdom. It did nothing. It simply has water around it.
+a12 187.0 1683 | 26: FRA 78 GBR 75 ITA 67 DEU 66 ESP 58 → 26: FRA 80 GBR 75 ITA 68 ESP 60 UKR 57 | Then France. Everybody gets to be first today.
+a13 190.5 2097 | 25: FRA 80 GBR 75 ITA 68 ESP 60 UKR 58 → 19: FRA 84 GBR 76 ITA 75 UKR 66 ESP 63 | Croatia takes Tirana. Italy takes Zagreb. Greece takes Skopje. The court has one rule about the Balkans. The court does not comment on the Balkans.
+a14 202.2 2206 | 18: FRA 83 GBR 76 ITA 75 UKR 66 ESP 63 → 18: FRA 79 ITA 77 GBR 76 UKR 70 ESP 64 | Sweden now holds Norway, Finland and Estonia. That is no longer a country. That is a furniture catalogue.
+a15 210.4 2315 | 18: FRA 79 ITA 78 GBR 76 UKR 70 ESP 64 → 17: ITA 80 GBR 77 UKR 74 FRA 72 NLD 70 | But look at the North Sea. Those are Dutch ships.
+a16 213.9 2546 | 17: ITA 80 GBR 77 UKR 75 NLD 71 FRA 71 → 14: UKR 88 NLD 86 ITA 82 GBR 75 ESP 67 | Italy leads. Then Ukraine leads. Sixteen countries left, and nobody is watching the Dutch.
+a17 220.4 2621 | 14: UKR 89 NLD 87 ITA 82 GBR 75 ESP 67 → 14: UKR 91 NLD 90 ITA 82 GBR 74 ESP 68 | The Dutch are outside London.
+a18 222.6 2648 | 14: UKR 91 NLD 91 ITA 82 ESP 68 FRA 59 → 14: NLD 101 UKR 91 ITA 83 ESP 68 FRA 59 | And London falls. Seventy-four million people, gone.
+a19 226.5 2687 | 14: NLD 101 UKR 91 ITA 83 ESP 68 FRA 59 → 15: NLD 127 UKR 91 ITA 83 ESP 68 FRA 57 | Before you laugh, it already happened once. In sixteen eighty-eight, William of Orange sailed from the Netherlands, walked into London, and became king.
+a20 235.9 2762 | 15: NLD 130 UKR 91 ITA 83 ESP 68 FRA 57 → 15: NLD 167 UKR 90 ITA 84 ESP 68 FRA 53 | Berlin is Dutch too. The favourite is out. And a country that is partly below sea level is winning this trial.
+b1 243.3 2804 | 15: NLD 169 UKR 90 ITA 84 ESP 68 FRA 53 → 15: NLD 179 UKR 89 ITA 84 ESP 69 FRA 51 | Now remember rule three. When an empire falls, its prisoners walk free. Ireland, Austria and Czechia are back.
+b1l 251.1 2810 | 15: NLD 179 UKR 89 ITA 84 ESP 69 FRA 51 → 15: NLD 180 UKR 89 ITA 83 ESP 69 FRA 51 | Is it my turn?
+b1j 252.7 2834 | 15: NLD 181 UKR 89 ITA 83 ESP 69 FRA 50 → 15: NLD 183 UKR 88 ITA 83 ESP 69 FRA 49 | No.
+b2 254.0 2958 | 22: NLD 185 UKR 87 ESP 69 FRA 46 POL 40 → 22: NLD 189 UKR 86 ESP 70 FRA 66 POL 39 | Rome falls to France. And look at what an empire does when it breaks. Eight countries walk free at the same time.
+b3 262.9 3055 | 27: NLD 190 UKR 86 ESP 70 FRA 66 POL 39 → 27: NLD 198 FRA 108 UKR 93 ESP 71 POL 34 | Stockholm falls to Ukraine, and six more come back. Denmark, Norway, Finland, Estonia, Latvia, Lithuania. That was their one appeal. Used.
+b4 274.5 3180 | 27: NLD 198 FRA 108 UKR 94 ESP 71 POL 34 → 26: NLD 206 UKR 102 FRA 96 ESP 75 POL 26 | We were down to fourteen countries. Now there are twenty-seven. I am going to need more tea.
+b5 281.4 3251 | 25: NLD 207 UKR 102 FRA 95 ESP 75 POL 25 → 24: NLD 209 UKR 103 FRA 90 ESP 77 GRC 26 | And France never sees it coming.
+b6 283.8 3327 | 25: NLD 209 UKR 103 ESP 77 GRC 26 POL 21 → 25: NLD 217 UKR 103 ESP 79 GRC 27 POL 18 | Paris falls to the Netherlands. The Dutch now rule more than two hundred million people, from Scotland to the Mediterranean.
+b7 291.9 3344 | 25: NLD 217 UKR 103 ESP 79 GRC 27 POL 18 → 25: NLD 221 UKR 103 ESP 80 GRC 27 POL 17 | Italy, Switzerland and Monaco walk free.
+b7l 294.7 3350 | 25: NLD 221 UKR 103 ESP 80 GRC 27 POL 17 → 25: NLD 223 UKR 102 ESP 80 GRC 27 POL 17 | And me?
+b7j 295.8 3427 | 25: NLD 223 UKR 102 ESP 80 GRC 27 POL 17 → 24: NLD 234 UKR 100 ESP 82 GRC 28 CZE 16 | Sit down, Luxembourg.
+d1 298.5 3703 | 23: NLD 236 UKR 99 ESP 84 GRC 28 ITA 28 → 20: NLD 228 UKR 99 ESP 93 ITA 56 GRC 30 | Spain takes Lisbon and turns around. It has the ocean at its back, and only one way to go.
+d2 305.0 4011 | 20: NLD 227 UKR 99 ESP 93 ITA 56 GRC 30 → 20: NLD 196 ESP 113 UKR 101 ITA 59 GRC 33 | The Dutch have a problem. Too many borders. Every new neighbour splits the army again.
+d3 313.7 4382 | 18: NLD 191 ESP 117 UKR 108 ITA 59 GRC 35 → 15: NLD 201 UKR 126 ESP 120 ITA 64 GRC 33 | Czechia takes Warsaw. Yes, Czechia. Please remain seated.
+d4 318.5 4467 | 14: NLD 201 UKR 126 ESP 120 ITA 64 GRC 32 → 13: NLD 199 UKR 139 ESP 122 ITA 65 GRC 31 | Ukraine takes Oslo. That is not a sentence I expected to read today.
+d5 323.2 4646 | 11: NLD 198 UKR 140 ESP 123 GRC 31 CZE 14 → 11: ESP 192 NLD 188 UKR 155 GRC 31 CZE 12 | And Rome falls again. This time to Spain. Twice in one afternoon.
+d6 328.8 4783 | 11: ESP 195 NLD 186 UKR 156 GRC 31 CZE 12 → 11: ESP 202 NLD 173 UKR 165 GRC 30 CZE 13 | Spain takes the lead. Two hundred million people.
+d7 332.3 4991 | 11: ESP 202 NLD 172 UKR 166 GRC 30 CZE 13 → 8: ESP 209 UKR 175 NLD 173 GRC 25 CZE 11 | So it is Spain, the Netherlands and Ukraine. Everyone else is decoration.
+d7b 337.6 5446 | 8: ESP 209 UKR 175 NLD 173 GRC 24 CZE 9.82 → 7: ESP 246 UKR 164 NLD 159 GRC 22 FIN 3.59 | Spain and the Netherlands have history. In the fifteen hundreds, Spain ruled the Dutch. They fought for eighty years to get out.
+d8 348.0 5828 | 5: ESP 243 NLD 169 UKR 159 GRC 23 ISL 0.40 → 5: ESP 236 NLD 189 UKR 145 GRC 27 ISL 0.40 | Two hundred and forty million for Spain, and only five countries left. If you picked Spain, you are feeling very clever right now.
+d9 357.1 5985 | 5: ESP 236 NLD 190 UKR 145 GRC 27 ISL 0.40 → 5: ESP 232 NLD 200 UKR 137 GRC 29 ISL 0.40 | Spanish ships, off the Dutch coast. In fifteen seventy-four, the Dutch broke their own dikes and flooded the land to stop a Spanish army.
+d10 366.4 6007 | 5: ESP 232 NLD 200 UKR 137 GRC 29 ISL 0.40 → 8: ESP 234 UKR 137 GRC 29 ISL 0.40 DEU 0.00 | This time, nobody reached the dikes.
+d11 369.3 6082 | 8: ESP 234 UKR 137 GRC 29 ISL 0.40 DEU 0.00 → 8: ESP 247 UKR 138 GRC 26 DEU 25 BEL 11 | Amsterdam falls. An empire of a hundred and ninety-seven million people, gone in one move. And you know what that means.
+e1 377.7 6106 | 8: ESP 247 UKR 138 DEU 26 GRC 26 BEL 11 → 8: ESP 247 UKR 138 DEU 47 GRC 25 GBR 22 | Belgium, free. Germany, free. The United Kingdom, free.
+e1l 384.3 6115 | 8: ESP 247 UKR 138 DEU 48 GRC 25 GBR 23 → 8: ESP 247 UKR 138 DEU 53 GBR 30 GRC 25 | Your Honour. About that appeal.
+e1j 386.8 6184 | 8: ESP 247 UKR 138 DEU 56 GBR 33 GRC 25 → 8: ESP 251 UKR 140 DEU 85 GBR 61 GRC 23 | Fine. Luxembourg. Granted. You have six hundred and ninety thousand people. Try not to embarrass the court.
+e2 394.6 6333 | 8: ESP 253 UKR 140 DEU 86 GBR 63 GRC 23 → 8: ESP 250 UKR 136 DEU 98 GBR 72 GRC 20 | Yes, it looks like the Dutch flag. The blue is lighter. Luxembourg itself once debated changing it.
+e3 401.6 6382 | 8: ESP 250 UKR 136 DEU 98 GBR 72 GRC 20 → 8: ESP 245 UKR 133 DEU 103 GBR 73 GRC 20 | Wait. Six million people? Luxembourg, what are you doing?
+e3l 405.6 6395 | 8: ESP 245 UKR 133 DEU 103 GBR 73 GRC 20 → 8: ESP 243 UKR 132 DEU 104 GBR 73 BEL 19 | Commuting.
+e4 407.0 6537 | 8: ESP 242 UKR 132 DEU 105 GBR 73 BEL 20 → 8: ESP 230 UKR 124 DEU 117 GBR 74 BEL 27 | Every working day, almost half of Luxembourg's workforce comes in from another country. Today, it is going the other way.
+e5 415.4 6894 | 8: ESP 230 UKR 123 DEU 118 GBR 74 GRC 18 → 8: ESP 217 UKR 129 DEU 100 GBR 75 LUX 45 | Brussels falls. To Luxembourg. And France is back, for its one and only appeal.
+e6 423.3 7150 | 8: ESP 214 UKR 133 DEU 91 GBR 75 LUX 54 → 8: ESP 217 UKR 132 GBR 75 LUX 70 DEU 65 | Sixty million. That is more people than Italy had this morning.
+e7 431.0 7437 | 8: ESP 224 UKR 126 LUX 82 GBR 75 DEU 41 → 8: ESP 229 UKR 123 LUX 89 GBR 75 DEU 33 | Berlin is surrounded.
+e8 433.3 7873 | 7: ESP 232 UKR 122 LUX 94 GBR 75 FRA 26 → 5: ESP 231 LUX 139 UKR 123 GBR 72 GRC 22 | And it falls. Germany was the country that threw Luxembourg out. This court loves paperwork. But it loves revenge more.
+e9 441.7 7944 | 4: ESP 231 LUX 140 UKR 122 GRC 22 → 4: ESP 244 LUX 169 UKR 113 GRC 23 | London falls again. First the Dutch, now Luxembourg.
+e9g 445.2 7978 | 4: ESP 246 LUX 174 UKR 112 GRC 23 → 4: ESP 254 LUX 186 UKR 108 GRC 24 | Not again.
+e10 449.0 8316 | 4: LUX 240 ESP 234 UKR 93 GRC 30 → 4: LUX 247 ESP 203 UKR 108 GRC 39 | New leader. Luxembourg. Two hundred and forty million people. Three hundred and fifty times its own population.
+e11 456.4 8538 | 4: LUX 248 ESP 200 UKR 110 GRC 40 → 4: LUX 264 ESP 156 UKR 128 GRC 50 | If you wrote Luxembourg in the comments, I would like to see your crystal ball.
+f1 461.2 8954 | 4: LUX 267 ESP 154 UKR 128 GRC 49 → 4: LUX 309 ESP 150 UKR 91 GRC 47 | Spain still has a hundred and fifty million people. And now it has a very small neighbour with a very large army.
+f2 469.6 9106 | 4: LUX 309 ESP 150 UKR 90 GRC 49 → 4: LUX 305 ESP 145 UKR 97 GRC 51 | Three hundred million. Luxembourg now rules half of everyone on this map.
+f3 474.2 9370 | 4: LUX 304 ESP 144 UKR 98 GRC 51 → 4: LUX 308 UKR 126 ESP 124 GRC 40 | Luxembourg has no coast, and no navy. And yet, there goes the navy.
+f3b 479.7 9611 | 4: LUX 312 UKR 128 ESP 120 GRC 38 → 4: LUX 359 UKR 121 ESP 96 GRC 21 | They have landed in Santander. The court is told that the beaches are lovely.
+f4 484.9 10053 | 6: LUX 369 UKR 119 ESP 91 BGR 0.00 MKD 0.00 → 6: LUX 371 UKR 118 ESP 95 BGR 5.17 BIH 4.78 | Spain takes Athens, and frees three more countries by doing it. Spain is losing the war, and collecting souvenirs.
+f4b 493.0 10524 | 5: LUX 372 UKR 116 ESP 96 BGR 6.15 BIH 5.08 → 5: LUX 402 ESP 86 UKR 85 BGR 17 BIH 8.41 | Five countries left. Luxembourg has three hundred and seventy million people. Ukraine has a hundred and twenty. And Spain is running out of Spain.
+f5 502.2 10689 | 5: LUX 403 ESP 86 UKR 85 BGR 16 BIH 8.59 → 5: LUX 417 UKR 84 ESP 79 BGR 8.86 BIH 8.38 | Now it lands in Valencia too. Madrid was put in the middle of the country, far from every coast. That was the whole idea.
+f6 510.9 10731 | 5: LUX 419 UKR 84 ESP 79 BGR 8.52 BIH 8.26 → 5: LUX 422 UKR 83 ESP 78 BIH 7.82 BGR 7.43 | It did not help.
+f7 512.1 10811 | 7: LUX 423 UKR 83 BIH 7.60 BGR 7.06 PRT 0.30 → 9: LUX 439 BIH 6.37 BGR 5.60 PRT 0.64 ISL 0.00 | Madrid falls. And before I can finish my sentence, Ukraine is out as well.
+f7e 517.4 10820 | 9: LUX 440 BIH 6.29 BGR 5.59 PRT 0.82 ISL 0.00 → 9: LUX 442 BIH 6.19 BGR 5.58 PRT 1.19 ISL 0.00 | But I was winning.
+f7j 518.6 10850 | 9: LUX 443 BIH 6.16 BGR 5.57 PRT 1.34 ISL 0.00 → 9: LUX 455 PRT 6.25 BIH 5.76 BGR 5.47 ISL 0.00 | Everyone was winning.
+f8 520.2 11090 | 9: LUX 458 PRT 8.45 BIH 5.64 BGR 5.46 ISL 0.00 → 9: LUX 528 ROU 10 PRT 5.84 BGR 3.17 BIH 1.62 | Six countries get their one appeal. Greece, Iceland, Portugal, Moldova, Romania, Sweden. Enjoy it while it lasts.
+g1 530.1 11355 | 8: LUX 534 ROU 9.73 PRT 5.67 BGR 2.89 SWE 2.11 → 4: LUX 582 SWE 8.71 GRC 6.63 ISL 0.00 | Bosnia. Bulgaria. Moldova. Romania. Portugal. Case closed.
+g2 538.5 11707 | 4: LUX 590 GRC 5.45 SWE 1.23 ISL 0.40 → 3: LUX 594 GRC 3.26 ISL 0.40 | Sweden, out. Greece, out. One left.
+g3 543.5 12103 | 2: LUX 596 ISL 0.40 → 2: LUX 597 ISL 0.40 | Iceland. Four hundred thousand people, some volcanoes, and no army. That is not a joke. Iceland really has no army.
+g4 552.8 12266 | 2: LUX 597 ISL 0.40 → 2: LUX 597 ISL 0.40 | And it is the last thing standing between Luxembourg and everything.
+v1 556.7 12410 | 1: LUX 597 → 1: LUX 598 | Reykjavik falls. That is all of them.
+v2 559.9 12763 | 1: LUX 598 → 1: LUX 598 | Five hundred and ninety-eight million people. One flag. And it belongs to the very first country I eliminated today.
+v2l 567.5 12869 | 1: LUX 598 → 1: LUX 598 | I would like to thank the court.
+v2j 569.7 12978 | 1: LUX 598 → 1: LUX 598 | The court would like to check its paperwork.
+v3 572.5 13639 | 1: LUX 598 → 1: LUX 598 | Effective immediately, public transport is free from Lisbon to Reykjavik. And that part is real. In twenty twenty, Luxembourg became the first country in the world to make its buses, trams and trains free.
+v4 587.1 14122 | 1: LUX 598 → 1: LUX 598 | So, members of the jury. Who had Luxembourg? If you did, say so in the comments. If you did not, tell me which country robbed you.
+v5 597.8 14612 | 1: LUX 598 → 1: LUX 598 | Next trial. A hundred and ninety-three countries, and one of them is hoarding twelve time zones. It is not Russia. Subscribe, and you are on the jury.
+v6 608.6 14672 | 1: LUX 598 → 1: LUX 598 | Court dismissed.
+v7l 610.3 14794 | 1: LUX 598 → 1: LUX 598 | Is there a second appeal?
+v7j 612.5 14824 | 1: LUX 598 → 1: LUX 598 | No.

@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.mp4
+*.wav
+!assets/ref_judge.wav
+*.onnx
+assets/voices.npz
+*.log
+chk_*
+still_*
+sheet.jpg
